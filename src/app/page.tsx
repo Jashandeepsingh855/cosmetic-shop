@@ -9,89 +9,81 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col w-full">
-      {/* 1. Hero Section (Compact & Screen-Fitting) */}
-      <section className="relative w-full bg-surface py-5 sm:py-6 md:py-8 lg:py-9 border-b border-surface-container">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-            {/* Left Hero Content */}
-            <div className="lg:col-span-7 space-y-3 sm:space-y-4">
-              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-secondary-container/80 text-on-secondary-container text-[10px] font-semibold tracking-wide">
-                <span>Autumn Solstice Harvest Edit</span>
+      {/* 1. Grand Editorial Hero Section */}
+      <section className="relative w-full overflow-hidden bg-surface py-8 sm:py-12 lg:py-16 border-b border-surface-container">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Hero Content: Editorial & Value Prop */}
+            <div className="lg:col-span-6 flex flex-col items-start z-10 space-y-4">
+              <div className="inline-flex items-center gap-2 bg-secondary-container text-on-secondary-container px-3 py-1.5 rounded-full shadow-xs">
+                <span className="material-symbols-outlined text-[16px] text-primary">eco</span>
+                <span className="text-[11px] uppercase tracking-wider font-semibold">Vedic Science Meets Clinical Efficacy</span>
               </div>
 
-              <h1 className="text-[28px] sm:text-[36px] lg:text-[40px] font-bold text-primary tracking-tight leading-[1.12]">
-                Pure Beauty, <br />
-                <span className="text-secondary font-semibold">Sourced From Nature.</span>
+              <h1 className="font-editorial text-[38px] sm:text-[50px] lg:text-[56px] text-primary tracking-tight leading-[1.08] mb-1">
+                Pure Beauty <br />
+                <span className="italic font-normal text-secondary">From Nature</span>
               </h1>
 
-              <p className="text-[13px] sm:text-[14px] text-on-surface-variant max-w-xl leading-relaxed">
-                Clinically formulated botanical alchemy. Wild-harvested Himalayan herbs united with cellular peptide science and cold-pressed in biophotonic miron glass.
+              <p className="text-[14px] sm:text-[15px] text-on-surface-variant max-w-xl leading-relaxed">
+                Handcrafted clean botanicals, clinically formulated for radiant resilience. Enjoy same-day store pickup in 30 minutes and lightning-fast local doorstep delivery.
               </p>
 
-              <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
-                  href="/festival-ar"
-                  className="px-4 py-2 rounded-full bg-primary text-on-primary font-semibold text-[12px] hover:bg-primary-container transition-all shadow-xs flex items-center gap-1.5"
+                  href="/catalog"
+                  className="px-6 py-3 rounded-full bg-primary text-on-primary font-semibold text-[13px] hover:bg-primary-container transition-all shadow-md flex items-center gap-2 transform hover:-translate-y-0.5"
                 >
-                  <span>Shop Festive Edit</span>
-                  <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+                  <span>Explore Festive Catalog</span>
+                  <span className="material-symbols-outlined text-[17px]">arrow_forward</span>
                 </Link>
 
                 <Link
                   href="/festival-ar"
-                  className="px-3.5 py-2 rounded-full border border-surface-container-high text-primary font-semibold text-[12px] hover:bg-surface-container-low transition-all flex items-center gap-1.5"
+                  className="px-5 py-3 rounded-full bg-surface-container hover:bg-surface-container-high text-primary font-semibold text-[13px] transition-all shadow-xs flex items-center gap-2"
                 >
-                  <span className="material-symbols-outlined text-[16px]">view_in_ar</span>
-                  <span>Try AR Mirror</span>
+                  <span className="material-symbols-outlined text-[17px] text-tertiary">view_in_ar</span>
+                  <span>Virtual AR Mirror</span>
                 </Link>
               </div>
 
-              {/* Express Credentials */}
-              <div className="pt-2.5 border-t border-surface-container-high/60 flex flex-wrap items-center gap-y-1.5 gap-x-4 text-[11px] text-on-surface-variant font-medium">
-                <div className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-primary text-[15px]">bolt</span>
-                  <span>10-Min Blinkit Delivery</span>
+              {/* Trust Badges Row */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4 border-t border-surface-container-high/60 w-full text-center">
+                <div className="flex flex-col items-center p-2 rounded-xl bg-surface-container-low/70">
+                  <span className="material-symbols-outlined text-primary text-[22px] mb-0.5">spa</span>
+                  <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-on-surface">Clean Actives</span>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-secondary text-[15px]">verified</span>
-                  <span>100% Organic</span>
+                <div className="flex flex-col items-center p-2 rounded-xl bg-surface-container-low/70">
+                  <span className="material-symbols-outlined text-primary text-[22px] mb-0.5">cruelty_free</span>
+                  <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-on-surface">Cruelty-Free</span>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-primary text-[15px]">cruelty_free</span>
-                  <span>ECOCERT Certified</span>
+                <div className="flex flex-col items-center p-2 rounded-xl bg-surface-container-low/70">
+                  <span className="material-symbols-outlined text-primary text-[22px] mb-0.5">science</span>
+                  <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-on-surface">Paraben Free</span>
+                </div>
+                <div className="flex flex-col items-center p-2 rounded-xl bg-surface-container-low/70">
+                  <span className="material-symbols-outlined text-primary text-[22px] mb-0.5">water_drop</span>
+                  <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-on-surface">Sulfate Free</span>
                 </div>
               </div>
             </div>
 
-            {/* Right Hero Visual (Compact Frame) */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="w-full max-w-[290px] sm:max-w-[310px] bg-surface-container-lowest rounded-xl overflow-hidden border border-surface-container-high/80 shadow-xs">
-                <div className="relative aspect-[4/3] max-h-[170px] overflow-hidden bg-surface-container-low">
-                  <img
-                    src="/images/botanical-82f3b6e4e3.jpg"
-                    alt="Wild Rose & Niacinamide Radiance Serum"
-                    className="w-full h-full object-cover"
-                  />
-                  <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-xs text-primary text-[9px] font-semibold">
-                    Hero Formulation
-                  </span>
-                </div>
-                <div className="p-3 space-y-1">
-                  <span className="text-[9px] font-semibold text-secondary uppercase tracking-wider block">
-                    Featured Formulation
-                  </span>
-                  <h3 className="text-[13px] sm:text-[14px] font-bold text-primary leading-snug line-clamp-1">
-                    Wild Rose & Niacinamide Cellular Serum
-                  </h3>
-                  <div className="flex items-center justify-between pt-1">
-                    <span className="text-[15px] font-bold text-primary">₹849 <span className="text-[11px] line-through text-outline font-normal">₹1,099</span></span>
-                    <Link
-                      href="/product"
-                      className="text-[11px] font-semibold text-primary hover:underline flex items-center gap-0.5"
-                    >
-                      <span>Explore</span>
-                      <span className="material-symbols-outlined text-[12px]">arrow_forward</span>
-                    </Link>
+            {/* Right Hero Visual: Artisan Product Tableau */}
+            <div className="lg:col-span-6 relative">
+              <div className="relative w-full aspect-[4/3] sm:aspect-[5/4] max-h-[380px] lg:max-h-[440px] rounded-2xl overflow-hidden shadow-xl border border-surface-container-high/80 bg-surface-container">
+                <img
+                  src="/images/botanical-4bf94aa5c1.jpg"
+                  alt="Artisanal glass cosmetic bottles and luxury amber apothecary dropper serums"
+                  className="w-full h-full object-cover"
+                />
+                {/* Floating Feature Pill Card */}
+                <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-xs bg-surface-container-lowest/90 backdrop-blur-md p-3 sm:p-3.5 rounded-xl shadow-lg border border-surface-container-high/60 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+                    <span className="material-symbols-outlined text-primary text-[20px]">verified</span>
+                  </div>
+                  <div>
+                    <p className="font-bold text-[12px] text-primary">Saffron &amp; Kumkumadi Glow Nectar</p>
+                    <p className="text-[10px] text-on-surface-variant">Cold-pressed harvest batch № 48 · 99.4% Active Pure Botanicals</p>
                   </div>
                 </div>
               </div>

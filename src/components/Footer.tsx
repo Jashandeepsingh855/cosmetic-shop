@@ -16,96 +16,85 @@ export default function Footer() {
   };
 
   return (
-    <footer className="w-full bg-surface-container-low mt-16 pt-14 pb-24 md:pb-12 border-t border-surface-container-high/60">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10 pb-12">
+    <footer className="w-full bg-surface-container-low mt-8 sm:mt-12 pt-8 pb-20 md:pb-8 border-t border-surface-container-high/60">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 pb-6">
           {/* Col 1: Brand & Philosophy */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="space-y-2.5">
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-primary text-[24px]">eco</span>
-              <span className="text-[18px] text-primary font-semibold">Purevia Botanicals</span>
-            </div>
-            <p className="text-[13px] text-on-surface-variant max-w-sm leading-relaxed">
-              Handcrafted botanical formulations uniting ancient Vedic cellular wisdom with modern clinical dermatology. Ethically sourced, cold-pressed, and consciously preserved in biophotonic miron glass.
-            </p>
-            <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-on-surface font-medium">
-              <div className="flex items-center gap-1.5 bg-surface-container px-3 py-1 rounded-full">
-                <span className="material-symbols-outlined text-primary text-[15px]">bolt</span>
-                <span>10-Min Delivery via Blinkit</span>
+              <div className="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-[16px] text-tertiary-fixed">spa</span>
               </div>
-              <div className="flex items-center gap-1.5 bg-surface-container px-3 py-1 rounded-full">
-                <span className="material-symbols-outlined text-secondary text-[15px]">verified</span>
+              <span className="text-[16px] text-primary font-bold tracking-tight">Purevia Botanicals</span>
+            </div>
+            <p className="text-[12px] text-on-surface-variant max-w-sm leading-relaxed">
+              Cold-pressed Ayurvedic bio-actives and cellular botanicals, preserved in biophotonic miron glass.
+            </p>
+            <div className="flex flex-wrap items-center gap-2 pt-0.5 text-[10px] text-on-surface font-medium">
+              <span className="bg-surface-container px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                <span className="material-symbols-outlined text-primary text-[13px]">bolt</span>
+                <span>10-Min Blinkit</span>
+              </span>
+              <span className="bg-surface-container px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                <span className="material-symbols-outlined text-secondary text-[13px]">verified</span>
                 <span>ECOCERT Organic</span>
-              </div>
+              </span>
             </div>
           </div>
 
-          {/* Col 2: Formulations */}
-          <div className="space-y-3">
-            <h3 className="text-[14px] text-primary font-semibold uppercase tracking-wider">Botanical Care</h3>
-            <ul className="space-y-2 text-[13px] text-on-surface-variant">
-              <li><Link href="/catalog" className="hover:text-primary transition-colors">Face Nectars & Elixirs</Link></li>
-              <li><Link href="/catalog" className="hover:text-primary transition-colors">Hair Densifying Tonics</Link></li>
-              <li><Link href="/catalog" className="hover:text-primary transition-colors">Ayurvedic Body Butters</Link></li>
-              <li><Link href="/festival-ar" className="hover:text-primary transition-colors">Festive Gift Hampers</Link></li>
-              <li><Link href="/festival-ar" className="hover:text-primary transition-colors">Live AR Color Match</Link></li>
-            </ul>
-          </div>
-
-          {/* Col 3: Flagship Boutique */}
-          <div className="space-y-3">
-            <h3 className="text-[14px] text-primary font-semibold uppercase tracking-wider">Flagship Boutique</h3>
-            <p className="text-[13px] text-on-surface-variant leading-relaxed">
-              <strong className="text-primary font-medium">Greenway Sanctuary Store</strong><br />
-              42 Greenway Promenade, Civil Lines<br />
-              Jaipur, RJ 302006
-            </p>
-            <p className="text-[11px] text-secondary font-medium">
-              Open Daily 10:00 AM – 9:00 PM
-            </p>
-            <p className="text-[12px] text-on-surface-variant">
-              concierge@pureviabotanicals.com<br />
-              +91 (0141) 287-4900
+          {/* Col 2: Navigation & Flagship */}
+          <div className="space-y-2">
+            <h3 className="text-[11px] text-secondary font-bold uppercase tracking-wider">Apothecary & Sanctuary</h3>
+            <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[12px] text-on-surface-variant">
+              <Link href="/catalog" className="hover:text-primary transition-colors">Shop Catalog</Link>
+              <Link href="/product" className="hover:text-primary transition-colors">Wild Rose Serum</Link>
+              <Link href="/festival-ar" className="hover:text-primary transition-colors">Virtual AR Mirror</Link>
+              <Link href="/admin" className="hover:text-primary transition-colors">Store Admin</Link>
+            </div>
+            <p className="text-[11px] text-on-surface-variant pt-1 leading-snug">
+              <strong className="text-primary font-semibold">Jaipur Boutique:</strong> 42 Greenway Promenade, Civil Lines (10 AM – 9 PM)
             </p>
           </div>
 
-          {/* Col 4: Newsletter */}
-          <div className="space-y-3">
-            <h3 className="text-[14px] text-primary font-semibold uppercase tracking-wider">The Botanical Gazette</h3>
-            <p className="text-[13px] text-on-surface-variant leading-relaxed">
-              Receive seasonal harvest notes, Ayurvedic rituals, and private salon invites with 15% off your first ritual.
+          {/* Col 3: Newsletter & Concierge */}
+          <div className="space-y-2">
+            <h3 className="text-[11px] text-secondary font-bold uppercase tracking-wider">The Botanical Gazette</h3>
+            <p className="text-[11px] text-on-surface-variant leading-snug">
+              Get harvest notes &amp; 15% off with code <strong className="text-primary font-semibold">BOTANICAL15</strong>.
             </p>
-            <form onSubmit={handleSubscribe} className="space-y-2">
-              <div className="flex items-center bg-surface-container-lowest rounded-full p-1 border border-surface-container-high/60">
+            <form onSubmit={handleSubscribe} className="space-y-1.5">
+              <div className="flex items-center bg-surface-container-lowest rounded-full p-0.5 border border-surface-container-high/60 max-w-sm">
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Your email address"
-                  className="w-full px-3 py-1.5 bg-transparent text-[13px] text-on-surface placeholder:text-outline focus:outline-none"
+                  className="w-full px-3 py-1 bg-transparent text-[12px] text-on-surface placeholder:text-outline focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="bg-primary text-on-primary px-3.5 py-1.5 rounded-full text-[11px] font-semibold hover:bg-primary-container transition-colors shrink-0"
+                  className="bg-primary text-on-primary px-3 py-1 rounded-full text-[11px] font-semibold hover:bg-primary-container transition-colors shrink-0 shadow-xs"
                 >
                   Join
                 </button>
               </div>
               {newsletterMsg && (
-                <p className="text-[12px] text-emerald-800 font-medium mt-1">{newsletterMsg}</p>
+                <p className="text-[11px] text-emerald-800 font-medium">{newsletterMsg}</p>
               )}
             </form>
           </div>
         </div>
 
         {/* Sub-footer */}
-        <div className="pt-6 border-t border-surface-container-high/60 flex flex-col md:flex-row items-center justify-between gap-4 text-on-surface-variant text-[12px]">
-          <p>© 2025 Purevia Botanicals Pvt. Ltd. All rights reserved. ECOCERT & Cruelty-Free Certified.</p>
-          <div className="flex items-center gap-4 text-[12px]">
+        <div className="pt-4 border-t border-surface-container-high/50 flex flex-col sm:flex-row items-center justify-between gap-2 text-on-surface-variant text-[11px]">
+          <p>© 2025 Purevia Botanicals Pvt. Ltd. All rights reserved.</p>
+          <div className="flex items-center gap-3">
             <Link href="/catalog" className="hover:text-primary transition-colors">Privacy Policy</Link>
+            <span>•</span>
             <Link href="/catalog" className="hover:text-primary transition-colors">Terms of Ritual</Link>
-            <Link href="/admin" className="hover:text-primary transition-colors text-primary font-medium">Store Admin Console</Link>
+            <span>•</span>
+            <Link href="/admin" className="hover:text-primary transition-colors text-primary font-semibold">Store Desk</Link>
           </div>
         </div>
       </div>
