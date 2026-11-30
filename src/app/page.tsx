@@ -283,16 +283,16 @@ export default async function HomePage() {
             <h2 className="font-editorial text-[26px] sm:text-[32px] font-medium text-primary tracking-tight">
               Stories of Holistic Transformation
             </h2>
-            <div className="flex items-center justify-center gap-1.5 pt-1 text-tertiary">
+            <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 pt-1 text-tertiary text-center">
               <div className="flex text-amber-600">
-                <span className="material-symbols-outlined text-[18px]">star</span>
-                <span className="material-symbols-outlined text-[18px]">star</span>
-                <span className="material-symbols-outlined text-[18px]">star</span>
-                <span className="material-symbols-outlined text-[18px]">star</span>
-                <span className="material-symbols-outlined text-[18px]">star</span>
+                <span className="material-symbols-outlined text-[17px]">star</span>
+                <span className="material-symbols-outlined text-[17px]">star</span>
+                <span className="material-symbols-outlined text-[17px]">star</span>
+                <span className="material-symbols-outlined text-[17px]">star</span>
+                <span className="material-symbols-outlined text-[17px]">star</span>
               </div>
-              <span className="text-[13px] text-primary font-bold ml-1">4.92 / 5</span>
-              <span className="text-[12px] text-on-surface-variant">(Over 4,800+ Verified Clean Rituals)</span>
+              <span className="text-[13px] text-primary font-bold whitespace-nowrap">4.92 / 5</span>
+              <span className="text-[12px] text-on-surface-variant whitespace-nowrap">(4,800+ Verified Rituals)</span>
             </div>
           </div>
 
