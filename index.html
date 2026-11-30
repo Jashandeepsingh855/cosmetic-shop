@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#1b3720">
+  <meta name="description" content="Purevia Botanicals - High-Performance Ayurvedic Skincare & Cosmetics. Cold-pressed cellular botanicals. Instant 10-min delivery via Blinkit.">
+  <title>Purevia Botanicals | High-Performance Ayurvedic Skincare & Cosmetics</title>
+
+  <!-- Google Fonts & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <!-- Lenis Smooth Scroll + GSAP ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+
+<!-- Top Live Announcement Ticker -->
+<div class="fixed top-0 w-full z-50">
+  <div class="w-full bg-[#1b3720] text-[#fbf9f6] py-1.5 px-margin-mobile md:px-margin text-center font-body-sm text-[12px] md:text-[13px] flex items-center justify-center gap-2 font-medium tracking-normal">
+    <span class="material-symbols-outlined text-[15px] text-tertiary-fixed">spa</span>
+    <span>Festive Store Live Sync Active • Extra 15% on Ayurvedic Combos with code <strong class="font-bold text-tertiary-fixed tracking-wide">BOTANICAL15</strong> • ⚡ 10-Min Delivery via Blinkit</span>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <header class="h-20 w-full bg-surface/95 backdrop-blur-md border-b border-surface-container shadow-sm">
+    <div class="max-w-[1360px] h-full mx-auto px-margin-mobile md:px-margin flex items-center justify-between gap-4 md:gap-6">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-6 lg:gap-8 shrink-0">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-[#1b3720] text-[#fbf9f6] flex items-center justify-center shadow-md shrink-0 border border-tertiary-fixed/30"><span class="material-symbols-outlined text-[22px] md:text-[24px] text-tertiary-fixed">spa</span></div>
+          <div class="flex flex-col">
+            <span class="font-headline-sm text-[18px] sm:text-[21px] text-primary tracking-tight font-bold group-hover:text-primary-container transition-colors leading-tight">Purevia Botanicals</span>
+            <span class="text-[10px] tracking-widest text-secondary font-semibold uppercase hidden sm:block">Cellular Alchemy</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 xl:gap-7 font-body-md text-[14px] font-medium text-on-surface-variant">
+          <a href="index.html" class="text-primary font-bold border-b-2 border-primary py-1">Home</a>
+          <a href="catalog.html" class="hover:text-primary transition-colors py-1">Shop Catalog</a>
+          <a href="product.html" class="hover:text-primary transition-colors py-1">Wild Rose Serum</a>
+          <a href="festival-ar.html" class="flex items-center gap-1.5 hover:text-primary transition-colors py-1">
+            <span class="material-symbols-outlined text-[16px] text-tertiary-fixed">view_in_ar</span>
+            <span>Festival & AR Mirror</span>
+          </a>
+          <a href="admin.html" class="flex items-center gap-1.5 hover:text-primary transition-colors py-1">
+            <span>Store & Blinkit Sync</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Action Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 md:gap-4 shrink-0">
+        <!-- Search Input -->
+        <div class="hidden xl:flex items-center relative w-48 2xl:w-56">
+          <span class="material-symbols-outlined absolute left-3 text-[17px] text-outline pointer-events-none">search</span>
+          <input type="text" onkeydown="if(event.key==='Enter') window.location.href='catalog.html?q='+encodeURIComponent(this.value);" placeholder="Search formulations..." class="w-full pl-9 pr-3 py-1.5 bg-surface-container-low rounded-full font-body-sm text-[13px] text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:ring-1 focus:ring-primary transition-all">
+        </div>
+
+        <!-- Store Open Badge -->
+        <div class="hidden sm:flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-full border border-surface-container-high/40">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+          </span>
+          <span class="font-body-sm text-[12px] text-on-surface font-semibold">Indiranagar • Open</span>
+        </div>
+
+        <!-- Wishlist -->
+        <a href="catalog.html" aria-label="Wishlist" class="text-on-surface-variant hover:text-primary transition-colors p-2 focus:outline-none">
+          <span class="material-symbols-outlined text-[22px]">favorite</span>
+        </a>
+
+        <!-- Cart Trigger Button -->
+        <button type="button" aria-label="Shopping Bag" class="cart-open-btn relative text-on-surface-variant hover:text-primary transition-colors p-2 focus:outline-none">
+          <span class="material-symbols-outlined text-[24px]">shopping_bag</span>
+          <span class="cart-count-badge absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-on-primary">2</span>
+        </button>
+
+        <!-- Mobile Menu Trigger -->
+        <button type="button" id="mobile-menu-btn" aria-label="Toggle Navigation" class="lg:hidden text-on-surface-variant hover:text-primary transition-colors p-2 focus:outline-none">
+          <span class="material-symbols-outlined text-[26px]">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+</div>
+<main class="w-full pt-28 bg-surface min-h-[calc(100vh-16rem)]"><div class="flex flex-col w-full">
+<!-- HERO SECTION: Split Editorial Artistry -->
+<section class="relative w-full overflow-hidden bg-surface py-8 lg:py-16">
+<div class="max-w-[1360px] mx-auto px-margin-mobile md:px-margin">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg lg:gap-space-xl items-center">
+<!-- Hero Left Column: Editorial & Value Prop -->
+<div class="lg:col-span-6 flex flex-col items-start z-10">
+<div class="inline-flex items-center gap-space-xs bg-secondary-container text-on-secondary-container px-3 py-1.5 rounded-full mb-space-md shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">eco</span>
+<span class="font-label-md text-label-md uppercase tracking-wider font-semibold">Vedic Science Meets Clinical Efficacy</span>
+</div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tight mb-space-md leading-[1.1]">
+            Pure Beauty <br/><span class="italic font-normal">From Nature</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-space-lg leading-relaxed">
+            Handcrafted clean botanicals, clinically formulated for radiant resilience. Enjoy same-day store pickup in 30 minutes and lightning-fast local doorstep delivery.
+          </p>
+<div class="flex flex-wrap items-center gap-space-md mb-space-xl">
+<a class="bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container px-8 py-3.5 rounded-full font-label-md text-label-md uppercase tracking-wider transition-all transform hover:-translate-y-0.5 shadow-md flex items-center gap-space-xs" href="catalog.html">
+<span>Explore Festive Catalog</span>
+<span class="material-symbols-outlined text-[18px]">east</span>
+</a>
+<a class="bg-surface-container hover:bg-surface-container-high text-primary px-7 py-3.5 rounded-full font-label-md text-label-md uppercase tracking-wider transition-all shadow-sm flex items-center gap-space-xs" href="#store-locator">
+<span class="material-symbols-outlined text-[18px]">storefront</span>
+<span>Pickup in Store (30 Mins)</span>
+</a>
+</div>
+<!-- Trust Badges Row -->
+<div class="grid grid-cols-4 gap-space-sm pt-space-md border-t border-transparent w-full">
+<div class="flex flex-col items-center text-center p-2 rounded-lg bg-surface-container-low/60">
+<span class="material-symbols-outlined text-primary text-[24px] mb-1">spa</span>
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-on-surface">Clean Ingredients</span>
+</div>
+<div class="flex flex-col items-center text-center p-2 rounded-lg bg-surface-container-low/60">
+<span class="material-symbols-outlined text-primary text-[24px] mb-1">cruelty_free</span>
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-on-surface">Cruelty-Free</span>
+</div>
+<div class="flex flex-col items-center text-center p-2 rounded-lg bg-surface-container-low/60">
+<span class="material-symbols-outlined text-primary text-[24px] mb-1">science</span>
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-on-surface">Paraben Free</span>
+</div>
+<div class="flex flex-col items-center text-center p-2 rounded-lg bg-surface-container-low/60">
+<span class="material-symbols-outlined text-primary text-[24px] mb-1">water_drop</span>
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-on-surface">Sulfate Free</span>
+</div>
+</div>
+</div>
+<!-- Hero Right Column: Artisan Product Tableau Image Display -->
+<div class="lg:col-span-6 relative">
+<div class="relative w-full aspect-[4/3] md:aspect-[5/4] rounded-2xl overflow-hidden shadow-xl bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Artisanal glass cosmetic bottles and luxury amber apothecary dropper serums resting gracefully on natural stone plinths surrounded by lush chamomile flowers, fresh olive branches, and soft golden daylight, clean warm beige oat background luxury aesthetic high end commercial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9pdTl64yYGlVPm5wSkK3jhYV3RW0Bv4_WCfbx9O5VbFwVOn4Tgf9ZBX_WXX7sJYV6ntzCBgiCBfeTrtZXg2Af0XEyJ7B19h0Z6ELPtWUWXxUVfa5uhzKawNqz9qFuZWdVfmxx23QdjGnIy4Zczk0nwRcim6FkICJvX-2BwiteUB9gz1itbuPSeAl-1g6SgfDLW5h56vgGwc_7JanzwGeJAL7YZvn2b955s-fTZQ"/>
+<!-- Floating Feature Pill Card -->
+<div class="absolute bottom-6 left-6 right-6 md:right-auto md:max-w-sm bg-surface-container-lowest/90 backdrop-blur-md p-4 rounded-xl shadow-lg flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[24px]">verified</span>
+</div>
+<div>
+<p class="font-label-md text-label-md font-bold text-primary">Saffron &amp; Kumkumadi Glow Nectar</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cold-pressed harvest batch № 48 · 99.4% Active Pure Botanicals</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- QUICK DELIVERY & ORDERING OMNI-STRIP -->
+<section class="w-full bg-surface-container-low py-4">
+<div class="max-w-[1360px] mx-auto px-margin-mobile md:px-margin">
+<div class="flex flex-wrap items-center justify-between gap-y-3 gap-x-6 text-on-surface">
+<div class="flex items-center gap-space-xs font-label-md text-label-md text-primary font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[20px] text-tertiary">bolt</span>
+<span>Instant Express Channels:</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Blinkit -->
+<a class="flex items-center gap-space-xs px-3.5 py-1.5 rounded-full bg-surface-container-lowest hover:bg-surface shadow-sm transition-all text-on-surface group" href="#">
+<span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span>
+<span class="font-label-md text-label-md font-semibold">10-Min via <strong>Blinkit</strong></span>
+<span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">arrow_outward</span>
+</a>
+<!-- Zepto -->
+<a class="flex items-center gap-space-xs px-3.5 py-1.5 rounded-full bg-surface-container-lowest hover:bg-surface shadow-sm transition-all text-on-surface group" href="#">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-md text-label-md font-semibold">Quick on <strong>Zepto</strong></span>
+<span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">arrow_outward</span>
+</a>
+<!-- Store Pickup -->
+<a class="flex items-center gap-space-xs px-3.5 py-1.5 rounded-full bg-secondary-container hover:bg-secondary-fixed text-on-secondary-fixed transition-all font-label-md text-label-md font-semibold" href="#store-locator">
+<span class="material-symbols-outlined text-[16px] text-primary">pin_drop</span>
+<span>Greenway Store Pickup (Ready 30m)</span>
+</a>
+<!-- Instant WhatsApp -->
+<a class="flex items-center gap-space-xs px-3.5 py-1.5 rounded-full bg-primary hover:bg-primary-container text-on-primary transition-all font-label-md text-label-md font-semibold shadow-sm" href="https://wa.me/">
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed">forum</span>
+<span>WhatsApp Concierge Order</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- CLINICAL VALUE HORIZONTAL METRIC BAR -->
+<section class="w-full bg-surface py-10 border-b border-transparent">
+<div class="max-w-[1360px] mx-auto px-margin-mobile md:px-margin">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-md lg:gap-space-lg">
+<div class="flex items-start gap-space-sm p-3">
+<div class="p-2.5 rounded-xl bg-surface-container-low text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary">Dermatologist Tested</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Gentle, zero-filler, hypo-allergenic solutions for reactive skin barriers.</p>
+</div>
+</div>
+<div class="flex items-start gap-space-sm p-3">
+<div class="p-2.5 rounded-xl bg-surface-container-low text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">workspace_premium</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary">Hand-Harvested Efficacy</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cold-extracted pure plant actives maintaining intact biological potency.</p>
+</div>
+</div>
+<div class="flex items-start gap-space-sm p-3">
+<div class="p-2.5 rounded-xl bg-surface-container-low text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">recycling</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary">Eco-Conscious Miron Glass</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">100% biophotonic recyclable glass shielding organic essences from UV rays.</p>
+</div>
+</div>
+<div class="flex items-start gap-space-sm p-3">
+<div class="p-2.5 rounded-xl bg-surface-container-low text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">auto_awesome</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary">Noticeable Transformation</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Proven cellular radiance and enhanced elasticity within 14 continuous days.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CATEGORY QUICK EXPLORE MOSAIC -->
+<section class="w-full bg-surface-container-low py-16">
+<div class="max-w-[1360px] mx-auto px-margin-mobile md:px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg">
+<div>
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-semibold">Apothecary Dispensary</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight mt-1">Explore by Category</h2>
+</div>
+<a class="mt-4 md:mt-0 font-label-md text-label-md text-primary font-semibold hover:text-primary-container inline-flex items-center gap-1 group" href="#">
+<span>View All Essentials</span>
+<span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-space-md">
+<!-- Cat 1 -->
+<a class="flex flex-col items-center bg-surface-container-lowest rounded-xl p-4 text-center hover:shadow-md transition-all group" href="catalog.html">
+<div class="w-full aspect-square rounded-lg overflow-hidden bg-surface-container mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Top view of elegant botanical skin care bottles with fresh green leaves and white blossoms on warm sand aesthetic surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPJYQcsl4QtggBxt9IhJcxGdoCBYqJza1K875wqOhQNzQp4xmjqB0KDu8f4DDsW5u2xvF6AeKCSB3wPrIqPwPClrXh8JtF2wLawDB1ZK3g0RomCmvWdFtlmnvhsJChexK0uZhDRw5L1R6Q8P08LM86MEDS9qNPBLo4EaaNAB5Qkt1oCdUQBzAgcqIOPphwtU1NF6nDRSt1RSysGs8Q_TrtXL4SPumzUXSECAKFsw"/>
+</div>
+<span class="font-headline-sm text-[16px] text-primary group-hover:text-primary-container">Face Nectars</span>
+<span class="font-label-sm text-label-sm text-outline mt-1 group-hover:text-primary transition-colors">Shop Now →</span>
+</a>
+<!-- Cat 2 -->
+<a class="flex flex-col items-center bg-surface-container-lowest rounded-xl p-4 text-center hover:shadow-md transition-all group" href="catalog.html">
+<div class="w-full aspect-square rounded-lg overflow-hidden bg-surface-container mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Dropper bottle filled with golden amber Ayurvedic serum surrounded by crushed dried spices, saffron threads, and warm sunbeams." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwTnKWgIbmQ3O4YWPHde78kfr_36IEN0jKoJbVmal56ergAwJ37B1dEwPi7sgYReZy57crSd7HCrcRyItVwnUWSSt7-NsSU5SkleZVVFpATbIlgzss_8FBYt2lfAWsGFyMTX40AUZb42XBFivNInQQencLROcm5uwMNvNm21DXGHnkgrvdMLkb9iJkjbZez7qqxZTd0jrh-jDDdyzn3RMRC-4Xg3KzTN8ffT0_pw"/>
+</div>
+<span class="font-headline-sm text-[16px] text-primary group-hover:text-primary-container">Elixirs &amp; Serums</span>
+<span class="font-label-sm text-label-sm text-outline mt-1 group-hover:text-primary transition-colors">Shop Now →</span>
+</a>
+<!-- Cat 3 -->
+<a class="flex flex-col items-center bg-surface-container-lowest rounded-xl p-4 text-center hover:shadow-md transition-all group" href="catalog.html">
+<div class="w-full aspect-square rounded-lg overflow-hidden bg-surface-container mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Open jar of velvety whipped botanical day moisturizer cream with sliced fresh citrus and white jasmine flower petals." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF8eSVXLItBsuSJfzMJ9pYFyqpYjcjbHx9pSKi5yRGSaPQaUgXFs2FIOHTv2FxIaTkozvEEE5uY9W0V3SD7pUojxMPxtIFUnARgHWn0M9veVqcSn3uvfFJ8HNFlzbxFHdp2_GMEujB-22wR84h2rFnoC5Tqu1ACU8Lk20LlsT9Jp5-V9JuJL21hNlciCxLuO2kYaWup_55B77wuTRYAxiu9gM-gZmNUfuvxjVcrg"/>
+</div>
+<span class="font-headline-sm text-[16px] text-primary group-hover:text-primary-container">Hydra Cremes</span>
+<span class="font-label-sm text-label-sm text-outline mt-1 group-hover:text-primary transition-colors">Shop Now →</span>
+</a>
+<!-- Cat 4 -->
+<a class="flex flex-col items-center bg-surface-container-lowest rounded-xl p-4 text-center hover:shadow-md transition-all group" href="catalog.html">
+<div class="w-full aspect-square rounded-lg overflow-hidden bg-surface-container mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Aesthetic green glass pump dispenser bottle with foaming gentle herbal cleanser next to fresh eucalyptus leaves and river stones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPYen9hxSEdITF0azLMGFmecuYhgAydBVbpiLwkkcYcnbVbG8UvNg4H7hpfSkcDke9F8-yENRRgaAT1V00u-rjvQgJ70qGDyxghDWAngpQydaJettPBTglEvXDMJ9__Bh6M8g--aRfz9E7s1xS5yzc2embcAHUuaTPVWbaTVucuvKDHtDYaNUaKHJgeKUOkSqxABD9bY9Pz7-yPU0GXIX1lzwLQ4jwpstd_OHXhg"/>
+</div>
+<span class="font-headline-sm text-[16px] text-primary group-hover:text-primary-container">Cleansers</span>
+<span class="font-label-sm text-label-sm text-outline mt-1 group-hover:text-primary transition-colors">Shop Now →</span>
+</a>
+<!-- Cat 5 -->
+<a class="flex flex-col items-center bg-surface-container-lowest rounded-xl p-4 text-center hover:shadow-md transition-all group" href="catalog.html">
+<div class="w-full aspect-square rounded-lg overflow-hidden bg-surface-container mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist ceramic bowl containing rich herbal clay face mask mixture with a bamboo application spatula and fresh mint sprigs." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKgNCKpykVFefQ3oK5OUz3nyqFzXfL7tcGl6WX6D4B6WPhA-HOByZRlFgenkIE1ha8SPZzi9t-peSvtA9TeeMBoxeBowrspQ0zCzfn7K2NWmB2zQKNUtgJs-wT6dEKpVTjAtnQokI8rJMYJF2Px65PAmfg5w39OHXglChyGW-B72Pl1u24bqGUG2pQ28OJd2iop7T1fQ7-1dh-TcS7nXoLfSYofpKvBCWUWtvs_A"/>
+</div>
+<span class="font-headline-sm text-[16px] text-primary group-hover:text-primary-container">Ritual Masks</span>
+<span class="font-label-sm text-label-sm text-outline mt-1 group-hover:text-primary transition-colors">Shop Now →</span>
+</a>
+<!-- Cat 6 -->
+<a class="flex flex-col items-center bg-surface-container-lowest rounded-xl p-4 text-center hover:shadow-md transition-all group" href="catalog.html">
+<div class="w-full aspect-square rounded-lg overflow-hidden bg-surface-container mb-3">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Luxurious handcrafted gift hamper in an earthy kraft box filled with ribbon-tied botanical skincare bottles and golden brass spoon." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxrSdxV_DAB3lN4VF3lc1bWQBBqbUOJwcSfkTDvJ4YMRfuoqhs50_kd5p9N9Nre-j4JRIY9wOOnSf6LL4h4JDLpIXFYKaSlPzZfRLYJ8CfbnWjYZi6du60bRfn8g3slIwnvVVO9gisIttOnVxYeBWxmmxwhIl_5Mz1Exz_Do5_rrs7K45lUmsyj87HILtaKbhmcCQAOr7Uz1whT1RIFqsOrSMW98uMFakqiGmUGA"/>
+</div>
+<span class="font-headline-sm text-[16px] text-primary group-hover:text-primary-container">Festive Sets</span>
+<span class="font-label-sm text-label-sm text-outline mt-1 group-hover:text-primary transition-colors">Shop Now →</span>
+</a>
+</div>
+</div>
+</section>
+<!-- CURATED COMBO KITS & FESTIVE VALUE SECTION -->
+<section class="w-full bg-surface py-20" id="combos">
+<div class="max-w-[1360px] mx-auto px-margin-mobile md:px-margin">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl">
+<div class="space-y-space-xs">
+<div class="inline-flex items-center gap-space-xs text-tertiary font-label-md text-label-md uppercase tracking-wider font-semibold">
+<span class="material-symbols-outlined text-[16px]">celebration</span>
+<span>Festive Celebration Edits</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight">Curated Festive Combos &amp; Bundles</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">Ayurvedic regimens paired for holistic transformation with limited-run seasonal savings.</p>
+</div>
+<div class="mt-4 md:mt-0 flex items-center gap-2">
+<span class="bg-secondary-container text-on-secondary-container font-label-md text-label-md px-3 py-1 rounded-full font-semibold">Instant 15% OFF Auto-Applied</span>
+</div>
+</div>
+<!-- Combo Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Combo 1: Bridal Glow Kit -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-md flex flex-col group hover:shadow-xl transition-all">
+<div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Grand luxury bridal skincare hamper with gold accents, pure Kumkumadi oil, saffron scrub, and rose quartz facial roller arranged on silk fabric." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXYzt07XF4Man22BAsDjzB8d6JzE5ajuN2iaE-zN_YwWG6VaW5LhWVHy1F65QI9tOkKB2NEVI4jxdS2OG6ZGZbigETqzA2ouH0paikT0GL0n8neajArTM5hfn7ksw25jnhAWbRCLeFgHIxrBx2THXfpmzgygwCD1HlFYgcQz-bIDZn0lus-dbvcyU-jtpWGPLivZQPDcOvvuzGsEC85nUEhaOrK2gn9rLZqf_96g"/>
+<div class="absolute top-4 left-4 bg-tertiary text-on-tertiary font-label-sm text-label-sm px-3 py-1 rounded-full uppercase tracking-wider font-bold shadow-sm">
+              32% OFF FESTIVE SPECIAL
+            </div>
+<div class="absolute bottom-3 right-3 bg-surface/90 backdrop-blur-md px-2.5 py-1 rounded-full text-primary font-label-sm text-label-sm font-semibold">
+              In Stock (Greenway Store)
+            </div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="font-label-sm text-label-sm text-secondary font-semibold uppercase tracking-wider">3-Step Illumination Routine</span>
+<span class="text-outline text-xs">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Saffron &amp; Raw Sandalwood</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Bridal Radiance Glow Kit</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+                Formulated with 24K Saffron Extract, cold-infused Kumkumadi oil, and antioxidant-dense Kashmiri Rose water.
+              </p>
+</div>
+<div class="pt-space-md border-t border-surface-container">
+<div class="flex items-baseline gap-space-sm mb-space-md">
+<span class="font-headline-md text-headline-md text-primary font-bold">₹1,899</span>
+<span class="font-body-md text-body-md text-outline line-through">₹2,799</span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold ml-auto">Save ₹900</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary py-2.5 rounded-full font-label-md text-label-md uppercase tracking-wider transition-all flex items-center justify-center gap-1 shadow-sm" data-name="Bridal Radiance Glow Kit" data-price="849" data-quick-add="true" type="button">
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+<span>Add to Bag</span>
+</button>
+<button class="w-full bg-surface-container hover:bg-surface-container-high text-primary py-2.5 rounded-full font-label-md text-label-md uppercase tracking-wider transition-all flex items-center justify-center gap-1" onclick="showToast('Reserved for pickup at Greenway Sanctuary Store!');" type="button">
+<span class="material-symbols-outlined text-[16px]">storefront</span>
+<span>Store Pickup</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Combo 2: Anti-Hairfall Regimen -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-md flex flex-col group hover:shadow-xl transition-all">
+<div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Ayurvedic hair restorative elixir kit featuring rosemary infused dark amber bottle, scalp massage comb made of neem wood, and herbal shampoo on river rock." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt3IDEn8St-II-yWrEyLh-YHDgK86jxin3UVkjYs_pxU9Jj--jE4GOvzFfn7ovlKjEiJhv6YYXb01l45nkALhE9NcuMr2cpoPWV4eqxd6DhY1ZV9S9jo6jz_cHXPHXQg_zt2TjbjPtGVffCh72f0R_awEmTKoXMDYUP4UUpM5HmJ8HyJBH39KwwHNRs8aSlXYz8t-V0C2O5ldYT85_92wY7Y_M9AUkToHYNuJNXw"/>
+<div class="absolute top-4 left-4 bg-primary text-on-primary font-label-sm text-label-sm px-3 py-1 rounded-full uppercase tracking-wider font-bold shadow-sm">
+              31% OFF COMBO
+            </div>
+<div class="absolute bottom-3 right-3 bg-surface/90 backdrop-blur-md px-2.5 py-1 rounded-full text-primary font-label-sm text-label-sm font-semibold">
+              Blinkit 10m Delivery
+            </div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="font-label-sm text-label-sm text-secondary font-semibold uppercase tracking-wider">Follicle Densifying System</span>
+<span class="text-outline text-xs">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bhringraj &amp; Rosemary</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Ayurvedic Anti-Hairfall Regimen</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+                Slow-brewed Bhringraj root oil, gentle sulfate-free shikakai root wash, and an artisanal Neem scalp stimulant comb.
+              </p>
+</div>
+<div class="pt-space-md border-t border-surface-container">
+<div class="flex items-baseline gap-space-sm mb-space-md">
+<span class="font-headline-md text-headline-md text-primary font-bold">₹1,450</span>
+<span class="font-body-md text-body-md text-outline line-through">₹2,100</span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold ml-auto">Save ₹650</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary py-2.5 rounded-full font-label-md text-label-md uppercase tracking-wider transition-all flex items-center justify-center gap-1 shadow-sm" data-name="Ayurvedic Anti-Hairfall Regimen" data-price="849" data-quick-add="true" type="button">
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+<span>Add to Bag</span>
+</button>
+<button class="w-full bg-surface-container hover:bg-surface-container-high text-primary py-2.5 rounded-full font-label-md text-label-md uppercase tracking-wider transition-all flex items-center justify-center gap-1" onclick="showToast('Reserved for pickup at Greenway Sanctuary Store!');" type="button">
+<span class="material-symbols-outlined text-[16px]">storefront</span>
+<span>Store Pickup</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Combo 3: Festive Radiance Hamper -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-md flex flex-col group hover:shadow-xl transition-all">
+<div class="relative w-full aspect-[4/3] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Exclusive luxury holiday gift box unpacked displaying body butter in frosted glass, botanical hand salve, pure botanical mist, and festive marigold garland." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3AE_racsPRz2ZUvyUr8mAJwakIwBRSBRSZyNDtYeD9HVNZvaLA2FwCxfYLcrEQh-ZzD08CDwCGU4EO6nPV_HprRpQBmOex8KceI2GhbP87p5vaLoZ6ojLlgRFNwSNgjiEncJnsi7ljRMDUJqqQ54i9KPHuyIEjOFzBIRIi5z4Tni7vQC0iNIS97uSjBmKVznrdk5uIW8yVBsHVUGZ0LiIWwlacuUOgDp9jyJrmA"/>
+<div class="absolute top-4 left-4 bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-3 py-1 rounded-full uppercase tracking-wider font-bold shadow-sm">
+              LIMITED EDITION HAMPER
+            </div>
+<div class="absolute bottom-3 right-3 bg-surface/90 backdrop-blur-md px-2.5 py-1 rounded-full text-primary font-label-sm text-label-sm font-semibold">
+              Free Gift Wrapping
+            </div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="font-label-sm text-label-sm text-secondary font-semibold uppercase tracking-wider">Full Body Apothecary Edit</span>
+<span class="text-outline text-xs">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">5 Signature Formulations</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Festive Radiance Grand Hamper</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+                Encased in handcrafted pine wood with botanical floral mist, rich shea body balm, hydrating facial drops, and pure vetiver candle.
+              </p>
+</div>
+<div class="pt-space-md border-t border-surface-container">
+<div class="flex items-baseline gap-space-sm mb-space-md">
+<span class="font-headline-md text-headline-md text-primary font-bold">₹2,499</span>
+<span class="font-body-md text-body-md text-outline line-through">₹3,500</span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold ml-auto">Save ₹1,001</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary py-2.5 rounded-full font-label-md text-label-md uppercase tracking-wider transition-all flex items-center justify-center gap-1 shadow-sm" data-name="Festive Radiance Grand Hamper" data-price="2499" data-quick-add="true" type="button">
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+<span>Add to Bag</span>
+</button>
+<button class="w-full bg-surface-container hover:bg-surface-container-high text-primary py-2.5 rounded-full font-label-md text-label-md uppercase tracking-wider transition-all flex items-center justify-center gap-1" onclick="showToast('Reserved for pickup at Greenway Sanctuary Store!');" type="button">
+<span class="material-symbols-outlined text-[16px]">storefront</span>
+<span>Store Pickup</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SEASONAL CLEARANCE SALE BANNER -->
+<div class="mt-space-xl rounded-2xl bg-primary text-on-primary p-8 md:p-12 relative overflow-hidden shadow-xl">
+<div class="absolute -right-12 -bottom-12 w-64 h-64 rounded-full bg-primary-container/40 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+<div class="space-y-space-xs max-w-2xl">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md px-3 py-1 rounded-full font-bold uppercase tracking-wider">
+              Autumn Batch Harvest Clearance
+            </span>
+<h3 class="font-display-lg text-display-lg-mobile md:text-headline-lg tracking-tight font-normal pt-2">
+              Save up to 45% on Previous Extract Batches
+            </h3>
+<p class="font-body-md text-body-md text-on-primary-container leading-relaxed">
+              Conscious skincare without waste. Fresh biophotonic inventory rotating before the winter solar solstice harvest. Zero compromises on active ingredient stability.
+            </p>
+</div>
+<div class="flex flex-wrap items-center gap-space-md shrink-0">
+<a class="bg-surface-container-lowest text-primary hover:bg-surface-container-low px-8 py-3.5 rounded-full font-label-md text-label-md uppercase tracking-wider font-semibold transition-all shadow-md" href="catalog.html">
+              Shop Batch Clearance
+            </a>
+<div class="flex items-center gap-2 text-on-primary-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>100% Active Guarantee</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- EDITORIAL STORYTELLING & HERBALIST SPOTLIGHT (BENTO GRID) -->
+<section class="w-full bg-surface-container-low py-20">
+<div class="max-w-[1360px] mx-auto px-margin-mobile md:px-margin">
+<!-- Narrative Bento Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-stretch">
+<!-- Founder Quote & Credo Card -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-2xl p-8 md:p-12 flex flex-col justify-between shadow-md">
+<div class="space-y-space-md">
+<div class="w-16 h-16 rounded-full overflow-hidden bg-surface-container mb-space-md">
+<img class="w-full h-full object-cover" data-alt="Portrait of Dr Ananya Sharma female Indian herbalist and chemist wearing clean linen apron looking warmly at the camera in a modern botanical lab." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkvWV8MRabIuJB_VATTDqNF0mIJwH27SV6N-KxCL8GCCl0F-02ALa28F-NxIZvh_XfulkXexN-UkQ4DsuUc6EUml64kAd0Lf3Gdjb4HB22oS_KF2YIOvrxIVnalHf1z7GZLzi8H3gXYuviE3Ol5nn0kdsu1xX6xA7sAAR9yk_dE96wRQaJOKUN53ldNvvDGUroliQe8IXhJ6-kv3vMVYe-4gm3qbZoyGuH-k0dCQ"/>
+</div>
+<span class="material-symbols-outlined text-tertiary text-[36px]">format_quote</span>
+<p class="font-headline-md text-headline-md text-primary leading-snug italic font-normal">
+              "Every formulation is brewed in small batches using responsibly wildcrafted botanicals. We believe true cellular glow comes from ingredients that remember the soil, rain, and sunlight."
+            </p>
+</div>
+<div class="pt-space-lg mt-space-lg border-t border-surface-container">
+<h4 class="font-headline-sm text-headline-sm text-primary font-bold">Dr. Ananya Sharma</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Founder &amp; Master Ayurvedic Formulator · MD Botanical Pharmacology</p>
+<div class="flex items-center gap-space-xs mt-3 text-secondary font-label-sm text-label-sm font-semibold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Greenway Dispensary &amp; Distillation Lab</span>
+</div>
+</div>
+</div>
+<!-- Asymmetric Lab & Boutique Imagery Grid -->
+<div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Bento Image 1: Apothecary Dispensary -->
+<div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-surface-container shadow-sm group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Physical luxury botanical boutique interior with minimalist light oak shelving holding amber jars, dried herbs hanging in bundles, and warm recessed LED lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANTevH2xJDPCJSymCSLiVFH9TAUpsshphpsxW2gy4HOoKlwTaGbTx6x2pcbmw86cARH08H5ZD6qkoZshSTxpbC_iU8NB9dYpPnqMvn_YvSnqfqR2m86FaMwZWb2plvV88SVh2npTRMVTYYuRqlrYoXFt2n7zqNydKjV2IETJeJioXb9uouqQQeqIN9O_iQFEtUIId6AiAuyVty2EmGZHuNf2moX2VCJZ2Af_geOw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6 text-on-primary">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary-fixed font-bold">Physical Sanctuary</span>
+<h4 class="font-headline-sm text-headline-sm font-semibold mt-1">Greenway Dispensary</h4>
+<p class="font-body-sm text-body-sm text-on-primary-container mt-1">Experience personalized Dosha skin consultations and bespoke fresh oil compounding.</p>
+</div>
+</div>
+<!-- Bento Image 2: Distillation & Harvest -->
+<div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-surface-container shadow-sm group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Traditional copper distillation alembic apparatus extracting fragrant floral hydrolats with fresh damask rose petals floating in crystal water." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9LrgysPyRLFrKy_UYeGTgeXJcWZ3ELXjpSKRU1GigaEojVRVmhk5qeY9jfe7UPgDHq6b-1ctQQUbLD3Fl_nhWHtS-5PzxV_bOX9UmVMD1mMp_nE4AEr9WeNBkYWWqCNx4LIKR5EmLJ5q6-pR3KMmvnRQLVUIznfbSbxTrgr1p8XTQ0K5BWl7Var77fK_0-O5tWXChqKrIxLi2RbHwi8xrXbjsAoOHskbT1bxbBQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6 text-on-primary">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary-fixed font-bold">Clinical Extraction</span>
+<h4 class="font-headline-sm text-headline-sm font-semibold mt-1">Cold-Infusion Science</h4>
+<p class="font-body-sm text-body-sm text-on-primary-container mt-1">Slow-macerated for 28 moon cycles preserving volatile terpenes and enzymes.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CUSTOMER REVIEWS & CLINICAL PROOF -->
+<section class="w-full bg-surface py-20">
+<div class="max-w-[1360px] mx-auto px-margin-mobile md:px-margin">
+<div class="text-center max-w-2xl mx-auto mb-space-xl">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider font-semibold">Verified Communal Experiences</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight mt-1">Stories of Holistic Transformation</h2>
+<div class="flex items-center justify-center gap-1 mt-3 text-tertiary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-surface font-bold ml-2">4.92 / 5</span>
+<span class="font-body-sm text-body-sm text-outline">(Over 4,800+ Verified Clean Rituals)</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Review Card 1 -->
+<div class="bg-surface-container-low rounded-2xl p-6 md:p-8 flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex text-tertiary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm px-2.5 py-0.5 rounded-full font-semibold">Sensitive &amp; Reactive</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2">"Calmed my hormonal redness within 10 days"</h4>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-4">
+              "The Kumkumadi Radiance Nectar is completely non-sticky. My barrier was compromised from synthetic peels, and this restored my natural dewiness without clogging pores."
+            </p>
+</div>
+<div class="pt-4 border-t border-surface-container flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md font-bold text-primary">Meera Sengupta</p>
+<p class="font-body-sm text-body-sm text-outline">Verified Buyer · Indiranagar Store</p>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+</div>
+</div>
+<!-- Review Card 2 -->
+<div class="bg-surface-container-low rounded-2xl p-6 md:p-8 flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex text-tertiary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm px-2.5 py-0.5 rounded-full font-semibold">Combination / Acne-Prone</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2">"Delivered via Blinkit in literally 8 minutes!"</h4>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-4">
+              "Needed the Clarifying Neem wash before traveling for a wedding. Placed an order and it was at my hotel in minutes. Efficacy is unmatched—so soothing and fresh."
+            </p>
+</div>
+<div class="pt-4 border-t border-surface-container flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md font-bold text-primary">Rohan Kapadia</p>
+<p class="font-body-sm text-body-sm text-outline">Verified Buyer · Express Delivery</p>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+</div>
+</div>
+<!-- Review Card 3 -->
+<div class="bg-surface-container-low rounded-2xl p-6 md:p-8 flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex text-tertiary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm px-2.5 py-0.5 rounded-full font-semibold">Mature / Dry Skin</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2">"The festive bridal bundle is worth every rupee"</h4>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-4">
+              "Gifted this to my daughter-in-law and ended up buying one for myself. The dark violet miron glass bottles keep the natural extracts so fragrant and active."
+            </p>
+</div>
+<div class="pt-4 border-t border-surface-container flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md font-bold text-primary">Sunita Nair</p>
+<p class="font-body-sm text-body-sm text-outline">Verified Buyer · Store Pickup</p>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- INSTAGRAM & COMMUNITY GALLERY -->
+<section class="w-full bg-surface-container-low py-16">
+<div class="max-w-[1360px] mx-auto px-margin-mobile md:px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg">
+<div>
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary font-semibold">Join The Botanical Circle</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight mt-1">@pureviabotanicals on Instagram</h2>
+</div>
+<a class="mt-4 md:mt-0 font-label-md text-label-md text-primary font-semibold hover:text-primary-container inline-flex items-center gap-1" href="https://instagram.com" rel="noopener noreferrer" target="_blank">
+<span>Follow Ritual Stories</span>
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-md">
+<!-- Reel / Post 1 -->
+<div class="relative aspect-square rounded-xl overflow-hidden group shadow-sm bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Aesthetic closeup of woman gently applying glowing facial elixir with glass dropper in soft golden sunset backlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0tqNRO-cZgDiiWX3AGddWKFZp-QVzZJOQwNqZhWARqdX3TsuOoE9l0fJ3z1aSVfysECFZOUCcEUBSL81S6irR8CROIf1_UmGgyDxD-emyGNHUfF-ias5JLFX54lMF2v62JpMoPDCuQkBt6Xj2h0kPQy6HMpOkOrgO2eK8qcRfgV1GiC3BDpZx1Lx1v_B2Tpmg4ZOMn6ByyWp8OwZ4r1bk3xlbpgbb-BBt627JDA"/>
+<div class="absolute inset-0 bg-primary/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[32px]">play_circle</span>
+</div>
+</div>
+<!-- Reel / Post 2 -->
+<div class="relative aspect-square rounded-xl overflow-hidden group shadow-sm bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Flat lay of sustainable green beauty package being unboxed with natural straw filling and handmade paper notes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDig2XOaa0h8snL6NLUbg6_P0Z6ZqpDgWjukaVL-3jz8ZtCPkqxaFUl2iAoWK-oetNJG8dkz-rge4LnCAe9OUDjxvfsltnqgBooahsxG4ERwRmZvbooUK6kfNTMgVNwWNR9MM3jhwh7fJWYUzWUaGxwU8oKXiCh3-IXroQB5GX4i2TuX_ICHiRiJCvP1gl3lsIoF8lL899AAJs21W9gu0DwzbhWfMuDhrwQb9M3Ng"/>
+<div class="absolute inset-0 bg-primary/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[32px]">favorite</span>
+</div>
+</div>
+<!-- Reel / Post 3 -->
+<div class="relative aspect-square rounded-xl overflow-hidden group shadow-sm bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Fresh organic saffron stigmas and crushed turmeric root on a traditional stone mortar during botanical extraction." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBeUWjW7pdW0pPJBU5ab6acQb56aaUmVicCycGrJzW_l-P8Zv91PdMdMzrihQzNAOF5_vT9Hm8q3H-EbLUzbhFUFz01zGo3Pe1tebajKSGoDiVqDLIO3ogBeC1PaNSt2ou0A_CLHs3vWhSV6y55MSfwTjRyGye1pCkvcGgaoM2UlVUVcuIUiydxlPDt01VoKTbeAqpMD3zX4_3F7JvJ1U-JQPlTo2UgsOLI35Yiw"/>
+<div class="absolute inset-0 bg-primary/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[32px]">photo_camera</span>
+</div>
+</div>
+<!-- Reel / Post 4 -->
+<div class="relative aspect-square rounded-xl overflow-hidden group shadow-sm bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Warm modern apothecary interior customer receiving custom skin diagnostic consultation from herbalist." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGkmXuZqFPb7ysP3r8A8vj-NNrZQvjTDTM2i1_USLbhsmMPWUKZIQ_QqCI32O4x5Gpgt9yqFFd43OT2D1gFyAflUTIhC6h7mTD2534-n3FgjiU03YGCzBxOqvKgr1bP6hQdsCdx5PgUlKnJuQAXC7yqSvJycEpvOPjsnj1nvy3687qiabuAHCzXsW12MHoHvczNqr5bp2tDahnpoA9Z9TkFYJPHaZlTS_Dh2LFNg"/>
+<div class="absolute inset-0 bg-primary/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[32px]">play_circle</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- STORE LOCATOR & PICKUP SANCTUARY MAP SECTION -->
+<section class="w-full bg-surface py-20" id="store-locator">
+<div class="max-w-[1360px] mx-auto px-margin-mobile md:px-margin">
+<div class="bg-surface-container-lowest rounded-3xl p-8 md:p-12 shadow-lg overflow-hidden">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+<!-- Store Information & Booking -->
+<div class="lg:col-span-5 space-y-space-md">
+<div class="inline-flex items-center gap-space-xs bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[16px] text-primary">store</span>
+<span>Flagship Sanctuary Dispensary</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight font-medium">
+              Visit Greenway Sanctuary Store
+            </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              Step in for sensory botanical testing, complimentary skin Dosha diagnosis, and immediate 30-minute click-and-collect fulfillment.
+            </p>
+<div class="space-y-space-sm pt-2">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">location_on</span>
+<div>
+<p class="font-label-md text-label-md font-bold text-on-surface">123 Greenway Promenade, Indiranagar</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Bangalore, KA 560038 / Also in San Francisco Flagship</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">schedule</span>
+<div>
+<p class="font-label-md text-label-md font-bold text-on-surface">Daily: 9:30 AM – 9:30 PM IST</p>
+<p class="font-body-sm text-body-sm text-secondary font-semibold">Store Open Now · Curbside Ready</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">call</span>
+<div>
+<p class="font-label-md text-label-md font-bold text-on-surface">+91 (80) 4122-8900</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Direct Apothecary Concierge</p>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm pt-space-md">
+<a class="bg-primary hover:bg-primary-container text-on-primary px-6 py-3 rounded-full font-label-md text-label-md uppercase tracking-wider transition-all flex items-center gap-space-xs shadow-sm" href="https://maps.google.com" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">directions</span>
+<span>Get Directions</span>
+</a>
+<a class="bg-surface-container hover:bg-surface-container-high text-primary px-6 py-3 rounded-full font-label-md text-label-md uppercase tracking-wider transition-all flex items-center gap-space-xs" href="tel:+918041228900">
+<span class="material-symbols-outlined text-[18px]">call</span>
+<span>Call Store</span>
+</a>
+</div>
+</div>
+<!-- Interactive Location Map View -->
+<div class="lg:col-span-7">
+<div class="w-full h-80 md:h-96 bg-cover bg-center rounded-2xl shadow-inner relative overflow-hidden" data-location="Indiranagar Bangalore, Greenway Promenade" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA9bEJ6rbW-U9sVpBHO3POtq7j92zl88ZWlL9RpapKBGuISrMQbyvcfyO1Bpzqi3-sZu1cvi_fwqCSPEk4o6srWkgGdQLzPA01M1pGrsgrm3by9Y7hyjMVQa0jtABlNNI29rc4c4S-2sqGBoLB9GoD4anQtwRuS_RuUVQx_EHAWQi--c85Kfq9BMOvOHtITE3iZTZfwUZTRvJruq_KGP2v-UmP6gllueqOUqx5Rqw')">
+<div class="absolute inset-0 bg-primary/10 pointer-events-none"></div>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-md flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-sm text-label-sm font-bold text-primary">Live Dispensary Open</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- REASSURANCE BRAND CREDO ROW -->
+<section class="w-full bg-primary text-on-primary py-8">
+<div class="max-w-[1360px] mx-auto px-margin-mobile md:px-margin">
+<div class="flex flex-wrap items-center justify-around gap-6 text-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed text-[24px]">verified</span>
+<span class="font-label-md text-label-md tracking-wider uppercase">100% Ayurvedic Certified</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed text-[24px]">local_shipping</span>
+<span class="font-label-md text-label-md tracking-wider uppercase">Free Shipping on ₹999+</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed text-[24px]">bolt</span>
+<span class="font-label-md text-label-md tracking-wider uppercase">10-Minute Blinkit Availability</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed text-[24px]">published_with_changes</span>
+<span class="font-label-md text-label-md tracking-wider uppercase">Hassle-Free 15-Day Exchange</span>
+</div>
+</div>
+</div>
+</section>
+</div></main>
+<!-- WhatsApp Store Concierge Floating Button -->
+<aside class="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-40">
+  <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-primary text-on-primary px-4 py-2.5 md:px-5 md:py-3 rounded-full shadow-[0_16px_36px_-4px_rgba(36,59,39,0.2)] hover:bg-primary-container transition-all transform hover:-translate-y-0.5 font-label-md text-[13px] font-semibold">
+    <span class="material-symbols-outlined text-[19px] text-tertiary-fixed">chat</span>
+    <span class="hidden sm:inline">WhatsApp Order / In-Store Check</span>
+    <span class="sm:hidden">Concierge</span>
+  </a>
+</aside>
+
+<!-- Shared Footer -->
+<footer class="w-full bg-surface-container-low mt-16 pt-16 pb-24 md:pb-12 shadow-[0_-1px_12px_rgba(0,0,0,0.02)]">
+  <div class="max-w-[1360px] mx-auto px-margin-mobile md:px-margin">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-xl pb-12">
+      <!-- Col 1: Brand & Philosophy -->
+      <div class="lg:col-span-2 space-y-space-md">
+        <div class="flex items-center gap-space-sm">
+          <span class="material-symbols-outlined text-primary text-[28px]">eco</span>
+          <span class="font-headline-sm text-headline-sm text-primary font-bold">Purevia Botanicals</span>
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant max-w-sm">
+          Handcrafted botanical formulations uniting ancient Vedic wisdom with modern clinical dermatology. Ethically sourced, cold-pressed, and consciously preserved in biophotonic miron glass.
+        </p>
+        <div class="flex flex-wrap items-center gap-space-xs pt-space-xs">
+          <div class="flex items-center gap-1.5 bg-surface-container-highest px-3 py-1.5 rounded-full">
+            <span class="material-symbols-outlined text-primary text-[17px]">bolt</span>
+            <span class="font-label-sm text-[11px] text-on-surface font-semibold">Instant 10-Min Delivery via Blinkit</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-surface-container-highest px-3 py-1.5 rounded-full">
+            <span class="material-symbols-outlined text-secondary text-[17px]">verified</span>
+            <span class="font-label-sm text-[11px] text-on-surface font-semibold">ECOCERT Certified</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 2: Formulations -->
+      <div>
+        <h3 class="font-headline-sm text-[18px] text-primary mb-space-md font-semibold">Botanical Care</h3>
+        <ul class="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant">
+          <li><a href="catalog.html" class="hover:text-primary transition-colors">Face Nectars & Elixirs</a></li>
+          <li><a href="catalog.html" class="hover:text-primary transition-colors">Hair Densifying Tonics</a></li>
+          <li><a href="catalog.html" class="hover:text-primary transition-colors">Ayurvedic Body Butters</a></li>
+          <li><a href="festival-ar.html" class="hover:text-primary transition-colors">Festive Gift Hampers</a></li>
+          <li><a href="festival-ar.html" class="hover:text-primary transition-colors">Live AR Color Match</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Flagship Boutique -->
+      <div>
+        <h3 class="font-headline-sm text-[18px] text-primary mb-space-md font-semibold">Flagship Boutique</h3>
+        <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed mb-space-xs">
+          <strong>Greenway Sanctuary Store</strong><br>
+          42 Greenway Promenade, Civil Lines<br>
+          Jaipur, RJ 302006
+        </p>
+        <p class="font-label-sm text-[11px] text-secondary font-semibold uppercase tracking-wider mb-space-sm">
+          Hours: 10:00 AM – 9:00 PM Daily
+        </p>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">
+          concierge@pureviabotanicals.com<br>
+          +91 (0141) 287-4900
+        </p>
+      </div>
+
+      <!-- Col 4: Newsletter -->
+      <div class="space-y-space-md">
+        <h3 class="font-headline-sm text-[18px] text-primary font-semibold">The Botanical Gazette</h3>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">
+          Receive seasonal harvest notes, Ayurvedic rituals, and private salon invites with 15% off your first ritual.
+        </p>
+        <form onsubmit="event.preventDefault(); showToast('Welcome to The Botanical Society! Use code BOTANICAL15 for 15% off.');" class="space-y-space-xs">
+          <div class="flex items-center bg-surface-container-lowest rounded-full p-1 shadow-[0_2px_8px_rgba(49,78,53,0.04)] border border-surface-container-high/60">
+            <input type="email" required placeholder="Your email address" class="w-full px-4 py-2 bg-transparent font-body-sm text-[13px] text-on-surface placeholder:text-outline focus:outline-none">
+            <button type="submit" class="bg-primary text-on-primary px-4 py-2 rounded-full font-label-sm text-[11px] tracking-wider uppercase hover:bg-primary-container transition-colors shrink-0 font-semibold">Join</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Sub-footer -->
+    <div class="pt-8 mt-4 border-t border-surface-container-high flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant font-body-sm text-body-sm">
+      <p>© 2025 Purevia Botanicals Pvt. Ltd. All rights reserved. Cruelty-free & ECOCERT Certified.</p>
+      <div class="flex items-center gap-space-lg font-label-sm text-[12px] uppercase tracking-wider">
+        <a href="#" class="hover:text-primary transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-primary transition-colors">Terms of Ritual</a>
+        <a href="admin.html" class="hover:text-primary transition-colors text-primary font-bold">Store Admin</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Slide-over Cart Drawer -->
+<div id="cart-backdrop" class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-[90] hidden transition-opacity"></div>
+<div id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[440px] bg-surface-container-lowest z-[100] shadow-[0_16px_36px_-4px_rgba(36,59,39,0.2)] flex flex-col translate-x-full transition-transform duration-300">
+  <div class="p-5 md:p-6 border-b border-surface-container-high/60 flex items-center justify-between bg-surface">
+    <div class="flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-primary text-[24px]">shopping_bag</span>
+      <h3 class="font-headline-sm text-[20px] font-bold text-primary">Your Ritual Bag</h3>
+      <span class="cart-count-badge px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-bold">2</span>
+    </div>
+    <button id="cart-close-btn" class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface hover:text-primary transition-colors focus:outline-none" aria-label="Close cart">
+      <span class="material-symbols-outlined text-[20px]">close</span>
+    </button>
+  </div>
+
+  <div class="px-5 md:px-6 py-3.5 bg-surface-container-low border-b border-surface-container-high/40">
+    <p id="free-guasha-text" class="font-body-sm text-[12px] text-on-surface-variant mb-2">
+      Add <strong>₹351</strong> more for a Free Rose Quartz Gua Sha.
+    </p>
+    <div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+      <div id="free-guasha-bar" class="h-full bg-primary transition-all duration-300" style="width: 85%;"></div>
+    </div>
+  </div>
+
+  <div class="flex-1 overflow-y-auto p-5 md:p-6" id="cart-items-scroll">
+    <div id="cart-empty-state" class="hidden text-center py-16 space-y-3">
+      <span class="material-symbols-outlined text-[48px] text-outline">shopping_bag</span>
+      <p class="font-headline-sm text-[18px] text-primary">Your ritual bag is empty</p>
+      <p class="font-body-sm text-[13px] text-on-surface-variant max-w-xs mx-auto">Discover organic formulations crafted for cellular radiance and holistic wellbeing.</p>
+      <a href="catalog.html" class="inline-block mt-2 px-6 py-2.5 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors">Explore Apothecary</a>
+    </div>
+    <div id="cart-items-list" class="space-y-1"></div>
+  </div>
+
+  <div id="cart-footer" class="p-5 md:p-6 border-t border-surface-container-high/60 bg-surface-container-lowest space-y-4">
+    <div class="flex gap-2">
+      <input type="text" id="cart-promo-input" placeholder="Coupon (e.g. BOTANICAL15)" class="flex-1 px-4 py-2 bg-surface-container-low rounded-full font-body-sm text-[13px] text-on-surface placeholder:text-outline border border-surface-container-high focus:outline-none focus:border-primary">
+      <button id="cart-promo-btn" class="px-4 py-2 rounded-full bg-surface-container-high text-primary font-label-sm text-[12px] font-bold hover:bg-secondary-container transition-colors">Apply</button>
+    </div>
+
+    <div class="space-y-1.5 font-body-sm text-[13px]">
+      <div class="flex justify-between text-on-surface-variant">
+        <span>Subtotal</span>
+        <span id="cart-subtotal" class="font-semibold text-on-surface">₹3,348</span>
+      </div>
+      <div id="cart-discount-row" class="flex justify-between text-secondary hidden">
+        <span>Festive Discount</span>
+        <span id="cart-discount" class="font-semibold">-₹0</span>
+      </div>
+      <div class="flex justify-between text-on-surface-variant">
+        <span class="flex items-center gap-1">
+          <span>⚡ Blinkit 10m Delivery</span>
+          <span class="text-[10px] bg-secondary-container text-on-secondary-container px-1.5 py-0.5 rounded font-bold">FREE</span>
+        </span>
+        <span class="font-semibold text-primary">₹0</span>
+      </div>
+      <div class="flex justify-between text-base font-bold text-primary pt-2 border-t border-surface-container-high">
+        <span>Total Estimated</span>
+        <span id="cart-total" class="text-[18px]">₹3,348</span>
+      </div>
+    </div>
+
+    <div class="space-y-2 pt-1">
+      <button onclick="showToast('Dispatching 10-Minute Blinkit Express delivery... Order Placed! 🎉'); setTimeout(closeCartDrawer, 1200);" class="w-full py-3.5 px-6 rounded-full bg-primary text-on-primary font-label-md text-label-md tracking-wider font-semibold shadow-[0_8px_20px_rgba(27,55,32,0.25)] hover:bg-primary-container transition-all flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-[18px] text-tertiary-fixed">bolt</span>
+        <span>Instant 10-Min Delivery via Blinkit</span>
+      </button>
+      <button onclick="showToast('In-Store Pickup order scheduled at Greenway Sanctuary Store!'); setTimeout(closeCartDrawer, 1200);" class="w-full py-2.5 px-6 rounded-full border border-primary text-primary font-label-md text-label-md font-semibold hover:bg-surface-container-low transition-colors flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">storefront</span>
+        <span>Reserve for Free In-Store Pickup</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Navigation Drawer -->
+<div id="mobile-nav-backdrop" class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-[90] hidden transition-opacity"></div>
+<div id="mobile-nav-drawer" class="fixed top-0 right-0 h-full w-[300px] bg-surface z-[100] shadow-2xl flex flex-col translate-x-full transition-transform duration-300">
+  <div class="p-5 border-b border-surface-container flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-[24px]">eco</span>
+      <span class="font-headline-sm text-[18px] font-bold text-primary">Purevia Botanicals</span>
+    </div>
+    <button id="mobile-menu-close" class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface" aria-label="Close navigation">
+      <span class="material-symbols-outlined text-[20px]">close</span>
+    </button>
+  </div>
+  <div class="flex-1 overflow-y-auto p-5 space-y-4">
+    <div class="space-y-1 font-body-md font-medium text-on-surface">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-container-low text-primary font-semibold">
+        <span class="material-symbols-outlined text-[20px]">home</span>
+        <span>Home Storefront</span>
+      </a>
+      <a href="catalog.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">grid_view</span>
+        <span>Shop Catalog & Filters</span>
+      </a>
+      <a href="product.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">spa</span>
+        <span>Wild Rose Serum (PDP)</span>
+      </a>
+      <a href="festival-ar.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[20px] text-tertiary-fixed">view_in_ar</span>
+        <span>Festival Offer & AR Try-On</span>
+      </a>
+      <a href="admin.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">inventory</span>
+        <span>Store & Blinkit Sync Desk</span>
+      </a>
+    </div>
+    <div class="pt-4 border-t border-surface-container space-y-3">
+      <div class="p-3.5 bg-surface-container-low rounded-xl border border-surface-container-high/40">
+        <div class="flex items-center gap-2 text-primary font-semibold text-xs mb-1">
+          <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          <span>Greenway Sanctuary Store</span>
+        </div>
+        <p class="text-[12px] text-on-surface-variant">Civil Lines, Jaipur • Open until 9:00 PM</p>
+      </div>
+      <a href="https://wa.me/" target="_blank" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-full bg-primary text-on-primary text-xs font-semibold">
+        <span class="material-symbols-outlined text-[16px] text-tertiary-fixed">chat</span>
+        <span>WhatsApp Store Concierge</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile Bottom Quick Navigation Bar -->
+<nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface/95 backdrop-blur-md border-t border-surface-container-high px-4 py-2 flex items-center justify-around shadow-[0_-4px_16px_rgba(0,0,0,0.05)]">
+  <a href="index.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary">
+    <span class="material-symbols-outlined text-[22px]">home</span>
+    <span class="text-[10px] font-medium">Home</span>
+  </a>
+  <a href="catalog.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary">
+    <span class="material-symbols-outlined text-[22px]">grid_view</span>
+    <span class="text-[10px] font-medium">Shop</span>
+  </a>
+  <a href="festival-ar.html" class="flex flex-col items-center gap-0.5 text-primary">
+    <span class="material-symbols-outlined text-[22px] text-tertiary-fixed">view_in_ar</span>
+    <span class="text-[10px] font-bold">AR Mirror</span>
+  </a>
+  <button class="cart-open-btn relative flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary">
+    <span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+    <span class="cart-count-badge absolute -top-1 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[9px] font-bold text-on-primary">2</span>
+    <span class="text-[10px] font-medium">Bag</span>
+  </button>
+  <a href="admin.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary">
+    <span class="material-symbols-outlined text-[22px]">inventory</span>
+    <span class="text-[10px] font-medium">Desk</span>
+  </a>
+</nav>
+</body>
+</html>
