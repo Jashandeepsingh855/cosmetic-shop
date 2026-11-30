@@ -273,45 +273,308 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6. Greenway Sanctuary Storefront & Omnichannel Pickup */}
-      <section className="w-full bg-surface-container-low py-6 md:py-8">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-          <div className="p-4 sm:p-6 rounded-xl bg-surface-container-lowest border border-surface-container-high/80 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center">
-            <div className="lg:col-span-8 space-y-1.5">
-              <div className="flex items-center gap-2 text-primary text-[10px] font-semibold uppercase tracking-wider">
-                <span>Sanctuary Experience</span>
+      {/* 6. Customer Reviews & Clinical Proof */}
+      <section className="w-full bg-surface py-8 sm:py-12 border-b border-surface-container">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-6">
+          <div className="text-center max-w-2xl mx-auto space-y-1.5">
+            <span className="text-[11px] font-semibold text-secondary uppercase tracking-wider block">
+              Verified Communal Experiences
+            </span>
+            <h2 className="font-editorial text-[26px] sm:text-[32px] font-medium text-primary tracking-tight">
+              Stories of Holistic Transformation
+            </h2>
+            <div className="flex items-center justify-center gap-1.5 pt-1 text-tertiary">
+              <div className="flex text-amber-600">
+                <span className="material-symbols-outlined text-[18px]">star</span>
+                <span className="material-symbols-outlined text-[18px]">star</span>
+                <span className="material-symbols-outlined text-[18px]">star</span>
+                <span className="material-symbols-outlined text-[18px]">star</span>
+                <span className="material-symbols-outlined text-[18px]">star</span>
               </div>
-              <h2 className="text-[19px] sm:text-[22px] font-bold text-primary">
-                Visit the Greenway Sanctuary Store
-              </h2>
-              <p className="text-[12px] sm:text-[13px] text-on-surface-variant max-w-2xl leading-relaxed">
-                Experience our Ayurvedic Skin Diagnostic Consultation Bar at Civil Lines, Jaipur. Try fresh small-batch formulations, bespoke botanical blending, and free in-store pickup within 30 minutes.
-              </p>
-              <div className="pt-0.5 flex flex-wrap gap-3.5 text-[11px] text-on-surface-variant font-medium">
-                <div className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-primary text-[15px]">location_on</span>
-                  <span>42 Greenway Promenade, Civil Lines, Jaipur</span>
+              <span className="text-[13px] text-primary font-bold ml-1">4.92 / 5</span>
+              <span className="text-[12px] text-on-surface-variant">(Over 4,800+ Verified Clean Rituals)</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
+            {/* Review 1 */}
+            <div className="bg-surface-container-low rounded-2xl p-5 sm:p-6 flex flex-col justify-between border border-surface-container-high/60 shadow-xs hover-lift transition-all">
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex text-amber-600">
+                    <span className="material-symbols-outlined text-[16px]">star</span>
+                    <span className="material-symbols-outlined text-[16px]">star</span>
+                    <span className="material-symbols-outlined text-[16px]">star</span>
+                    <span className="material-symbols-outlined text-[16px]">star</span>
+                    <span className="material-symbols-outlined text-[16px]">star</span>
+                  </div>
+                  <span className="bg-surface-container-lowest text-primary text-[10px] font-semibold px-2 py-0.5 rounded-full border border-surface-container-high/60">
+                    Sensitive &amp; Reactive
+                  </span>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-secondary text-[15px]">schedule</span>
-                  <span>Open Daily 10:00 AM – 9:00 PM</span>
+                <h3 className="text-[14px] font-bold text-primary leading-snug">
+                  "Calmed my hormonal redness within 10 days"
+                </h3>
+                <p className="text-[12px] text-on-surface-variant leading-relaxed">
+                  "The Kumkumadi Radiance Nectar is completely non-sticky. My barrier was compromised from synthetic peels, and this restored my natural dewiness without clogging pores."
+                </p>
+              </div>
+              <div className="pt-3 mt-3 border-t border-surface-container-high/60 flex items-center justify-between">
+                <div>
+                  <p className="text-[12px] font-bold text-primary">Meera Sengupta</p>
+                  <p className="text-[10px] text-on-surface-variant">Verified Buyer · Jaipur Store</p>
                 </div>
+                <span className="material-symbols-outlined text-primary text-[18px]">verified</span>
               </div>
             </div>
 
-            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-2">
-              <Link
-                href="/admin"
-                className="w-full py-2 px-3.5 rounded-full bg-primary text-on-primary font-semibold text-[11px] text-center hover:bg-primary-container transition-all shadow-xs"
-              >
-                Store & Stock Desk →
-              </Link>
-              <Link
-                href="/festival-ar"
-                className="w-full py-1.5 px-3.5 rounded-full border border-surface-container-high text-primary font-medium text-[11px] text-center hover:bg-surface-container-low transition-colors"
-              >
-                Try AR Color Mirror First
-              </Link>
+            {/* Review 2 */}
+            <div className="bg-surface-container-low rounded-2xl p-5 sm:p-6 flex flex-col justify-between border border-surface-container-high/60 shadow-xs hover-lift transition-all">
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex text-amber-600">
+                    <span className="material-symbols-outlined text-[16px]">star</span>
+                    <span className="material-symbols-outlined text-[16px]">star</span>
+                    <span className="material-symbols-outlined text-[16px]">star</span>
+                    <span className="material-symbols-outlined text-[16px]">star</span>
+                    <span className="material-symbols-outlined text-[16px]">star</span>
+                  </div>
+                  <span className="bg-surface-container-lowest text-primary text-[10px] font-semibold px-2 py-0.5 rounded-full border border-surface-container-high/60">
+                    Acne-Prone
+                  </span>
+                </div>
+                <h3 className="text-[14px] font-bold text-primary leading-snug">
+                  "Delivered via Blinkit in literally 8 minutes!"
+                </h3>
+                <p className="text-[12px] text-on-surface-variant leading-relaxed">
+                  "Needed the Clarifying Neem wash before traveling for a wedding. Placed an order and it was at my doorstep in minutes. Efficacy is unmatched—so soothing and fresh."
+                </p>
+              </div>
+              <div className="pt-3 mt-3 border-t border-surface-container-high/60 flex items-center justify-between">
+                <div>
+                  <p className="text-[12px] font-bold text-primary">Rohan Kapadia</p>
+                  <p className="text-[10px] text-on-surface-variant">Verified Buyer · Express Delivery</p>
+                </div>
+                <span className="material-symbols-outlined text-primary text-[18px]">verified</span>
+              </div>
+            </div>
+
+            {/* Review 3 */}
+            <div className="bg-surface-container-low rounded-2xl p-5 sm:p-6 flex flex-col justify-between border border-surface-container-high/60 shadow-xs hover-lift transition-all">
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex text-amber-600">
+                    <span className="material-symbols-outlined text-[16px]">star</span>
+                    <span className="material-symbols-outlined text-[16px]">star</span>
+                    <span className="material-symbols-outlined text-[16px]">star</span>
+                    <span className="material-symbols-outlined text-[16px]">star</span>
+                    <span className="material-symbols-outlined text-[16px]">star</span>
+                  </div>
+                  <span className="bg-surface-container-lowest text-primary text-[10px] font-semibold px-2 py-0.5 rounded-full border border-surface-container-high/60">
+                    Mature / Dry Skin
+                  </span>
+                </div>
+                <h3 className="text-[14px] font-bold text-primary leading-snug">
+                  "The festive bridal bundle is worth every rupee"
+                </h3>
+                <p className="text-[12px] text-on-surface-variant leading-relaxed">
+                  "Gifted this to my sister and ended up buying one for myself. The dark biophotonic violet miron glass bottles keep the natural extracts so fresh, fragrant, and active."
+                </p>
+              </div>
+              <div className="pt-3 mt-3 border-t border-surface-container-high/60 flex items-center justify-between">
+                <div>
+                  <p className="text-[12px] font-bold text-primary">Sunita Nair</p>
+                  <p className="text-[10px] text-on-surface-variant">Verified Buyer · Store Pickup</p>
+                </div>
+                <span className="material-symbols-outlined text-primary text-[18px]">verified</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Instagram & Community Photos and Videos Gallery */}
+      <section className="w-full bg-surface-container-low py-8 sm:py-12 border-b border-surface-container">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-secondary block">
+                Join The Botanical Circle
+              </span>
+              <h2 className="font-editorial text-[24px] sm:text-[30px] font-medium text-primary tracking-tight mt-0.5">
+                @pureviabotanicals on Instagram
+              </h2>
+            </div>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[12px] font-semibold text-primary hover:underline inline-flex items-center gap-1 shrink-0"
+            >
+              <span>Follow Ritual Stories</span>
+              <span className="material-symbols-outlined text-[15px]">open_in_new</span>
+            </a>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {/* Post 1: Video Reel */}
+            <div className="relative aspect-square rounded-xl overflow-hidden group shadow-xs bg-surface-container border border-surface-container-high/60">
+              <img
+                src="/images/botanical-5ca09820b9.jpg"
+                alt="Woman gently applying facial elixir in sunset glow"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white gap-1 p-2">
+                <span className="material-symbols-outlined text-[32px]">play_circle</span>
+                <span className="text-[11px] font-semibold">Sunset Glow Reel</span>
+              </div>
+              <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-xs text-white text-[9px] font-semibold flex items-center gap-1">
+                <span className="material-symbols-outlined text-[11px]">movie</span>
+                <span>Reel</span>
+              </div>
+            </div>
+
+            {/* Post 2: Photo */}
+            <div className="relative aspect-square rounded-xl overflow-hidden group shadow-xs bg-surface-container border border-surface-container-high/60">
+              <img
+                src="/images/botanical-646b7b48fd.jpg"
+                alt="Unboxing sustainable festive ritual package"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white gap-1 p-2">
+                <span className="material-symbols-outlined text-[30px]">favorite</span>
+                <span className="text-[11px] font-semibold">4.8k Likes</span>
+              </div>
+              <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-xs text-white text-[9px] font-semibold flex items-center gap-1">
+                <span className="material-symbols-outlined text-[11px]">photo</span>
+                <span>Post</span>
+              </div>
+            </div>
+
+            {/* Post 3: Photo */}
+            <div className="relative aspect-square rounded-xl overflow-hidden group shadow-xs bg-surface-container border border-surface-container-high/60">
+              <img
+                src="/images/botanical-1b09be274c.jpg"
+                alt="Fresh organic saffron and turmeric root cold extraction"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white gap-1 p-2">
+                <span className="material-symbols-outlined text-[30px]">photo_camera</span>
+                <span className="text-[11px] font-semibold">Harvest № 48</span>
+              </div>
+              <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-xs text-white text-[9px] font-semibold flex items-center gap-1">
+                <span className="material-symbols-outlined text-[11px]">photo</span>
+                <span>Post</span>
+              </div>
+            </div>
+
+            {/* Post 4: Video Reel */}
+            <div className="relative aspect-square rounded-xl overflow-hidden group shadow-xs bg-surface-container border border-surface-container-high/60">
+              <img
+                src="/images/botanical-6ad64d5ebc.jpg"
+                alt="Apothecary interior skin consultation"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white gap-1 p-2">
+                <span className="material-symbols-outlined text-[32px]">play_circle</span>
+                <span className="text-[11px] font-semibold">Boutique Tour</span>
+              </div>
+              <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-xs text-white text-[9px] font-semibold flex items-center gap-1">
+                <span className="material-symbols-outlined text-[11px]">movie</span>
+                <span>Reel</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Store Locator & Interactive Google Maps Section */}
+      <section className="w-full bg-surface py-8 sm:py-12" id="store-locator">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+          <div className="bg-surface-container-lowest rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-xs border border-surface-container-high/80 overflow-hidden">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+              {/* Store Information & Direct Contacts */}
+              <div className="lg:col-span-5 space-y-4">
+                <div className="inline-flex items-center gap-1.5 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider">
+                  <span className="material-symbols-outlined text-[15px] text-primary">store</span>
+                  <span>Flagship Sanctuary Dispensary</span>
+                </div>
+
+                <h3 className="font-editorial text-[24px] sm:text-[30px] text-primary tracking-tight font-medium leading-snug">
+                  Visit Greenway Sanctuary Store
+                </h3>
+
+                <p className="text-[13px] text-on-surface-variant leading-relaxed">
+                  Step in for sensory botanical testing, complimentary skin Dosha diagnosis, and immediate 30-minute click-and-collect fulfillment.
+                </p>
+
+                <div className="space-y-2.5 pt-1 text-[12px] text-on-surface">
+                  <div className="flex items-start gap-2.5">
+                    <span className="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">location_on</span>
+                    <div>
+                      <p className="font-bold">42 Greenway Promenade, Civil Lines</p>
+                      <p className="text-on-surface-variant text-[11px]">Jaipur, RJ 302006 · Also in Indiranagar, Bangalore</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5">
+                    <span className="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">schedule</span>
+                    <div>
+                      <p className="font-bold">Daily: 9:30 AM – 9:30 PM IST</p>
+                      <p className="text-emerald-800 font-semibold text-[11px] flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
+                        <span>Store Open Now · Curbside Pickup Ready</span>
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5">
+                    <span className="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">call</span>
+                    <div>
+                      <p className="font-bold">+91 (0141) 287-4900 / +91 (80) 4122-8900</p>
+                      <p className="text-on-surface-variant text-[11px]">Direct Apothecary Concierge</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                  <a
+                    href="https://maps.google.com/?q=Civil+Lines+Jaipur+Rajasthan"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-primary hover:bg-primary-container text-on-primary px-4 py-2 rounded-full text-[12px] font-semibold transition-all flex items-center gap-1.5 shadow-xs"
+                  >
+                    <span className="material-symbols-outlined text-[16px]">directions</span>
+                    <span>Get Directions on Google Maps</span>
+                  </a>
+
+                  <a
+                    href="tel:+911412874900"
+                    className="bg-surface-container hover:bg-surface-container-high text-primary px-4 py-2 rounded-full text-[12px] font-semibold transition-all flex items-center gap-1.5 border border-surface-container-high"
+                  >
+                    <span className="material-symbols-outlined text-[16px]">call</span>
+                    <span>Call Store</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Interactive Google Map Embed */}
+              <div className="lg:col-span-7 relative">
+                <div className="relative w-full h-[280px] sm:h-[320px] md:h-[360px] rounded-2xl overflow-hidden border border-surface-container-high shadow-xs">
+                  <iframe
+                    src="https://maps.google.com/maps?q=Civil+Lines+Jaipur+Rajasthan&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    title="Greenway Sanctuary Store Google Maps Location"
+                    className="w-full h-full border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                  {/* Floating Live Pill */}
+                  <div className="absolute top-3 right-3 bg-surface/95 backdrop-blur-md px-3 py-1 rounded-full shadow-md flex items-center gap-1.5 border border-surface-container-high pointer-events-none">
+                    <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+                    <span className="text-[10px] font-bold text-primary">Live Dispensary Open (Ready in 30 Mins)</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
