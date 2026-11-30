@@ -25,26 +25,26 @@ export default function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => vo
   return (
     <div className="fixed top-0 w-full z-50">
       {/* 1. Calm, Minimal Announcement Banner */}
-      <div className="w-full bg-[#1b3720] text-[#FAF8F5] py-2 px-4 text-center text-[11px] sm:text-[12px] font-medium tracking-wider flex items-center justify-center gap-2">
+      <div className="w-full bg-[#1b3720] text-[#FAF8F5] py-1.5 px-4 text-center text-[11px] font-medium tracking-wider flex items-center justify-center gap-2">
         <span>Festive Edit: Extra 15% off with code <strong className="text-tertiary-fixed font-bold tracking-normal">BOTANICAL15</strong></span>
         <span className="hidden sm:inline">• Free In-Store Pickup in 30 Mins</span>
       </div>
 
       {/* 2. Primary Navigation Bar */}
-      <header className="h-16 md:h-18 w-full bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E5E0D7] transition-all">
-        <div className="max-w-[1360px] h-full mx-auto px-4 sm:px-6 md:px-8 flex items-center justify-between gap-4">
+      <header className="h-14 md:h-15 w-full bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E5E0D7] transition-all">
+        <div className="max-w-[1280px] h-full mx-auto px-4 sm:px-6 md:px-8 flex items-center justify-between gap-4">
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-            <div className="w-8 h-8 rounded-full bg-[#1b3720] text-[#FAF8F5] flex items-center justify-center shadow-xs shrink-0">
-              <span className="material-symbols-outlined text-[18px] text-tertiary-fixed">spa</span>
+          <Link href="/" className="flex items-center gap-2 shrink-0 group">
+            <div className="w-7 h-7 rounded-full bg-[#1b3720] text-[#FAF8F5] flex items-center justify-center shadow-xs shrink-0">
+              <span className="material-symbols-outlined text-[16px] text-tertiary-fixed">spa</span>
             </div>
-            <span className="font-editorial text-[20px] sm:text-[22px] text-primary tracking-tight font-semibold group-hover:text-primary-container transition-colors">
+            <span className="text-[17px] sm:text-[18px] text-primary tracking-tight font-bold group-hover:text-primary-container transition-colors">
               Purevia Botanicals
             </span>
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-7">
+          <nav className="hidden lg:flex items-center gap-6">
             <Link href="/" className={navClass("/")}>Home</Link>
             <Link href="/catalog" className={navClass("/catalog")}>Shop Catalog</Link>
             <Link href="/product" className={navClass("/product")}>Wild Rose Serum</Link>

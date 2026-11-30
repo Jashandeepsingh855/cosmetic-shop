@@ -96,70 +96,62 @@ export default function FestivalARPage() {
   };
 
   return (
-    <div className="w-full bg-surface py-8 md:py-12 space-y-10">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-10">
+    <div className="w-full bg-surface py-4 md:py-6 space-y-6">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-6">
         {/* Breadcrumb Bar */}
-        <div className="flex items-center gap-2 text-secondary text-[12px] font-medium uppercase tracking-wider">
+        <div className="flex items-center gap-2 text-secondary text-[11px] font-semibold uppercase tracking-wider">
           <Link href="/" className="hover:underline">Home</Link>
           <span>/</span>
-          <span className="text-primary font-semibold">Festive Ritual & Virtual Studio</span>
+          <span className="text-primary font-bold">Festive Ritual & Virtual Studio</span>
         </div>
 
-        {/* 1. Festive Hero Banner */}
-        <div className="relative rounded-2xl overflow-hidden bg-primary text-on-primary p-7 sm:p-10 md:p-12 shadow-sm">
-          <div className="relative z-10 max-w-2xl space-y-4">
-            <span className="inline-block px-3 py-1 rounded-full bg-white/10 text-white text-[11px] font-medium uppercase tracking-wider">
-              Festive Botanical Radiance
+        {/* 1. Festive Hero Strip (Compact & High Contrast) */}
+        <div className="rounded-xl bg-primary text-on-primary py-2.5 px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-bold uppercase tracking-wider">
+              Festive Offer
             </span>
-
-            <h1 className="font-editorial text-[30px] sm:text-[42px] font-medium leading-tight tracking-tight">
-              Honoring Sacred Light & Ayurvedic Radiance
-            </h1>
-
-            <p className="text-[14px] sm:text-[15px] text-white/85 leading-relaxed">
-              Curated festive gift boxes, 24K gold elixirs, and bespoke plant tints. Enjoy 25% off all festive hampers and virtual try-on sets with code below.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <div className="flex items-center bg-black/25 backdrop-blur-md rounded-full px-4 py-2 border border-white/20">
-                <span className="font-mono text-tertiary-fixed font-bold text-[15px] tracking-wider mr-3">
-                  FESTIVE25
-                </span>
-                <button
-                  onClick={handleCopyCode}
-                  className="px-3 py-1 rounded-full bg-white text-primary text-[11px] font-semibold hover:bg-white/90 transition-colors"
-                >
-                  {copiedCode ? "Copied!" : "Copy Code"}
-                </button>
-              </div>
-
-              <div className="text-[12px] text-white/75">
-                Offer ends in 4 days • Free Gua Sha gift on orders above ₹2,499
-              </div>
+            <span className="text-[13px] font-medium text-white/90">
+              Get 25% off festive sets with code
+            </span>
+            <div className="flex items-center bg-black/25 rounded-full px-2.5 py-0.5 border border-white/20 gap-2">
+              <span className="font-mono text-tertiary-fixed font-bold text-[13px] tracking-wider">
+                FESTIVE25
+              </span>
+              <button
+                onClick={handleCopyCode}
+                className="px-2 py-0.5 rounded-full bg-white text-primary text-[10px] font-bold hover:bg-white/90 transition-colors"
+              >
+                {copiedCode ? "Copied!" : "Copy"}
+              </button>
             </div>
+          </div>
+
+          <div className="text-[11px] text-white/80 hidden md:block">
+            Complimentary Rose Quartz Gua Sha on orders &gt; ₹2,499
           </div>
         </div>
 
-        {/* 2. Live Botanical Color Try-On Studio */}
-        <section className="space-y-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-1">
-              <span className="text-[11px] font-semibold text-secondary uppercase tracking-wider block">
-                Virtual Studio
+        {/* 2. Live Botanical Color Try-On Studio (Immediate Viewport Focus) */}
+        <section className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div className="space-y-0.5">
+              <span className="text-[10px] font-bold text-secondary uppercase tracking-wider block">
+                Virtual Studio Mirror
               </span>
-              <h2 className="font-editorial text-[26px] sm:text-[34px] font-medium text-primary">
+              <h1 className="text-[22px] sm:text-[28px] font-bold text-primary tracking-tight">
                 Live Botanical Color Try-On
-              </h2>
-              <p className="text-[13px] sm:text-[14px] text-on-surface-variant max-w-xl">
+              </h1>
+              <p className="text-[12px] sm:text-[13px] text-on-surface-variant max-w-xl">
                 Experience cold-pressed organic mineral tints calibrated for South Asian and global undertones. Drag the comparison slider to view results.
               </p>
             </div>
 
             {/* Split / Full view toggle */}
-            <div className="flex items-center gap-1.5 bg-surface-container-low p-1 rounded-full border border-surface-container-high/60 self-start md:self-auto">
+            <div className="flex items-center gap-1.5 bg-surface-container-low p-1 rounded-full border border-surface-container-high/60 self-start sm:self-auto shrink-0">
               <button
                 onClick={() => setViewMode("split")}
-                className={`px-3 py-1 rounded-full text-[12px] font-medium transition-all ${
+                className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all ${
                   viewMode === "split" ? "bg-primary text-on-primary shadow-xs" : "text-on-surface-variant hover:text-primary"
                 }`}
               >
@@ -167,7 +159,7 @@ export default function FestivalARPage() {
               </button>
               <button
                 onClick={() => setViewMode("full")}
-                className={`px-3 py-1 rounded-full text-[12px] font-medium transition-all ${
+                className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all ${
                   viewMode === "full" ? "bg-primary text-on-primary shadow-xs" : "text-on-surface-variant hover:text-primary"
                 }`}
               >
@@ -177,16 +169,19 @@ export default function FestivalARPage() {
           </div>
 
           {/* Interactive AR Viewport & Control Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            {/* Viewport Frame */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            {/* Viewport Frame (Restrained Max Height) */}
             <div className="lg:col-span-8 bg-surface-container-lowest rounded-2xl overflow-hidden shadow-xs border border-surface-container-high/80 relative">
               {/* Reset to Bare button */}
-              <div className="absolute top-3 right-3 z-30 pointer-events-auto">
+              <div className="absolute top-2.5 right-2.5 z-30 pointer-events-auto">
                 <button
-                  onClick={() => setSliderPercent(0)}
-                  className="px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-primary text-[11px] font-medium hover:bg-white border border-surface-container-high/60 shadow-xs"
+                  onClick={() => {
+                    setViewMode("split");
+                    setSliderPercent(100);
+                  }}
+                  className="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-primary text-[10px] font-bold hover:bg-white border border-surface-container-high/60 shadow-xs"
                 >
-                  Reset to Bare
+                  Reset Bare
                 </button>
               </div>
 
@@ -197,29 +192,32 @@ export default function FestivalARPage() {
                 onMouseMove={handleMouseMove}
                 onMouseUp={handleMouseUp}
                 onTouchMove={handleTouchMove}
-                className="relative w-full aspect-[4/3] md:aspect-[16/10] overflow-hidden select-none bg-surface-container cursor-ew-resize"
+                className="relative w-full aspect-[4/3] md:aspect-[16/10] max-h-[380px] lg:max-h-[420px] overflow-hidden select-none bg-surface-container cursor-ew-resize"
               >
                 {/* Natural Bare Baseline Layer */}
                 <img
-                  src="/images/botanical-e76ad89248.jpg"
+                  src="/images/botanical-21a6e1bd73.jpg"
                   alt="Natural Baseline Complexion"
                   className="absolute inset-0 w-full h-full object-cover"
                 />
 
-                {/* Overlaid Applied Tint Layer (Clipped by slider) */}
+                {/* Overlaid Applied Tint Layer (Right side of slider) */}
                 <div
-                  className="absolute inset-0 h-full overflow-hidden transition-[width] duration-75"
-                  style={{ width: viewMode === "full" ? "100%" : `${sliderPercent}%` }}
+                  className="absolute inset-y-0 right-0 overflow-hidden transition-[width] duration-75"
+                  style={{ width: viewMode === "full" ? "100%" : `${100 - sliderPercent}%` }}
                 >
-                  <div className="relative w-full h-full" style={{ width: "100%", minWidth: "700px" }}>
+                  <div
+                    className="relative w-full h-full"
+                    style={{ width: "100%", minWidth: "600px" }}
+                  >
                     <img
-                      src="/images/botanical-481b83833b.jpg"
+                      src="/images/botanical-21a6e1bd73.jpg"
                       alt="Applied Botanical Tint"
                       className="w-full h-full object-cover"
                     />
                     {/* Dynamic Pigment Blend Overlay */}
                     <div
-                      className="absolute inset-0 mix-blend-multiply opacity-25 pointer-events-none transition-colors duration-300"
+                      className="absolute inset-0 mix-blend-color opacity-60 pointer-events-none transition-colors duration-300"
                       style={{ backgroundColor: activeShade.hex }}
                     />
                   </div>
@@ -233,19 +231,19 @@ export default function FestivalARPage() {
                   >
                     <div className="w-0.5 h-full bg-white shadow-md" />
                     <div className="absolute w-7 h-7 rounded-full bg-white shadow-md flex items-center justify-center text-primary border border-surface-container-high">
-                      <span className="material-symbols-outlined text-[16px]">swap_horiz</span>
+                      <span className="material-symbols-outlined text-[15px]">swap_horiz</span>
                     </div>
                   </div>
                 )}
 
                 {/* Labels */}
-                <div className="absolute bottom-4 left-4 z-20 pointer-events-none">
-                  <span className="px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md text-white text-[10px] font-medium">
+                <div className="absolute bottom-3 left-3 z-20 pointer-events-none">
+                  <span className="px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold">
                     Bare Skin
                   </span>
                 </div>
-                <div className="absolute bottom-4 right-4 z-20 pointer-events-none">
-                  <span className="px-2.5 py-1 rounded-md bg-primary/80 backdrop-blur-md text-white text-[10px] font-medium">
+                <div className="absolute bottom-3 right-3 z-20 pointer-events-none">
+                  <span className="px-2 py-0.5 rounded-md bg-primary/80 backdrop-blur-md text-white text-[10px] font-semibold">
                     {activeShade.name}
                   </span>
                 </div>
@@ -253,12 +251,12 @@ export default function FestivalARPage() {
             </div>
 
             {/* Right Shade Selector Controls */}
-            <div className="lg:col-span-4 bg-surface-container-low p-5 sm:p-6 rounded-2xl border border-surface-container-high/60 space-y-5">
+            <div className="lg:col-span-4 bg-surface-container-low p-4 sm:p-5 rounded-2xl border border-surface-container-high/60 space-y-4">
               {/* Category Pills */}
               <div className="flex items-center gap-1.5">
                 <button
                   onClick={() => setActiveCategory("lip")}
-                  className={`flex-1 py-1.5 rounded-full text-[12px] font-medium transition-all ${
+                  className={`flex-1 py-1 rounded-full text-[11px] font-bold transition-all ${
                     activeCategory === "lip" ? "bg-primary text-on-primary shadow-xs" : "bg-surface-container-lowest text-on-surface-variant hover:text-primary"
                   }`}
                 >
@@ -266,7 +264,7 @@ export default function FestivalARPage() {
                 </button>
                 <button
                   onClick={() => setActiveCategory("blush")}
-                  className={`flex-1 py-1.5 rounded-full text-[12px] font-medium transition-all ${
+                  className={`flex-1 py-1 rounded-full text-[11px] font-bold transition-all ${
                     activeCategory === "blush" ? "bg-primary text-on-primary shadow-xs" : "bg-surface-container-lowest text-on-surface-variant hover:text-primary"
                   }`}
                 >
@@ -274,7 +272,7 @@ export default function FestivalARPage() {
                 </button>
                 <button
                   onClick={() => setActiveCategory("kajal")}
-                  className={`flex-1 py-1.5 rounded-full text-[12px] font-medium transition-all ${
+                  className={`flex-1 py-1 rounded-full text-[11px] font-bold transition-all ${
                     activeCategory === "kajal" ? "bg-primary text-on-primary shadow-xs" : "bg-surface-container-lowest text-on-surface-variant hover:text-primary"
                   }`}
                 >
@@ -283,27 +281,27 @@ export default function FestivalARPage() {
               </div>
 
               {/* Swatch Buttons */}
-              <div className="space-y-2">
-                <span className="text-[11px] font-semibold text-secondary uppercase tracking-wider block">
+              <div className="space-y-1.5">
+                <span className="text-[10px] font-bold text-secondary uppercase tracking-wider block">
                   Select Botanical Pigment
                 </span>
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-2 gap-2">
                   {swatches.map((swatch) => (
                     <button
                       key={swatch.name}
                       onClick={() => setActiveShade(swatch)}
-                      className={`p-2.5 rounded-xl border text-left transition-all flex items-center gap-2 ${
+                      className={`p-2 rounded-xl border text-left transition-all flex items-center gap-2 ${
                         activeShade.name === swatch.name
-                          ? "border-primary bg-surface-container-lowest shadow-xs"
+                          ? "border-primary bg-surface-container-lowest shadow-xs ring-1 ring-primary/20"
                           : "border-surface-container-high bg-surface-container-lowest/60 hover:bg-surface-container-lowest"
                       }`}
                     >
                       <div
-                        className="w-5 h-5 rounded-full shadow-inner border border-black/10 shrink-0"
+                        className="w-4 h-4 rounded-full shadow-inner border border-black/10 shrink-0"
                         style={{ backgroundColor: swatch.hex }}
                       />
                       <div className="min-w-0">
-                        <div className="font-semibold text-[11px] text-primary truncate">{swatch.name}</div>
+                        <div className="font-bold text-[11px] text-primary truncate">{swatch.name}</div>
                         <div className="text-[10px] text-on-surface-variant">₹{swatch.price}</div>
                       </div>
                     </button>
@@ -312,14 +310,14 @@ export default function FestivalARPage() {
               </div>
 
               {/* Active Shade Summary Card */}
-              <div className="p-4 bg-surface-container-lowest rounded-xl border border-surface-container-high/60 space-y-1.5">
+              <div className="p-3 bg-surface-container-lowest rounded-xl border border-surface-container-high/60 space-y-1">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-semibold text-primary text-[13px]">{activeShade.name}</h4>
+                  <h4 className="font-bold text-primary text-[13px]">{activeShade.name}</h4>
                   <span className="font-bold text-primary text-[14px]">₹{activeShade.price}</span>
                 </div>
                 <p className="text-[11px] text-on-surface-variant leading-relaxed">{activeShade.desc}</p>
-                <div className="text-[11px] text-emerald-800 font-medium flex items-center gap-1 pt-1">
-                  <span className="material-symbols-outlined text-[13px]">check_circle</span>
+                <div className="text-[10px] text-emerald-800 font-bold flex items-center gap-1 pt-0.5">
+                  <span className="material-symbols-outlined text-[12px]">check_circle</span>
                   <span>100% Edible Organic Pigment Base</span>
                 </div>
               </div>
@@ -327,10 +325,10 @@ export default function FestivalARPage() {
               {/* Add Look to Ritual Bag */}
               <button
                 onClick={handleAddLookToBag}
-                className="w-full py-3 px-5 rounded-full bg-primary text-on-primary font-semibold text-[13px] hover:bg-primary-container transition-all flex items-center justify-center gap-2 shadow-xs"
+                className="w-full py-2.5 px-4 rounded-full bg-primary text-on-primary font-bold text-[12px] hover:bg-primary-container transition-all flex items-center justify-center gap-1.5 shadow-xs"
               >
-                <span className="material-symbols-outlined text-[16px]">shopping_bag</span>
-                <span>Add to Bag • ₹{activeShade.price}</span>
+                <span className="material-symbols-outlined text-[15px]">shopping_bag</span>
+                <span>Add Look to Bag • ₹{activeShade.price}</span>
               </button>
             </div>
           </div>
