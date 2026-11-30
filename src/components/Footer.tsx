@@ -87,7 +87,7 @@ export default function Footer() {
         </div>
 
         {/* Sub-footer */}
-        <div className="pt-4 border-t border-surface-container-high/50 flex flex-col sm:flex-row items-center justify-between gap-2 text-on-surface-variant text-[11px]">
+        <div className="pt-4 border-t border-surface-container-high/50 flex flex-col sm:flex-row items-center justify-between gap-2 text-on-surface-variant text-[11px] pb-4 md:pb-0 md:pr-28">
           <p>© 2025 Purevia Botanicals Pvt. Ltd. All rights reserved.</p>
           <div className="flex items-center gap-3">
             <Link href="/catalog" className="hover:text-primary transition-colors">Privacy Policy</Link>
