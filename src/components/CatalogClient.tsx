@@ -54,19 +54,19 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
 
   return (
     <div className="space-y-8">
-      {/* Control Bar: Categories, Doshas, Search, Sort */}
-      <div className="p-4 md:p-6 bg-surface-container-low rounded-2xl border border-surface-container-high/60 space-y-4">
+      {/* Control Bar: Categories, Search, Doshas, Sort */}
+      <div className="p-4 sm:p-5 bg-surface-container-low rounded-2xl border border-surface-container-high/60 space-y-4">
         {/* Top Row: Categories & Search */}
-        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap transition-all ${
+                className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-all ${
                   selectedCategory === cat
                     ? "bg-primary text-on-primary shadow-xs"
-                    : "bg-surface-container text-on-surface hover:bg-surface-container-high"
+                    : "bg-surface-container-lowest text-on-surface hover:bg-surface-container"
                 }`}
               >
                 {cat}
@@ -74,30 +74,30 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
             ))}
           </div>
 
-          <div className="relative min-w-[220px]">
-            <span className="material-symbols-outlined absolute left-3 top-2.5 text-[17px] text-outline">search</span>
+          <div className="relative w-full md:w-64">
+            <span className="material-symbols-outlined absolute left-3 top-2 text-[17px] text-outline">search</span>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filter by herb or benefit..."
-              className="w-full pl-9 pr-3 py-2 bg-surface-container-lowest rounded-full text-[13px] border border-surface-container-high focus:outline-none focus:border-primary"
+              placeholder="Search botanical herbs..."
+              className="w-full pl-9 pr-3 py-1.5 bg-surface-container-lowest rounded-full text-[13px] border border-surface-container-high focus:outline-none focus:border-primary"
             />
           </div>
         </div>
 
         {/* Bottom Row: Doshas, Sort, In-Stock Toggle */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-surface-container-high/60 text-[13px]">
-          <div className="flex items-center gap-2 overflow-x-auto">
-            <span className="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">Dosha:</span>
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-surface-container-high/50 text-[12px]">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+            <span className="text-[11px] font-semibold text-secondary uppercase tracking-wider mr-1">Dosha:</span>
             {doshas.map((d) => (
               <button
                 key={d}
                 onClick={() => setSelectedDosha(d)}
-                className={`px-3 py-1 rounded-full text-[12px] font-medium transition-colors ${
+                className={`px-2.5 py-1 rounded-full text-[12px] transition-colors ${
                   selectedDosha === d
-                    ? "bg-secondary-container text-on-secondary-container font-bold"
-                    : "bg-surface text-on-surface-variant hover:text-primary"
+                    ? "bg-secondary-container text-on-secondary-container font-semibold"
+                    : "bg-surface-container-lowest text-on-surface-variant hover:text-primary"
                 }`}
               >
                 {d}
@@ -105,8 +105,8 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
             ))}
           </div>
 
-          <div className="flex items-center gap-4">
-            <label className="flex items-center gap-2 cursor-pointer select-none text-[12px] font-medium text-on-surface">
+          <div className="flex items-center gap-4 ml-auto">
+            <label className="flex items-center gap-1.5 cursor-pointer select-none text-[12px] font-medium text-on-surface">
               <input
                 type="checkbox"
                 checked={onlyInStock}
@@ -116,12 +116,12 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
               <span>In Stock Only</span>
             </label>
 
-            <div className="flex items-center gap-2">
-              <span className="text-[12px] text-on-surface-variant font-medium">Sort:</span>
+            <div className="flex items-center gap-1.5">
+              <span className="text-[12px] text-on-surface-variant">Sort:</span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="px-3 py-1 bg-surface-container-lowest rounded-lg border border-surface-container-high text-[12px] text-on-surface focus:outline-none"
+                className="px-2.5 py-1 bg-surface-container-lowest rounded-lg border border-surface-container-high text-[12px] text-on-surface focus:outline-none"
               >
                 <option value="featured">Featured</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -134,7 +134,7 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
       </div>
 
       {/* Results Count */}
-      <div className="flex items-center justify-between text-[13px] text-on-surface-variant">
+      <div className="flex items-center justify-between text-[13px] text-on-surface-variant px-1">
         <span>Showing <strong>{filteredProducts.length}</strong> botanical formulations</span>
         {(selectedCategory !== "All" || selectedDosha !== "All" || searchQuery) && (
           <button
@@ -145,111 +145,82 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
             }}
             className="text-primary hover:underline text-[12px] font-semibold"
           >
-            Clear all filters
+            Reset filters
           </button>
         )}
       </div>
 
       {/* Products Grid */}
       {filteredProducts.length === 0 ? (
-        <div className="p-16 text-center rounded-2xl bg-surface-container-low border border-surface-container-high/60 space-y-3">
-          <span className="material-symbols-outlined text-[48px] text-outline">search_off</span>
-          <h3 className="font-headline-sm text-[20px] text-primary">No formulations found</h3>
-          <p className="text-[14px] text-on-surface-variant max-w-sm mx-auto">
+        <div className="p-14 text-center rounded-2xl bg-surface-container-low border border-surface-container-high/60 space-y-3">
+          <span className="material-symbols-outlined text-[44px] text-outline">search_off</span>
+          <h3 className="text-[18px] font-semibold text-primary">No formulations found</h3>
+          <p className="text-[13px] text-on-surface-variant max-w-sm mx-auto">
             Try adjusting your dosha filter, category, or search term to discover our wild-harvested potions.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filteredProducts.map((p) => (
             <div
               key={p.id}
-              className="bg-surface-container-lowest rounded-2xl border border-surface-container-high/60 overflow-hidden shadow-xs hover-lift flex flex-col justify-between group"
+              className="bg-surface-container-lowest rounded-2xl border border-surface-container-high/80 overflow-hidden shadow-xs hover-lift flex flex-col justify-between group transition-all"
             >
               <div>
                 <div className="relative aspect-square overflow-hidden bg-surface-container-low">
-                  <img
-                    src={p.image}
-                    alt={p.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-3 left-3 flex flex-col gap-1">
-                    {p.featured && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold">
-                        Bestseller
-                      </span>
-                    )}
-                    {p.dosha && (
-                      <span className="px-2 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-[10px] font-semibold">
-                        {p.dosha}
-                      </span>
-                    )}
-                  </div>
-                  <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-[10px] font-semibold flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[12px] text-tertiary">bolt</span>
-                    10m
-                  </span>
+                  <Link href="/product" className="block w-full h-full">
+                    <img
+                      src={p.image}
+                      alt={p.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </Link>
+                  {p.featured && (
+                    <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-semibold tracking-wide">
+                      Bestseller
+                    </span>
+                  )}
                 </div>
 
-                <div className="p-4 space-y-2">
-                  <span className="text-[10px] font-bold text-secondary uppercase tracking-wider">
+                <div className="p-4 sm:p-5 space-y-1.5">
+                  <span className="text-[10px] font-semibold text-secondary uppercase tracking-wider block">
                     {p.subcategory || p.category}
                   </span>
-                  <Link href="/product" className="block hover:text-primary transition-colors">
-                    <h3 className="font-headline-sm text-[16px] font-bold text-primary leading-snug line-clamp-2">
+                  <Link href="/product" className="block group-hover:text-primary transition-colors">
+                    <h3 className="text-[15px] sm:text-[16px] font-semibold text-primary leading-snug line-clamp-1">
                       {p.name}
                     </h3>
                   </Link>
-                  <p className="text-[12px] text-on-surface-variant line-clamp-2">
+                  <p className="text-[12px] text-on-surface-variant line-clamp-2 leading-relaxed">
                     {p.description}
                   </p>
-                  <div className="text-[11px] text-on-surface-variant font-medium">
-                    Vol: {p.volume || "30ml"}
-                  </div>
                 </div>
               </div>
 
-              <div className="p-4 pt-2 border-t border-surface-container-high/40 space-y-3">
-                <div className="flex items-baseline justify-between">
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="font-headline-sm text-[18px] font-bold text-primary">
-                      ₹{p.price.toLocaleString("en-IN")}
-                    </span>
-                    {p.originalPrice && (
-                      <span className="text-[12px] line-through text-outline">
-                        ₹{p.originalPrice.toLocaleString("en-IN")}
-                      </span>
-                    )}
-                  </div>
-                  <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                      p.inStock ? "bg-emerald-50 text-emerald-800" : "bg-rose-50 text-rose-800"
-                    }`}
-                  >
-                    {p.inStock ? "In Stock" : "Out of Stock"}
+              <div className="p-4 sm:p-5 pt-2 border-t border-surface-container-high/60 flex items-center justify-between gap-3">
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-[18px] font-bold text-primary">
+                    ₹{p.price.toLocaleString("en-IN")}
                   </span>
+                  {p.originalPrice && (
+                    <span className="text-[12px] line-through text-outline">
+                      ₹{p.originalPrice.toLocaleString("en-IN")}
+                    </span>
+                  )}
                 </div>
 
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    onClick={() => handleAdd(p)}
-                    disabled={!p.inStock}
-                    className={`w-full py-2 px-3 rounded-full font-semibold text-[11px] flex items-center justify-center gap-1 transition-all ${
-                      p.inStock
-                        ? "bg-primary text-on-primary hover:bg-primary-container shadow-xs"
-                        : "bg-surface-container-high text-outline cursor-not-allowed"
-                    }`}
-                  >
-                    <span className="material-symbols-outlined text-[15px]">shopping_bag</span>
-                    <span>Add to Bag</span>
-                  </button>
-                  <Link
-                    href="/product"
-                    className="w-full py-2 px-3 rounded-full border border-surface-container-high text-on-surface font-semibold text-[11px] hover:bg-surface-container-low transition-colors flex items-center justify-center"
-                  >
-                    Details
-                  </Link>
-                </div>
+                <button
+                  onClick={() => handleAdd(p)}
+                  disabled={!p.inStock}
+                  className={`py-1.5 px-3.5 rounded-full font-semibold text-[11px] flex items-center gap-1 transition-all shrink-0 ${
+                    p.inStock
+                      ? "bg-primary text-on-primary hover:bg-primary-container shadow-xs"
+                      : "bg-surface-container-high text-outline cursor-not-allowed"
+                  }`}
+                >
+                  <span className="material-symbols-outlined text-[14px]">shopping_bag</span>
+                  <span>{p.inStock ? "Add" : "Out of Stock"}</span>
+                </button>
               </div>
             </div>
           ))}

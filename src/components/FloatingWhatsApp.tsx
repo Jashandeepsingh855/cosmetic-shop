@@ -23,15 +23,15 @@ export default function FloatingWhatsApp() {
   };
 
   return (
-    <aside className="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-40">
+    <aside className="hidden md:flex fixed bottom-5 right-5 z-40">
       <button
         onClick={handleClick}
         disabled={loading}
-        className="flex items-center gap-2 bg-primary text-on-primary px-4 py-2.5 md:px-5 md:py-3 rounded-full shadow-[0_16px_36px_-4px_rgba(36,59,39,0.2)] hover:bg-primary-container transition-all transform hover:-translate-y-0.5 font-label-md text-[13px] font-semibold focus:outline-none"
+        aria-label="WhatsApp Concierge"
+        className="flex items-center gap-2 bg-primary/95 backdrop-blur-md text-on-primary px-3.5 py-2 rounded-full shadow-md hover:bg-primary transition-all hover:-translate-y-0.5 text-[12px] font-medium border border-surface-container-high/40 focus:outline-none"
       >
-        <span className="material-symbols-outlined text-[19px] text-tertiary-fixed">chat</span>
-        <span className="hidden sm:inline">WhatsApp Order / In-Store Check</span>
-        <span className="sm:hidden">Concierge</span>
+        <span className="material-symbols-outlined text-[16px] text-tertiary-fixed">chat</span>
+        <span>Concierge</span>
       </button>
     </aside>
   );

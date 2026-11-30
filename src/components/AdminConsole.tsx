@@ -150,7 +150,7 @@ export default function AdminConsole({
   };
 
   return (
-    <div className="max-w-[1360px] mx-auto px-margin-mobile md:px-margin space-y-8">
+    <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-8">
       {/* Toast Notification */}
       {toastMsg && (
         <div className="fixed top-24 right-6 z-[110] bg-primary text-on-primary px-5 py-3 rounded-2xl shadow-xl text-[13px] font-semibold flex items-center gap-2 border border-tertiary-fixed/30 animate-bounce">
