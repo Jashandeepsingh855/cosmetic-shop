@@ -36,30 +36,30 @@ export default function ProductDetailPage() {
   };
 
   return (
-    <div className="w-full bg-surface py-4 md:py-6">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-8">
+    <div className="w-full bg-surface py-3 md:py-5">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
         {/* Product Hero Grid: Gallery + Purchasing Details */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
           {/* Left Gallery (Fitted to viewport) */}
-          <div className="lg:col-span-5 space-y-3">
-            <div className="relative aspect-square max-h-[360px] sm:max-h-[400px] w-full rounded-2xl overflow-hidden bg-surface-container-low border border-surface-container-high/80 shadow-xs mx-auto">
+          <div className="lg:col-span-5 space-y-2.5">
+            <div className="relative aspect-[4/3] sm:aspect-square max-h-[280px] sm:max-h-[320px] md:max-h-[340px] w-full rounded-xl overflow-hidden bg-surface-container-low border border-surface-container-high/80 shadow-xs mx-auto">
               <img
                 src={images[activeThumb]}
                 alt="Wild Rose & Niacinamide Botanical Radiance Serum"
                 className="w-full h-full object-cover transition-opacity duration-300"
               />
-              <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-[10px] font-semibold">
+              <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-xs text-primary text-[9px] font-semibold">
                 ECOCERT Certified Organic
               </span>
             </div>
 
             {/* Thumbnail Selector */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-0.5 scrollbar-none">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-none">
               {images.map((img, idx) => (
                 <button
                   key={idx}
                   onClick={() => setActiveThumb(idx)}
-                  className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${
+                  className={`w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden border-2 transition-all shrink-0 ${
                     activeThumb === idx ? "border-primary ring-1 ring-primary/20" : "border-surface-container-high opacity-70 hover:opacity-100"
                   }`}
                 >
@@ -71,31 +71,31 @@ export default function ProductDetailPage() {
             {/* AR Virtual Mirror CTA Banner */}
             <Link
               href="/festival-ar"
-              className="py-2.5 px-3.5 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all border border-surface-container-high/60 flex items-center justify-between text-[12px] group"
+              className="py-2 px-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all border border-surface-container-high/60 flex items-center justify-between text-[11px] group"
             >
-              <div className="flex items-center gap-2 text-primary font-medium">
-                <span className="material-symbols-outlined text-[17px] text-tertiary">view_in_ar</span>
+              <div className="flex items-center gap-1.5 text-primary font-medium">
+                <span className="material-symbols-outlined text-[15px] text-tertiary">view_in_ar</span>
                 <span>Test shade on your skin in Virtual AR Mirror</span>
               </div>
-              <span className="material-symbols-outlined text-primary group-hover:translate-x-0.5 transition-transform text-[15px]">
+              <span className="material-symbols-outlined text-primary group-hover:translate-x-0.5 transition-transform text-[14px]">
                 arrow_forward
               </span>
             </Link>
           </div>
 
           {/* Right Purchasing Column */}
-          <div className="lg:col-span-7 space-y-3.5">
+          <div className="lg:col-span-7 space-y-2.5 sm:space-y-3">
             {/* Breadcrumb & Ratings */}
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-              <div className="flex items-center gap-1.5 text-secondary uppercase tracking-wider font-semibold">
+            <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px] sm:text-[11px]">
+              <div className="flex items-center gap-1 text-secondary uppercase tracking-wider font-semibold">
                 <Link href="/" className="hover:underline">Home</Link>
                 <span>/</span>
                 <Link href="/catalog" className="hover:underline">Apothecary</Link>
                 <span>/</span>
                 <span className="text-primary font-bold">Wild Rose Serum</span>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded-full bg-secondary-container/80 text-on-secondary-container font-semibold uppercase tracking-wider text-[10px]">
+              <div className="flex items-center gap-1.5">
+                <span className="px-1.5 py-0.5 rounded-full bg-secondary-container/80 text-on-secondary-container font-semibold uppercase tracking-wider text-[9px]">
                   Tridoshic
                 </span>
                 <span className="text-on-surface-variant font-medium">
@@ -105,27 +105,27 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Product Title & Description */}
-            <div className="space-y-1.5">
-              <h1 className="text-[22px] sm:text-[26px] font-bold text-primary tracking-tight leading-snug">
+            <div className="space-y-1">
+              <h1 className="text-[19px] sm:text-[23px] font-bold text-primary tracking-tight leading-snug">
                 Wild Rose & Niacinamide Botanical Radiance Serum
               </h1>
-              <p className="text-[13px] text-on-surface-variant leading-relaxed">
+              <p className="text-[12px] sm:text-[13px] text-on-surface-variant leading-relaxed">
                 Cold-pressed Rosa Damascena hydrosol united with 5% pure clinical Niacinamide, Kashmiri saffron, and multi-molecular hyaluronic acid. Calibrated to banish dullness and restore cellular moisture.
               </p>
             </div>
 
             {/* Pricing & Volume Selector Box */}
-            <div className="p-3 bg-surface-container-low rounded-xl border border-surface-container-high/60 space-y-2.5">
+            <div className="p-2.5 sm:p-3 bg-surface-container-low rounded-xl border border-surface-container-high/60 space-y-2">
               <div className="flex items-baseline justify-between">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-[22px] sm:text-[24px] font-bold text-primary">
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-[20px] sm:text-[22px] font-bold text-primary">
                     ₹{price.toLocaleString("en-IN")}
                   </span>
-                  <span className="text-[14px] line-through text-outline">
+                  <span className="text-[12px] sm:text-[13px] line-through text-outline">
                     ₹{originalPrice.toLocaleString("en-IN")}
                   </span>
                 </div>
-                <span className="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[9px] font-bold">
                   Save 23%
                 </span>
               </div>
@@ -135,54 +135,54 @@ export default function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedVolume("30ml")}
-                  className={`p-2.5 rounded-lg border text-left transition-all ${
+                  className={`p-2 rounded-lg border text-left transition-all ${
                     selectedVolume === "30ml"
                       ? "border-primary bg-surface-container-lowest shadow-xs ring-1 ring-primary/20"
                       : "border-surface-container-high bg-surface-container-lowest/50 hover:bg-surface-container-lowest"
                   }`}
                 >
-                  <div className="font-bold text-[12px] text-primary">30ml Glass Pipette</div>
-                  <div className="text-[10px] text-on-surface-variant">₹849 • Daily ritual</div>
+                  <div className="font-bold text-[11px] sm:text-[12px] text-primary">30ml Glass Pipette</div>
+                  <div className="text-[9px] sm:text-[10px] text-on-surface-variant">₹849 • Daily ritual</div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setSelectedVolume("50ml")}
-                  className={`p-2.5 rounded-lg border text-left transition-all ${
+                  className={`p-2 rounded-lg border text-left transition-all ${
                     selectedVolume === "50ml"
                       ? "border-primary bg-surface-container-lowest shadow-xs ring-1 ring-primary/20"
                       : "border-surface-container-high bg-surface-container-lowest/50 hover:bg-surface-container-lowest"
                   }`}
                 >
-                  <div className="font-bold text-[12px] text-primary">50ml Apothecary Jar</div>
-                  <div className="text-[10px] text-on-surface-variant">₹1,299 • Save extra 18%</div>
+                  <div className="font-bold text-[11px] sm:text-[12px] text-primary">50ml Apothecary Jar</div>
+                  <div className="text-[9px] sm:text-[10px] text-on-surface-variant">₹1,299 • Save extra 18%</div>
                 </button>
               </div>
             </div>
 
             {/* Action Buttons */}
-            <div className="space-y-2 pt-0.5">
+            <div className="space-y-1.5 pt-0.5">
               <button
                 onClick={handleAddToCart}
-                className="w-full py-3 px-5 rounded-full bg-primary text-on-primary font-semibold text-[13px] hover:bg-primary-container transition-all flex items-center justify-center gap-2 shadow-xs"
+                className="w-full py-2.5 px-4 rounded-full bg-primary text-on-primary font-semibold text-[12px] sm:text-[13px] hover:bg-primary-container transition-all flex items-center justify-center gap-1.5 shadow-xs"
               >
-                <span className="material-symbols-outlined text-[17px]">shopping_bag</span>
+                <span className="material-symbols-outlined text-[16px]">shopping_bag</span>
                 <span>Add to Bag • ₹{price.toLocaleString("en-IN")}</span>
               </button>
 
               <button
                 onClick={() => setIsPickupModalOpen(true)}
-                className="w-full py-2 px-5 rounded-full border border-surface-container-high text-primary font-medium text-[12px] hover:bg-surface-container-low transition-colors flex items-center justify-center gap-1.5"
+                className="w-full py-1.5 px-4 rounded-full border border-surface-container-high text-primary font-medium text-[11px] hover:bg-surface-container-low transition-colors flex items-center justify-center gap-1.5"
               >
-                <span className="material-symbols-outlined text-[16px]">storefront</span>
+                <span className="material-symbols-outlined text-[15px]">storefront</span>
                 <span>Book Free In-Store Pickup (Civil Lines, Jaipur)</span>
               </button>
             </div>
 
             {/* Delivery Guarantee Strip */}
-            <div className="flex items-center gap-1.5 text-[11px] text-on-surface-variant pt-1 border-t border-surface-container-high/50">
-              <span className="material-symbols-outlined text-[15px] text-primary">bolt</span>
-              <span>10-Min Blinkit Delivery in select hubs • Free standard shipping on orders &gt; ₹1,499</span>
+            <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-on-surface-variant pt-1 border-t border-surface-container-high/50">
+              <span className="material-symbols-outlined text-[14px] text-primary">bolt</span>
+              <span>10-Min Blinkit Delivery in select hubs • Free shipping &gt; ₹1,499</span>
             </div>
           </div>
         </div>

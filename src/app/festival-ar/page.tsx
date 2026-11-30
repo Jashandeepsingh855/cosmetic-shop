@@ -664,7 +664,7 @@ export default function FestivalARPage() {
                 onMouseUp={handleMouseUp}
                 onTouchStart={handleTouchMove}
                 onTouchMove={handleTouchMove}
-                className="relative w-full aspect-[4/3] md:aspect-[16/10] max-h-[380px] lg:max-h-[420px] overflow-hidden select-none bg-black cursor-ew-resize"
+                className="relative w-full aspect-[4/3] md:aspect-[16/10] max-h-[290px] sm:max-h-[330px] lg:max-h-[350px] overflow-hidden select-none bg-black cursor-ew-resize"
               >
                 {/* Hidden video element feeding canvas */}
                 <video
@@ -711,7 +711,7 @@ export default function FestivalARPage() {
             </div>
 
             {/* Right Shade Selector & Opacity Controls */}
-            <div className="lg:col-span-4 bg-surface-container-low p-4 sm:p-5 rounded-2xl border border-surface-container-high/60 space-y-4">
+            <div className="lg:col-span-4 bg-surface-container-low p-3.5 sm:p-4 rounded-xl border border-surface-container-high/60 space-y-3">
               {/* Category Pills */}
               <div className="flex items-center gap-1.5">
                 <button
@@ -741,28 +741,28 @@ export default function FestivalARPage() {
               </div>
 
               {/* Swatch Buttons */}
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 <span className="text-[10px] font-bold text-secondary uppercase tracking-wider block">
                   Select Botanical Pigment
                 </span>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-1.5">
                   {CATEGORY_SWATCHES[activeCategory].map((swatch) => (
                     <button
                       key={swatch.name}
                       onClick={() => setActiveShade(swatch)}
-                      className={`p-2 rounded-xl border text-left transition-all flex items-center gap-2 ${
+                      className={`p-1.5 rounded-lg border text-left transition-all flex items-center gap-1.5 ${
                         activeShade.name === swatch.name
                           ? "border-primary bg-surface-container-lowest shadow-xs ring-1 ring-primary/20"
                           : "border-surface-container-high bg-surface-container-lowest/60 hover:bg-surface-container-lowest"
                       }`}
                     >
                       <div
-                        className="w-4 h-4 rounded-full shadow-inner border border-black/10 shrink-0"
+                        className="w-3.5 h-3.5 rounded-full shadow-inner border border-black/10 shrink-0"
                         style={{ backgroundColor: swatch.hex }}
                       />
                       <div className="min-w-0">
-                        <div className="font-bold text-[11px] text-primary truncate">{swatch.name}</div>
-                        <div className="text-[10px] text-on-surface-variant">₹{swatch.price}</div>
+                        <div className="font-bold text-[10px] sm:text-[11px] text-primary truncate">{swatch.name}</div>
+                        <div className="text-[9px] text-on-surface-variant">₹{swatch.price}</div>
                       </div>
                     </button>
                   ))}
@@ -770,7 +770,7 @@ export default function FestivalARPage() {
               </div>
 
               {/* Opacity / Intensity Slider */}
-              <div className="p-3 bg-surface-container-lowest rounded-xl border border-surface-container-high/60 space-y-1.5">
+              <div className="p-2.5 bg-surface-container-lowest rounded-xl border border-surface-container-high/60 space-y-1">
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="font-semibold text-primary">Coverage & Intensity</span>
                   <span className="font-mono font-bold text-secondary">{Math.round(opacity * 100)}%</span>
@@ -791,22 +791,18 @@ export default function FestivalARPage() {
               </div>
 
               {/* Active Shade Summary Card */}
-              <div className="p-3 bg-surface-container-lowest rounded-xl border border-surface-container-high/60 space-y-1">
+              <div className="p-2.5 bg-surface-container-lowest rounded-xl border border-surface-container-high/60 space-y-0.5">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-primary text-[13px]">{activeShade.name}</h4>
-                  <span className="font-bold text-primary text-[14px]">₹{activeShade.price}</span>
+                  <h4 className="font-bold text-primary text-[12px]">{activeShade.name}</h4>
+                  <span className="font-bold text-primary text-[13px]">₹{activeShade.price}</span>
                 </div>
-                <p className="text-[11px] text-on-surface-variant leading-relaxed">{activeShade.desc}</p>
-                <div className="text-[10px] text-emerald-800 font-bold flex items-center gap-1 pt-0.5">
-                  <span className="material-symbols-outlined text-[12px]">check_circle</span>
-                  <span>100% Edible Organic Pigment Base</span>
-                </div>
+                <p className="text-[10px] sm:text-[11px] text-on-surface-variant leading-relaxed line-clamp-1">{activeShade.desc}</p>
               </div>
 
               {/* Add Look to Bag */}
               <button
                 onClick={handleAddLookToBag}
-                className="w-full py-2.5 px-4 rounded-full bg-primary text-on-primary font-bold text-[12px] hover:bg-primary-container transition-all flex items-center justify-center gap-1.5 shadow-xs"
+                className="w-full py-2 px-4 rounded-full bg-primary text-on-primary font-bold text-[12px] hover:bg-primary-container transition-all flex items-center justify-center gap-1.5 shadow-xs"
               >
                 <span className="material-symbols-outlined text-[15px]">shopping_bag</span>
                 <span>Add Look to Bag • ₹{activeShade.price}</span>
@@ -816,30 +812,30 @@ export default function FestivalARPage() {
         </section>
 
         {/* 3. Limited Edition Gift Hampers */}
-        <section className="space-y-6 pt-4 border-t border-surface-container">
-          <div className="text-center max-w-xl mx-auto space-y-1">
-            <span className="text-[11px] font-semibold text-secondary uppercase tracking-widest block">
+        <section className="space-y-4 pt-4 border-t border-surface-container">
+          <div className="text-center max-w-xl mx-auto space-y-0.5">
+            <span className="text-[10px] font-semibold text-secondary uppercase tracking-widest block">
               Heirloom Gift Boxes
             </span>
-            <h2 className="text-[24px] sm:text-[30px] font-bold text-primary tracking-tight">
+            <h2 className="text-[20px] sm:text-[24px] font-bold text-primary tracking-tight">
               Limited Edition Gift Hampers & Combo Boxes
             </h2>
-            <p className="text-[13px] sm:text-[14px] text-on-surface-variant">
+            <p className="text-[12px] sm:text-[13px] text-on-surface-variant">
               Heirloom gift boxes crafted with recycled handmade paper and sealed with pure Vedic beeswax.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="p-5 bg-surface-container-low rounded-2xl border border-surface-container-high/60 space-y-3 hover-lift">
-              <div className="aspect-[4/3] rounded-xl overflow-hidden bg-surface-container-high/30">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-4">
+            <div className="p-3.5 sm:p-4 bg-surface-container-low rounded-xl border border-surface-container-high/60 space-y-2.5 hover-lift">
+              <div className="aspect-[16/10] max-h-[150px] rounded-lg overflow-hidden bg-surface-container-high/30">
                 <img src="/images/botanical-3644534024.jpg" alt="Shubh Sandhya Hamper" className="w-full h-full object-cover" />
               </div>
-              <div className="space-y-1">
-                <h3 className="text-[15px] font-bold text-primary">Shubh Sandhya Radiance Hamper</h3>
-                <p className="text-[12px] text-on-surface-variant leading-relaxed">Wild Rose Serum + Kansa Massager + Terracotta Lip Tint</p>
+              <div className="space-y-0.5">
+                <h3 className="text-[14px] font-bold text-primary">Shubh Sandhya Radiance Hamper</h3>
+                <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">Wild Rose Serum + Kansa Massager + Terracotta Lip Tint</p>
               </div>
-              <div className="flex items-center justify-between pt-2 border-t border-surface-container-high/60">
-                <span className="font-bold text-[17px] text-primary">₹2,799</span>
+              <div className="flex items-center justify-between pt-1.5 border-t border-surface-container-high/60">
+                <span className="font-bold text-[15px] text-primary">₹2,799</span>
                 <button
                   onClick={() =>
                     addToCart({
@@ -850,23 +846,23 @@ export default function FestivalARPage() {
                       image: "/images/botanical-3644534024.jpg",
                     })
                   }
-                  className="px-4 py-1.5 rounded-full bg-primary text-on-primary text-[11px] font-bold hover:bg-primary-container shadow-xs"
+                  className="px-3 py-1 rounded-full bg-primary text-on-primary text-[10px] font-bold hover:bg-primary-container shadow-xs"
                 >
                   Add to Bag
                 </button>
               </div>
             </div>
 
-            <div className="p-5 bg-surface-container-low rounded-2xl border border-surface-container-high/60 space-y-3 hover-lift">
-              <div className="aspect-[4/3] rounded-xl overflow-hidden bg-surface-container-high/30">
+            <div className="p-3.5 sm:p-4 bg-surface-container-low rounded-xl border border-surface-container-high/60 space-y-2.5 hover-lift">
+              <div className="aspect-[16/10] max-h-[150px] rounded-lg overflow-hidden bg-surface-container-high/30">
                 <img src="/images/botanical-de1d47be1b.jpg" alt="Ubtan & Chandan Bridal Glow" className="w-full h-full object-cover" />
               </div>
-              <div className="space-y-1">
-                <h3 className="text-[15px] font-bold text-primary">Ubtan & Chandan Bridal Glow Box</h3>
-                <p className="text-[12px] text-on-surface-variant leading-relaxed">Kumkumadi 24K Taila + Mysore Sandalwood Ubtan + Rose Mist</p>
+              <div className="space-y-0.5">
+                <h3 className="text-[14px] font-bold text-primary">Ubtan & Chandan Bridal Glow Box</h3>
+                <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">Kumkumadi 24K Taila + Mysore Sandalwood Ubtan + Rose Mist</p>
               </div>
-              <div className="flex items-center justify-between pt-2 border-t border-surface-container-high/60">
-                <span className="font-bold text-[17px] text-primary">₹3,450</span>
+              <div className="flex items-center justify-between pt-1.5 border-t border-surface-container-high/60">
+                <span className="font-bold text-[15px] text-primary">₹3,450</span>
                 <button
                   onClick={() =>
                     addToCart({
@@ -877,23 +873,23 @@ export default function FestivalARPage() {
                       image: "/images/botanical-de1d47be1b.jpg",
                     })
                   }
-                  className="px-4 py-1.5 rounded-full bg-primary text-on-primary text-[11px] font-bold hover:bg-primary-container shadow-xs"
+                  className="px-3 py-1 rounded-full bg-primary text-on-primary text-[10px] font-bold hover:bg-primary-container shadow-xs"
                 >
                   Add to Bag
                 </button>
               </div>
             </div>
 
-            <div className="p-5 bg-surface-container-low rounded-2xl border border-surface-container-high/60 space-y-3 hover-lift">
-              <div className="aspect-[4/3] rounded-xl overflow-hidden bg-surface-container-high/30">
+            <div className="p-3.5 sm:p-4 bg-surface-container-low rounded-xl border border-surface-container-high/60 space-y-2.5 hover-lift">
+              <div className="aspect-[16/10] max-h-[150px] rounded-lg overflow-hidden bg-surface-container-high/30">
                 <img src="/images/botanical-4b31360c59.jpg" alt="Vedic Color Triad" className="w-full h-full object-cover" />
               </div>
-              <div className="space-y-1">
-                <h3 className="text-[15px] font-bold text-primary">Vedic Color Triad Palette</h3>
-                <p className="text-[12px] text-on-surface-variant leading-relaxed">3 Botanical Plant Tints (Gulab, Terracotta, Beetroot)</p>
+              <div className="space-y-0.5">
+                <h3 className="text-[14px] font-bold text-primary">Vedic Color Triad Palette</h3>
+                <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">3 Botanical Plant Tints (Gulab, Terracotta, Beetroot)</p>
               </div>
-              <div className="flex items-center justify-between pt-2 border-t border-surface-container-high/60">
-                <span className="font-bold text-[17px] text-primary">₹1,850</span>
+              <div className="flex items-center justify-between pt-1.5 border-t border-surface-container-high/60">
+                <span className="font-bold text-[15px] text-primary">₹1,850</span>
                 <button
                   onClick={() =>
                     addToCart({
@@ -904,7 +900,7 @@ export default function FestivalARPage() {
                       image: "/images/botanical-4b31360c59.jpg",
                     })
                   }
-                  className="px-4 py-1.5 rounded-full bg-primary text-on-primary text-[11px] font-bold hover:bg-primary-container shadow-xs"
+                  className="px-3 py-1 rounded-full bg-primary text-on-primary text-[10px] font-bold hover:bg-primary-container shadow-xs"
                 >
                   Add to Bag
                 </button>
