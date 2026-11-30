@@ -111,7 +111,7 @@ export default function FestivalARPage() {
   // Load sample model image
   useEffect(() => {
     const img = new Image();
-    img.src = "/images/botanical-21a6e1bd73.jpg";
+    img.src = "/images/botanical-b2be23eaa0.jpg";
     img.crossOrigin = "anonymous";
     img.onload = () => {
       sampleImageRef.current = img;
@@ -184,7 +184,7 @@ export default function FestivalARPage() {
       streamRef.current = stream;
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
-        videoRef.current.onloadedmetadata = () => {
+        const playStream = () => {
           videoRef.current?.play().then(() => {
             setIsCameraActive(true);
             setSourceMode("camera");
@@ -192,6 +192,10 @@ export default function FestivalARPage() {
             console.error("Video play error:", err);
           });
         };
+        videoRef.current.onloadedmetadata = playStream;
+        if (videoRef.current.readyState >= 1) {
+          playStream();
+        }
       }
     } catch (err: any) {
       if (err.name === "NotAllowedError" || err.name === "PermissionDeniedError") {
@@ -691,11 +695,13 @@ export default function FestivalARPage() {
                 )}
 
                 {/* Dynamic Labels */}
-                <div className="absolute bottom-3 left-3 z-20 pointer-events-none">
-                  <span className="px-2.5 py-0.5 rounded-md bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold">
-                    Bare Natural
-                  </span>
-                </div>
+                {viewMode === "split" && (
+                  <div className="absolute bottom-3 left-3 z-20 pointer-events-none">
+                    <span className="px-2.5 py-0.5 rounded-md bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold">
+                      Bare Natural
+                    </span>
+                  </div>
+                )}
                 <div className="absolute bottom-3 right-3 z-20 pointer-events-none">
                   <span className="px-2.5 py-0.5 rounded-md bg-primary/90 backdrop-blur-md text-white text-[10px] font-semibold">
                     {activeShade.name} • {activeCategory.toUpperCase()}
