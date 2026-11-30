@@ -2,6 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { getCachedProducts } from "@/lib/cache";
 import ComboCard from "@/components/ComboCard";
+import BlinkitStoreSection from "@/components/BlinkitStoreSection";
+import ShopBoutiqueShowcase from "@/components/ShopBoutiqueShowcase";
 
 export default async function HomePage() {
   const products = await getCachedProducts();
@@ -26,7 +28,7 @@ export default async function HomePage() {
               </h1>
 
               <p className="text-[14px] sm:text-[15px] text-on-surface-variant max-w-xl leading-relaxed">
-                Handcrafted clean botanicals, clinically formulated for radiant resilience. Enjoy same-day store pickup in 30 minutes and lightning-fast local doorstep delivery.
+                Handcrafted clean botanicals, clinically formulated for radiant resilience. Visit our flagship sanctuary in Jaipur or enjoy lightning-fast 10-minute delivery via Blinkit.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -45,6 +47,24 @@ export default async function HomePage() {
                   <span className="material-symbols-outlined text-[17px] text-tertiary">view_in_ar</span>
                   <span>Virtual AR Mirror</span>
                 </Link>
+              </div>
+
+              {/* Quick Commerce & Boutique Quick-Links Strip */}
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <a
+                  href="#blinkit-store"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFE100] hover:bg-[#F4C430] text-black font-bold text-[12px] shadow-xs transition-colors"
+                >
+                  <span className="material-symbols-outlined text-[15px]">bolt</span>
+                  <span>Order on Blinkit (10-Min Delivery)</span>
+                </a>
+                <a
+                  href="#flagship-sanctuary"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-high/70 hover:bg-surface-container-high text-primary font-medium text-[12px] transition-colors"
+                >
+                  <span className="material-symbols-outlined text-[15px]">storefront</span>
+                  <span>Visit Jaipur Sanctuary</span>
+                </a>
               </div>
 
               {/* Trust Badges Row */}
@@ -101,8 +121,8 @@ export default async function HomePage() {
           </div>
           <span className="text-outline/40">•</span>
           <div className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[15px] text-secondary">spa</span>
-            <span>Complimentary Rose Quartz Gua Sha on orders above ₹2,499</span>
+            <span className="material-symbols-outlined text-[15px] text-secondary">storefront</span>
+            <span>Visit our Physical Flagship Boutique in Civil Lines, Jaipur</span>
           </div>
           <span className="text-outline/40">•</span>
           <div className="flex items-center gap-1.5">
@@ -111,11 +131,17 @@ export default async function HomePage() {
           </div>
           <span className="text-outline/40">•</span>
           <div className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[15px] text-secondary">storefront</span>
-            <span>In-Store Ayurvedic Consultations & Quick Pickup</span>
+            <span className="material-symbols-outlined text-[15px] text-secondary">spa</span>
+            <span>In-Store Ayurvedic Consultations &amp; Quick 30-Min Pickup</span>
           </div>
         </div>
       </section>
+
+      {/* 3. Blinkit 10-Minute Store Dispatch Section */}
+      <BlinkitStoreSection />
+
+      {/* 4. Inside Our Physical Sanctuary & Flagship Boutique Showcase */}
+      <ShopBoutiqueShowcase />
 
       {/* 3. Explore by Category */}
       <section className="w-full bg-surface py-6 md:py-8 border-b border-surface-container">

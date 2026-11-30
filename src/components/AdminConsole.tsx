@@ -10,6 +10,7 @@ import {
   addProductAction,
 } from "@/app/actions/adminActions";
 import type { Product, Booking, Order, NewProduct } from "@/db/schema";
+import { initialShopImages, type ShopImage } from "@/data/shopGallery";
 
 export default function AdminConsole({
   initialProducts,
@@ -40,6 +41,15 @@ export default function AdminConsole({
   const [imagePreview, setImagePreview] = useState("/images/botanical-82f3b6e4e3.jpg");
   const [isCompressing, setIsCompressing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+
+  // Shop Boutique Gallery State
+  const [shopImages, setShopImages] = useState<ShopImage[]>(initialShopImages);
+  const [isAddShopModalOpen, setIsAddShopModalOpen] = useState(false);
+  const [newShopTitle, setNewShopTitle] = useState("");
+  const [newShopTag, setNewShopTag] = useState("Dispensary Floor");
+  const [newShopDesc, setNewShopDesc] = useState("");
+  const [newShopImagePreview, setNewShopImagePreview] = useState("/images/botanical-6298a7c918.jpg");
+  const [isShopCompressing, setIsShopCompressing] = useState(false);
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -147,6 +157,57 @@ export default function AdminConsole({
       setName("");
       setDescription("");
     }
+  };
+
+  // Client-side compressed shop image upload handler
+  const handleShopImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsShopCompressing(true);
+    try {
+      const options = {
+        maxSizeMB: 0.3,
+        maxWidthOrHeight: 1200,
+        useWebWorker: true,
+      };
+      const compressed = await imageCompression(file, options);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setNewShopImagePreview(reader.result as string);
+        setIsShopCompressing(false);
+      };
+      reader.readAsDataURL(compressed);
+    } catch (err) {
+      setIsShopCompressing(false);
+      showToast("Could not compress photo. Please try another file.");
+    }
+  };
+
+  const handleAddShopImage = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newShopTitle.trim()) {
+      showToast("Please enter an area title (e.g. Amber Wall, Fragrance Bar)");
+      return;
+    }
+    const newEntry: ShopImage = {
+      id: `shop-${Date.now()}`,
+      title: newShopTitle.trim(),
+      tag: newShopTag,
+      image: newShopImagePreview,
+      description: newShopDesc.trim() || "Authentic boutique dispensary ambiance inside Purevia Sanctuary.",
+    };
+    setShopImages((prev) => [newEntry, ...prev]);
+    setIsAddShopModalOpen(false);
+    setNewShopTitle("");
+    setNewShopDesc("");
+    showToast(`✓ Added "${newEntry.title}" to physical store showcase!`);
+  };
+
+  const handleDeleteShopImage = (id: string, title: string) => {
+    if (!confirm(`Remove "${title}" from store showcase?`)) return;
+    setShopImages((prev) => prev.filter((img) => img.id !== id));
+    showToast(`Removed "${title}" from shop showcase`);
   };
 
   return (
@@ -387,6 +448,62 @@ export default function AdminConsole({
         </div>
       </div>
 
+      {/* Physical Store & Boutique Showcase Gallery Manager */}
+      <div className="bg-surface-container-lowest rounded-3xl border border-surface-container-high/80 overflow-hidden shadow-sm">
+        <div className="p-5 md:p-6 border-b border-surface-container-high/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-2">
+              <h2 className="font-headline-sm text-[20px] font-bold text-primary">
+                Physical Store &amp; Boutique Gallery Showcase
+              </h2>
+              <span className="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-wider">
+                Storefront Live
+              </span>
+            </div>
+            <p className="text-[13px] text-on-surface-variant">
+              Manage physical shop photos shown on the homepage to highlight your brick-and-mortar dispensary, distillation counter, and skin consultation bar.
+            </p>
+          </div>
+          <button
+            onClick={() => setIsAddShopModalOpen(true)}
+            className="px-4 py-2 rounded-full bg-primary text-on-primary text-[12px] font-semibold flex items-center gap-1.5 self-start sm:self-auto hover:bg-primary-container transition-all shadow-xs"
+          >
+            <span className="material-symbols-outlined text-[16px]">add_a_photo</span>
+            <span>Add Shop Photo</span>
+          </button>
+        </div>
+
+        {/* Gallery Cards Grid */}
+        <div className="p-5 md:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {shopImages.map((img) => (
+            <div
+              key={img.id}
+              className="group rounded-2xl overflow-hidden border border-surface-container-high/80 bg-surface-container-low flex flex-col justify-between shadow-xs hover:shadow-md transition-all"
+            >
+              <div className="relative aspect-[16/10] bg-surface-container">
+                <img src={img.image} alt={img.title} className="w-full h-full object-cover" />
+                <span className="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-xs text-primary font-bold text-[9px]">
+                  {img.tag}
+                </span>
+                <button
+                  onClick={() => handleDeleteShopImage(img.id, img.title)}
+                  className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/60 hover:bg-rose-700 text-white flex items-center justify-center transition-colors"
+                  title="Remove from showcase"
+                >
+                  <span className="material-symbols-outlined text-[15px]">delete</span>
+                </button>
+              </div>
+              <div className="p-3.5 space-y-1">
+                <h4 className="font-bold text-[13px] text-primary">{img.title}</h4>
+                <p className="text-[11px] text-on-surface-variant line-clamp-2 leading-relaxed">
+                  {img.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Add Product Modal with Client-Side Image Compression */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
@@ -537,6 +654,136 @@ export default function AdminConsole({
                   className="w-full py-3 px-6 rounded-full bg-primary text-on-primary font-semibold text-[13px] hover:bg-primary-container transition-all flex items-center justify-center gap-2 shadow-sm"
                 >
                   {isSaving ? "Saving to Neon DB..." : "Publish Formulation to Store"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Add Shop Photo Modal */}
+      {isAddShopModalOpen && (
+        <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
+          <div
+            onClick={() => setIsAddShopModalOpen(false)}
+            className="fixed inset-0 bg-[#30312f]/60 backdrop-blur-sm"
+          />
+          <div className="relative w-full max-w-lg bg-surface-container-lowest rounded-3xl shadow-2xl border border-surface-container-high overflow-hidden z-10 max-h-[90vh] flex flex-col">
+            <div className="p-5 bg-surface border-b border-surface-container-high flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="material-symbols-outlined text-primary text-[20px]">add_a_photo</span>
+                <h3 className="font-headline-sm text-[18px] font-bold text-primary">
+                  Add Physical Shop Photo
+                </h3>
+              </div>
+              <button
+                onClick={() => setIsAddShopModalOpen(false)}
+                className="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center hover:bg-surface-container"
+              >
+                <span className="material-symbols-outlined text-[18px]">close</span>
+              </button>
+            </div>
+
+            <form onSubmit={handleAddShopImage} className="p-6 space-y-4 overflow-y-auto">
+              {/* Photo Preview & Upload */}
+              <div className="p-4 bg-surface-container-low rounded-2xl border border-surface-container-high/60 space-y-2">
+                <label className="block text-[11px] font-bold text-primary uppercase tracking-wider">
+                  Shop Photo (Auto-Compressed for Instant Loading)
+                </label>
+                <div className="flex items-center gap-3">
+                  <img
+                    src={newShopImagePreview}
+                    alt="Preview"
+                    className="w-20 h-16 rounded-xl object-cover border border-surface-container-high shadow-xs"
+                  />
+                  <div className="flex-1">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleShopImageUpload}
+                      className="text-[11px] text-on-surface file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-[11px] file:font-semibold file:bg-primary file:text-on-primary hover:file:bg-primary-container"
+                    />
+                    {isShopCompressing && (
+                      <p className="text-[10px] text-secondary font-semibold mt-1">
+                        Compressing photo on client side...
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[12px] font-semibold text-primary mb-1">
+                  Shop Area / Title *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={newShopTitle}
+                  onChange={(e) => setNewShopTitle(e.target.value)}
+                  placeholder="e.g. Amber Wall &amp; Teakwood Shelves"
+                  className="w-full px-3.5 py-2 bg-surface-container-low rounded-xl text-[13px] border border-surface-container-high focus:outline-none focus:border-primary"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[12px] font-semibold text-primary mb-1">
+                    Zone / Tag
+                  </label>
+                  <select
+                    value={newShopTag}
+                    onChange={(e) => setNewShopTag(e.target.value)}
+                    className="w-full px-3.5 py-2 bg-surface-container-low rounded-xl text-[13px] border border-surface-container-high focus:outline-none focus:border-primary"
+                  >
+                    <option value="Dispensary Floor">Dispensary Floor</option>
+                    <option value="Consultation Desk">Consultation Desk</option>
+                    <option value="Distillation Lab">Distillation Lab</option>
+                    <option value="Apothecary Counter">Apothecary Counter</option>
+                    <option value="Curbside Pickup">Curbside Pickup</option>
+                    <option value="Entrance Courtyard">Entrance Courtyard</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[12px] font-semibold text-primary mb-1">
+                    Direct Image URL (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={newShopImagePreview}
+                    onChange={(e) => setNewShopImagePreview(e.target.value)}
+                    placeholder="/images/botanical-..."
+                    className="w-full px-3.5 py-2 bg-surface-container-low rounded-xl text-[13px] border border-surface-container-high focus:outline-none focus:border-primary truncate"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[12px] font-semibold text-primary mb-1">
+                  Ambiance Description / Highlights
+                </label>
+                <textarea
+                  rows={2}
+                  value={newShopDesc}
+                  onChange={(e) => setNewShopDesc(e.target.value)}
+                  placeholder="Describe the physical experience, aromas, or in-store testing available..."
+                  className="w-full px-3.5 py-2 bg-surface-container-low rounded-xl text-[13px] border border-surface-container-high focus:outline-none focus:border-primary"
+                />
+              </div>
+
+              <div className="pt-2 flex justify-end gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setIsAddShopModalOpen(false)}
+                  className="px-4 py-2 rounded-full border border-surface-container-high text-on-surface hover:bg-surface-container-low text-[12px] font-semibold"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2 rounded-full bg-primary hover:bg-primary-container text-on-primary text-[12px] font-semibold shadow-xs"
+                >
+                  Add to Store Gallery
                 </button>
               </div>
             </form>
