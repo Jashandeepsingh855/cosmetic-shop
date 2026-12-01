@@ -24,10 +24,21 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       lenis.raf(time * 1000);
     };
 
+    const handleScrollLock = (e: Event) => {
+      const locked = (e as CustomEvent<boolean>).detail;
+      if (locked) {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    };
+
     gsap.ticker.add(updateTicker);
     gsap.ticker.lagSmoothing(0);
+    window.addEventListener("riddhi-scroll-lock", handleScrollLock);
 
     return () => {
+      window.removeEventListener("riddhi-scroll-lock", handleScrollLock);
       gsap.ticker.remove(updateTicker);
       lenis.destroy();
     };
