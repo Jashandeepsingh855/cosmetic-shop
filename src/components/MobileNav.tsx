@@ -74,6 +74,10 @@ export default function MobileNav({
               <span className="material-symbols-outlined text-[20px] text-secondary">view_in_ar</span>
               <span>Live AR Shade Try-On</span>
             </Link>
+            <Link href="/#blinkit-store" onClick={onClose} className={linkClass("/#blinkit-store")}>
+              <span className="material-symbols-outlined text-[20px] text-secondary">bolt</span>
+              <span>Order with Blinkit (10m)</span>
+            </Link>
             <Link href="/admin" onClick={onClose} className={linkClass("/admin")}>
               <span className="material-symbols-outlined text-[20px]">inventory</span>
               <span>Shopkeeper Counter Desk</span>

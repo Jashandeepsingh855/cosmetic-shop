@@ -108,6 +108,15 @@ export default function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => vo
             <span>WhatsApp Order</span>
           </a>
 
+          {/* Mobile Quick Blinkit Pill (Desktop shows in sub-nav strip below) */}
+          <Link
+            href="/#blinkit-store"
+            className="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-secondary-fixed hover:bg-secondary-container text-on-secondary-fixed border border-secondary/25 text-[11px] font-bold transition-colors shrink-0"
+          >
+            <span className="material-symbols-outlined text-[14px] text-secondary">bolt</span>
+            <span>Blinkit</span>
+          </Link>
+
           <button
             type="button"
             onClick={openCart}
@@ -164,9 +173,24 @@ export default function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => vo
             </nav>
           </div>
 
-          <div className="hidden xl:flex items-center gap-1 text-secondary text-[11px] font-semibold shrink-0">
-            <span className="material-symbols-outlined text-[15px]">pin_drop</span>
-            <span>Station Road Market</span>
+          <div className="flex items-center gap-2.5 shrink-0">
+            <Link
+              href="/#blinkit-store"
+              className="group inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed hover:bg-primary-container text-on-secondary-fixed hover:text-on-primary border border-secondary/25 hover:border-primary-container text-[11px] font-bold tracking-[0.01em] transition-all duration-200 shadow-2xs shrink-0 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary/40"
+            >
+              <span className="material-symbols-outlined text-[14px] text-secondary group-hover:text-secondary-fixed transition-colors">
+                bolt
+              </span>
+              <span>Order with Blinkit</span>
+              <span className="px-1.5 py-0.5 rounded-full bg-primary-container group-hover:bg-secondary-fixed text-secondary-fixed group-hover:text-on-secondary-fixed text-[9px] font-bold leading-none transition-colors">
+                10m
+              </span>
+            </Link>
+
+            <div className="hidden xl:flex items-center gap-1 text-secondary text-[11px] font-semibold shrink-0">
+              <span className="material-symbols-outlined text-[15px]">pin_drop</span>
+              <span>Station Road Market</span>
+            </div>
           </div>
         </div>
       </div>
