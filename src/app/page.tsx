@@ -258,93 +258,80 @@ export default async function HomePage() {
       {/* 7. SOCIAL MEDIA INSTAGRAM REELS & STORE MOMENTS */}
       <InstagramReelsSection />
 
-      {/* 8. LOVED BY NEIGHBORHOOD FAMILIES (3-Column Testimonials) */}
-      <section className="max-w-7xl w-full mx-auto px-3.5 sm:px-6 md:px-10 py-6 sm:py-10">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 sm:mb-6">
+      {/* 8. LOVED BY NEIGHBORHOOD FAMILIES (Swipeable on Mobile, 3-Column Grid on Desktop) */}
+      <section className="max-w-7xl w-full mx-auto px-3.5 sm:px-6 md:px-10 py-6 sm:py-10 overflow-hidden md:overflow-visible">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 mb-4 sm:mb-6">
           <div className="flex items-center gap-2">
-            <h2 className="font-headline-md text-[21px] sm:text-[28px] font-semibold text-primary tracking-tight">
+            <h2 className="font-headline-md text-[20px] sm:text-[28px] font-semibold text-primary tracking-tight">
               Loved by Neighborhood Families
             </h2>
-            <span className="material-symbols-outlined text-secondary text-[19px] sm:text-[22px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+            <span className="material-symbols-outlined text-secondary text-[18px] sm:text-[22px] shrink-0" style={{ fontVariationSettings: "'FILL' 1" }}>
               favorite
             </span>
           </div>
-          <div className="flex items-center gap-1.5 text-[12px] font-semibold text-on-surface">
-            <span className="font-bold whitespace-nowrap">4.9 / 5</span>
-            <div className="flex text-secondary">
-              {[...Array(5)].map((_, idx) => (
-                <span key={idx} className="material-symbols-outlined text-[15px] sm:text-[16px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-                  star
-                </span>
-              ))}
+          <div className="flex items-center justify-between sm:justify-end gap-2 text-[12px] font-semibold text-on-surface">
+            <div className="flex items-center gap-1.5">
+              <span className="font-bold whitespace-nowrap">4.9 / 5</span>
+              <div className="flex text-secondary">
+                {[...Array(5)].map((_, idx) => (
+                  <span key={idx} className="material-symbols-outlined text-[14px] sm:text-[16px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+                    star
+                  </span>
+                ))}
+              </div>
+              <span className="text-outline text-[11px] font-normal whitespace-nowrap">(520+ Reviews)</span>
             </div>
-            <span className="text-outline text-[11px] font-normal whitespace-nowrap">(520+ Reviews)</span>
+            <span className="md:hidden text-[10.5px] font-semibold text-secondary">Swipe →</span>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5">
-          {/* Testimonial 1 */}
-          <div className="bg-surface-container-lowest p-4 sm:p-6 rounded-2xl shadow-xs border border-outline-variant/25 flex flex-col justify-between gap-3 sm:gap-4">
-            <p className="text-[13px] sm:text-[14px] text-on-surface-variant italic leading-relaxed">
-              &ldquo;I used to doubt online stores for duplicate cosmetics. Riddhi Siddhi has been on Station Road for years. Every bottle and lipstick is 100% genuine sealed, and counter rates are cheaper than large supermarkets.&rdquo;
-            </p>
-            <div className="flex items-center gap-3 pt-1">
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-surface-container overflow-hidden shrink-0">
-                <img src="/images/riddhi-480dab419e.jpg" alt="Sarah Mukherjee" className="w-full h-full object-cover" />
-              </div>
-              <div className="flex flex-col">
-                <div className="flex items-center gap-1">
-                  <span className="text-[12px] font-semibold text-on-surface">Sarah Mukherjee</span>
-                  <span className="material-symbols-outlined text-secondary text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-                    verified
-                  </span>
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-1 -mx-3.5 px-3.5 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible scrollbar-none">
+          {[
+            {
+              quote:
+                "I used to doubt online stores for duplicate cosmetics. Riddhi Siddhi has been on Station Road for years. Every bottle and lipstick is 100% genuine sealed, and counter rates are cheaper than large supermarkets.",
+              name: "Sarah Mukherjee",
+              role: "Resident, Civil Lines",
+              img: "/images/riddhi-480dab419e.jpg",
+            },
+            {
+              quote:
+                "Their 15-minute WhatsApp pickup is a lifesaver! I simply send a snapshot of my shampoo and kajal before leaving college, and the packed bag with bill is ready at the billing counter when I reach.",
+              name: "Priya Kapoor",
+              role: "Regular Shopper & Student",
+              img: "/images/riddhi-59a2456e83.jpg",
+            },
+            {
+              quote:
+                "I source my bridal makeup and bulk parlor supplies exclusively from here. Genuine salon-grade products, fresh batch numbers, and always respectable pricing for regular beauty specialists.",
+              name: "Anita Sharma",
+              role: "Owner, Glamour Beauty Parlor",
+              img: "/images/riddhi-d24c3cfe97.jpg",
+            },
+          ].map((review) => (
+            <div
+              key={review.name}
+              className="w-[84%] sm:w-[60%] md:w-auto shrink-0 snap-center bg-surface-container-lowest p-4 sm:p-6 rounded-2xl shadow-xs border border-outline-variant/25 flex flex-col justify-between gap-3 sm:gap-4"
+            >
+              <p className="text-[12.5px] sm:text-[14px] text-on-surface-variant italic leading-relaxed line-clamp-4 md:line-clamp-none">
+                &ldquo;{review.quote}&rdquo;
+              </p>
+              <div className="flex items-center gap-3 pt-1">
+                <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-surface-container overflow-hidden shrink-0">
+                  <img src={review.img} alt={review.name} className="w-full h-full object-cover" />
                 </div>
-                <span className="text-[11px] text-outline">Resident, Civil Lines</span>
+                <div className="flex flex-col min-w-0">
+                  <div className="flex items-center gap-1">
+                    <span className="text-[12px] font-semibold text-on-surface truncate">{review.name}</span>
+                    <span className="material-symbols-outlined text-secondary text-[14px] sm:text-[15px] shrink-0" style={{ fontVariationSettings: "'FILL' 1" }}>
+                      verified
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-outline truncate">{review.role}</span>
+                </div>
               </div>
             </div>
-          </div>
-
-          {/* Testimonial 2 */}
-          <div className="bg-surface-container-lowest p-4 sm:p-6 rounded-2xl shadow-xs border border-outline-variant/25 flex flex-col justify-between gap-3 sm:gap-4">
-            <p className="text-[13px] sm:text-[14px] text-on-surface-variant italic leading-relaxed">
-              &ldquo;Their 15-minute WhatsApp pickup is a lifesaver! I simply send a snapshot of my shampoo and kajal before leaving college, and the packed bag with bill is ready at the billing counter when I reach.&rdquo;
-            </p>
-            <div className="flex items-center gap-3 pt-1">
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-surface-container overflow-hidden shrink-0">
-                <img src="/images/riddhi-59a2456e83.jpg" alt="Priya Kapoor" className="w-full h-full object-cover" />
-              </div>
-              <div className="flex flex-col">
-                <div className="flex items-center gap-1">
-                  <span className="text-[12px] font-semibold text-on-surface">Priya Kapoor</span>
-                  <span className="material-symbols-outlined text-secondary text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-                    verified
-                  </span>
-                </div>
-                <span className="text-[11px] text-outline">Regular Shopper &amp; Student</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Testimonial 3 */}
-          <div className="bg-surface-container-lowest p-4 sm:p-6 rounded-2xl shadow-xs border border-outline-variant/25 flex flex-col justify-between gap-3 sm:gap-4">
-            <p className="text-[13px] sm:text-[14px] text-on-surface-variant italic leading-relaxed">
-              &ldquo;I source my bridal makeup and bulk parlor supplies exclusively from here. Genuine salon-grade products, fresh batch numbers, and always respectable pricing for regular beauty specialists.&rdquo;
-            </p>
-            <div className="flex items-center gap-3 pt-1">
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-surface-container overflow-hidden shrink-0">
-                <img src="/images/riddhi-d24c3cfe97.jpg" alt="Anita Sharma" className="w-full h-full object-cover" />
-              </div>
-              <div className="flex flex-col">
-                <div className="flex items-center gap-1">
-                  <span className="text-[12px] font-semibold text-on-surface">Anita Sharma</span>
-                  <span className="material-symbols-outlined text-secondary text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-                    verified
-                  </span>
-                </div>
-                <span className="text-[11px] text-outline">Owner, Glamour Beauty Parlor</span>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
