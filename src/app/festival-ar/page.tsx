@@ -500,8 +500,8 @@ export default function FestivalARPage() {
   };
 
   return (
-    <div className="w-full bg-surface pt-4 pb-20">
-      <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div className="w-full bg-surface pt-3 sm:pt-4 pb-8 sm:pb-16 overflow-x-clip">
+      <div className="max-w-[1140px] mx-auto px-3.5 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
         {/* 1. Compact Header & Breadcrumb */}
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -823,110 +823,93 @@ export default function FestivalARPage() {
           </div>
         </section>
 
-        {/* 2. Curated Counter Combos */}
-        <section className="space-y-4 pt-6 border-t border-outline-variant/20">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <span className="text-[11px] font-semibold text-secondary uppercase tracking-widest block">
+        {/* 2. Curated Counter Combos (Horizontal Swipe Strip on Mobile, 3-Column Grid on Desktop) */}
+        <section className="space-y-3.5 sm:space-y-4 pt-5 sm:pt-6 border-t border-outline-variant/20">
+          <div className="flex items-end justify-between gap-2">
+            <div className="min-w-0">
+              <span className="text-[10.5px] sm:text-[11px] font-semibold text-secondary uppercase tracking-widest block">
                 Station Road Counter Combos
               </span>
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-primary tracking-tight mt-0.5">
+              <h2 className="font-display text-[19px] sm:text-2xl font-bold text-primary tracking-tight mt-0.5 leading-snug">
                 Curated Everyday &amp; Festive Combos
               </h2>
             </div>
-            <Link
-              href="/catalog"
-              className="text-xs font-semibold text-primary hover:text-secondary transition-colors inline-flex items-center gap-1"
-            >
-              <span>Browse Full Store</span>
-              <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
-            </Link>
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="md:hidden text-[10.5px] font-semibold text-secondary">Swipe →</span>
+              <Link
+                href="/catalog"
+                className="text-[11.5px] sm:text-xs font-semibold text-primary hover:text-secondary transition-colors inline-flex items-center gap-1 whitespace-nowrap"
+              >
+                <span className="hidden sm:inline">Browse Full Store</span>
+                <span className="sm:hidden">Full Store</span>
+                <span className="material-symbols-outlined text-[14px] sm:text-[15px]">arrow_forward</span>
+              </Link>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            <div className="p-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/25 space-y-2.5 shadow-xs">
-              <div className="aspect-[16/10] max-h-[160px] rounded-xl overflow-hidden bg-surface-container-low">
-                <img src="/images/riddhi-9bacf8635e.jpg" alt="Bridal Beauty Hamper" className="w-full h-full object-cover" />
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-1 -mx-3.5 px-3.5 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible scrollbar-none">
+            {[
+              {
+                id: "festive-bridal-basket",
+                name: "Festive Bridal Glow Gift Basket",
+                size: "Curated Counter Gift Kit",
+                subtitle: "Lip Shades + Compact + Serum + Micellar Duo",
+                price: 1899,
+                image: "/images/riddhi-9bacf8635e.jpg",
+                alt: "Bridal Beauty Hamper",
+              },
+              {
+                id: "matte-lipstick-trio",
+                name: "Matte Lipstick & Liner Trio",
+                size: "Counter Value Set",
+                subtitle: "Ruler + Pioneer + Swiss Beauty Cherry Liner",
+                price: 1099,
+                image: "/images/riddhi-f13e5a8593.jpg",
+                alt: "Lip Shade Trio",
+              },
+              {
+                id: "daily-express-bag",
+                name: "Daily Routine Express Bag",
+                size: "15-Min Pickup Combo",
+                subtitle: "Pond's Gel + Eyeconic Kajal + Garnier Cleanser",
+                price: 649,
+                image: "/images/riddhi-f7f1548118.jpg",
+                alt: "15-Min Express Essentials",
+              },
+            ].map((combo) => (
+              <div
+                key={combo.id}
+                className="w-[78%] sm:w-[55%] md:w-auto shrink-0 snap-center p-3.5 sm:p-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/25 flex flex-col justify-between gap-2.5 shadow-xs"
+              >
+                <div className="space-y-2.5">
+                  <div className="w-full aspect-[16/10] max-h-[155px] sm:max-h-[160px] rounded-xl overflow-hidden bg-surface-container-low">
+                    <img src={combo.image} alt={combo.alt} className="w-full h-full object-cover" />
+                  </div>
+                  <div className="space-y-0.5">
+                    <h3 className="text-[13.5px] sm:text-[14px] font-bold text-primary line-clamp-1">{combo.name}</h3>
+                    <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">{combo.subtitle}</p>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between pt-2 border-t border-outline-variant/20">
+                  <span className="font-bold text-[15px] text-primary">₹{combo.price.toLocaleString("en-IN")}</span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      addToCart({
+                        id: combo.id,
+                        name: combo.name,
+                        size: combo.size,
+                        price: combo.price,
+                        image: combo.image,
+                      })
+                    }
+                    className="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary text-[11px] font-semibold hover:bg-primary transition-colors"
+                  >
+                    Add to Bag
+                  </button>
+                </div>
               </div>
-              <div className="space-y-0.5">
-                <h3 className="text-[14px] font-bold text-primary">Festive Bridal Glow Gift Basket</h3>
-                <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">Lip Shades + Compact + Serum + Micellar Duo</p>
-              </div>
-              <div className="flex items-center justify-between pt-2 border-t border-outline-variant/20">
-                <span className="font-bold text-[15px] text-primary">₹1,899</span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    addToCart({
-                      id: "festive-bridal-basket",
-                      name: "Festive Bridal Glow Gift Basket",
-                      size: "Curated Counter Gift Kit",
-                      price: 1899,
-                      image: "/images/riddhi-9bacf8635e.jpg",
-                    })
-                  }
-                  className="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary text-[11px] font-semibold hover:bg-primary transition-colors"
-                >
-                  Add to Bag
-                </button>
-              </div>
-            </div>
-
-            <div className="p-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/25 space-y-2.5 shadow-xs">
-              <div className="aspect-[16/10] max-h-[160px] rounded-xl overflow-hidden bg-surface-container-low">
-                <img src="/images/riddhi-f13e5a8593.jpg" alt="Lip Shade Trio" className="w-full h-full object-cover" />
-              </div>
-              <div className="space-y-0.5">
-                <h3 className="text-[14px] font-bold text-primary">Matte Lipstick &amp; Liner Trio</h3>
-                <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">Ruler + Pioneer + Swiss Beauty Cherry Liner</p>
-              </div>
-              <div className="flex items-center justify-between pt-2 border-t border-outline-variant/20">
-                <span className="font-bold text-[15px] text-primary">₹1,099</span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    addToCart({
-                      id: "matte-lipstick-trio",
-                      name: "Matte Lipstick & Liner Trio",
-                      size: "Counter Value Set",
-                      price: 1099,
-                      image: "/images/riddhi-f13e5a8593.jpg",
-                    })
-                  }
-                  className="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary text-[11px] font-semibold hover:bg-primary transition-colors"
-                >
-                  Add to Bag
-                </button>
-              </div>
-            </div>
-
-            <div className="p-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/25 space-y-2.5 shadow-xs">
-              <div className="aspect-[16/10] max-h-[160px] rounded-xl overflow-hidden bg-surface-container-low">
-                <img src="/images/riddhi-f7f1548118.jpg" alt="15-Min Express Essentials" className="w-full h-full object-cover" />
-              </div>
-              <div className="space-y-0.5">
-                <h3 className="text-[14px] font-bold text-primary">Daily Routine Express Bag</h3>
-                <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">Pond&apos;s Gel + Eyeconic Kajal + Garnier Cleanser</p>
-              </div>
-              <div className="flex items-center justify-between pt-2 border-t border-outline-variant/20">
-                <span className="font-bold text-[15px] text-primary">₹649</span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    addToCart({
-                      id: "daily-express-bag",
-                      name: "Daily Routine Express Bag",
-                      size: "15-Min Pickup Combo",
-                      price: 649,
-                      image: "/images/riddhi-f7f1548118.jpg",
-                    })
-                  }
-                  className="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary text-[11px] font-semibold hover:bg-primary transition-colors"
-                >
-                  Add to Bag
-                </button>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
       </div>
