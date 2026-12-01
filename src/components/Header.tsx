@@ -33,18 +33,19 @@ export default function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => vo
   return (
     <header className="fixed top-0 left-0 w-full z-50 bg-surface/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
       {/* Top Utility Strip */}
-      <div className="w-full bg-primary-container text-on-primary py-1.5 px-4 sm:px-6 md:px-10">
-        <div className="max-w-7xl mx-auto flex items-center justify-between text-[11px] font-semibold tracking-wide">
-          <div className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[14px]">local_shipping</span>
-            <span>Free Delivery Over ₹499</span>
+      <div className="w-full bg-primary-container text-on-primary py-1.5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 grid grid-cols-2 md:grid-cols-3 items-center text-[11px] font-semibold tracking-wide">
+          <div className="flex items-center gap-1.5 justify-self-start">
+            <span className="material-symbols-outlined text-[14px] text-secondary-fixed">schedule</span>
+            <span className="hidden sm:inline">Open Daily: 9:00 AM – 10:00 PM</span>
+            <span className="sm:hidden">9 AM – 10 PM</span>
           </div>
-          <div className="hidden md:flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[14px]">storefront</span>
+          <div className="hidden md:flex items-center gap-1.5 justify-self-center">
+            <span className="material-symbols-outlined text-[14px] text-secondary-fixed">storefront</span>
             <span>15-Minute Local Counter Pickup</span>
           </div>
-          <div className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[14px]">verified</span>
+          <div className="flex items-center gap-1.5 justify-self-end">
+            <span className="material-symbols-outlined text-[14px] text-secondary-fixed">verified</span>
             <span className="hidden sm:inline">100% Genuine Sealed Products</span>
             <span className="sm:hidden">100% Original</span>
           </div>
