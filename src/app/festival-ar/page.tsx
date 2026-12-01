@@ -500,70 +500,53 @@ export default function FestivalARPage() {
   };
 
   return (
-    <div className="w-full bg-surface py-6 md:py-10 space-y-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 space-y-6">
-        {/* Breadcrumb Bar */}
-        <div className="flex items-center gap-2 text-secondary text-[11px] font-semibold uppercase tracking-wider">
-          <Link href="/" className="hover:underline">Home</Link>
-          <span>/</span>
-          <span className="text-primary font-bold">Riddhi Siddhi Live AR Shade Mirror</span>
-        </div>
-
-        {/* 1. Festive Promo Strip */}
-        <div className="rounded-2xl bg-primary-container text-on-primary py-3 px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 shadow-xs">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase tracking-wider">
-              Counter Promo
-            </span>
-            <span className="text-[13px] font-medium text-white/95">
-              Save up to 35% below MRP + extra Festive Discount with code
-            </span>
-            <div className="flex items-center bg-primary rounded-full px-2.5 py-0.5 border border-white/20 gap-2">
-              <span className="font-mono text-secondary-fixed font-bold text-[13px] tracking-wider">
-                FESTIVE25
-              </span>
-              <button
-                onClick={handleCopyCode}
-                className="px-2 py-0.5 rounded-full bg-white text-primary text-[10px] font-bold hover:bg-white/90 transition-colors"
-              >
-                {copiedCode ? "Copied!" : "Copy"}
-              </button>
-            </div>
-          </div>
-
-          <div className="text-[11px] text-secondary-fixed hidden md:block font-semibold">
-            Ready at Station Road Mirror Desk #1 in 15 mins
-          </div>
-        </div>
-
-        {/* 2. Live Shade AR Try-On Studio */}
+    <div className="w-full bg-surface pt-4 pb-20">
+      <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        {/* 1. Compact Header & Breadcrumb */}
         <section className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] text-on-surface-variant">
+              <Link href="/" className="hover:text-primary transition-colors">Home</Link>
+              <span>/</span>
+              <span className="text-on-surface font-medium">Live AR Shade Mirror</span>
+            </nav>
+
+            <button
+              type="button"
+              onClick={handleCopyCode}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed/60 hover:bg-secondary-fixed text-on-secondary-fixed border border-secondary/20 text-[11px] font-semibold transition-colors"
+            >
+              <span>Festive Offer: Code</span>
+              <span className="font-mono font-bold">FESTIVE25</span>
+              <span className="text-[10px] opacity-80">• {copiedCode ? "Copied" : "Copy"}</span>
+            </button>
+          </div>
+
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div className="space-y-0.5">
-              <span className="text-[11px] font-bold text-secondary uppercase tracking-wider block">
-                Virtual Counter Mirror
-              </span>
-              <h1 className="font-headline-lg text-[26px] sm:text-[34px] font-medium text-primary tracking-tight leading-tight">
+            <div className="space-y-1">
+              <h1 className="font-display text-2xl sm:text-[30px] font-bold text-primary tracking-tight leading-tight">
                 Live AR Shade Try-On Studio
               </h1>
-              <p className="text-[13px] sm:text-[14px] text-on-surface-variant max-w-xl">
-                Test lipsticks, cheek tints, and smudge-proof kajal live on your front camera or uploaded photo before picking up at our counter.
+              <p className="text-[13px] text-on-surface-variant max-w-xl leading-snug">
+                Preview lipsticks, cheek tints, and smudge-proof kajal on your camera or photo before picking up at our counter.
               </p>
             </div>
 
-            {/* Split / Full view toggle */}
-            <div className="flex items-center gap-1.5 bg-surface-container-low p-1 rounded-full border border-surface-container-high/60 self-start sm:self-auto shrink-0">
+            {/* Split / Full View Toggle */}
+            <div className="flex items-center gap-1 bg-surface-container-lowest p-1 rounded-full border border-outline-variant/25 self-start sm:self-auto shrink-0 shadow-xs">
               <button
+                type="button"
                 onClick={() => setViewMode("split")}
-                className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all ${
+                className={`px-3.5 py-1 rounded-full text-[11px] font-semibold transition-all ${
                   viewMode === "split" ? "bg-primary text-on-primary shadow-xs" : "text-on-surface-variant hover:text-primary"
                 }`}
               >
                 Split View
               </button>
               <button
+                type="button"
                 onClick={() => setViewMode("full")}
-                className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all ${
+                className={`px-3.5 py-1 rounded-full text-[11px] font-semibold transition-all ${
                   viewMode === "full" ? "bg-primary text-on-primary shadow-xs" : "text-on-surface-variant hover:text-primary"
                 }`}
               >
@@ -572,32 +555,34 @@ export default function FestivalARPage() {
             </div>
           </div>
 
-          {/* Interactive AR Viewport & Control Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            {/* Viewport Frame */}
-            <div className="lg:col-span-8 bg-surface-container-lowest rounded-2xl overflow-hidden shadow-xs border border-surface-container-high/80 relative flex flex-col">
+          {/* Interactive AR Viewport & Control Layout (Equal-Height Balanced Columns) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:items-stretch">
+            {/* Left Viewport Frame (Full-Bleed Warm Framing, Zero Black Sidebars) */}
+            <div className="lg:col-span-7 bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm border border-outline-variant/25 flex flex-col">
               {/* Camera / Source Control Bar */}
-              <div className="p-3 bg-surface-container-low border-b border-surface-container-high/60 flex flex-wrap items-center justify-between gap-2.5 z-30">
+              <div className="px-3.5 py-2.5 bg-surface-container-low/70 border-b border-outline-variant/20 flex flex-wrap items-center justify-between gap-2 z-30">
                 <div className="flex items-center gap-2">
                   {!isCameraActive ? (
                     <button
+                      type="button"
                       onClick={startCamera}
-                      className="px-3.5 py-1.5 rounded-full bg-primary text-on-primary text-[11px] font-bold hover:bg-primary-container transition-all flex items-center gap-1.5 shadow-xs"
+                      className="px-3.5 py-1.5 rounded-full bg-primary text-on-primary text-[11px] font-semibold hover:bg-primary-container transition-all flex items-center gap-1.5 shadow-xs"
                     >
-                      <span className="material-symbols-outlined text-[16px]">videocam</span>
+                      <span className="material-symbols-outlined text-[15px]">videocam</span>
                       <span>Start Live Camera</span>
                     </button>
                   ) : (
                     <button
+                      type="button"
                       onClick={stopCamera}
-                      className="px-3.5 py-1.5 rounded-full bg-rose-700 text-white text-[11px] font-bold hover:bg-rose-800 transition-all flex items-center gap-1.5 shadow-xs"
+                      className="px-3.5 py-1.5 rounded-full bg-rose-700 text-white text-[11px] font-semibold hover:bg-rose-800 transition-all flex items-center gap-1.5 shadow-xs"
                     >
-                      <span className="material-symbols-outlined text-[16px]">videocam_off</span>
+                      <span className="material-symbols-outlined text-[15px]">videocam_off</span>
                       <span>Stop Camera</span>
                     </button>
                   )}
 
-                  <label className="px-3 py-1.5 rounded-full bg-surface-container text-primary text-[11px] font-semibold hover:bg-surface-container-high cursor-pointer transition-colors flex items-center gap-1">
+                  <label className="px-3 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant/30 text-on-surface text-[11px] font-semibold hover:bg-surface-container cursor-pointer transition-colors flex items-center gap-1">
                     <span className="material-symbols-outlined text-[15px]">upload</span>
                     <span>Upload Photo</span>
                     <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
@@ -605,37 +590,39 @@ export default function FestivalARPage() {
 
                   {sourceMode !== "sample" && (
                     <button
+                      type="button"
                       onClick={useSampleModel}
-                      className="px-3 py-1.5 rounded-full border border-surface-container-high text-on-surface-variant text-[11px] font-semibold hover:bg-surface-container transition-colors"
+                      className="px-3 py-1.5 rounded-full border border-outline-variant/30 text-on-surface-variant text-[11px] font-semibold hover:bg-surface-container transition-colors"
                     >
                       Model Photo
                     </button>
                   )}
                 </div>
 
-                {/* Status Indicator */}
+                {/* Status & Reset */}
                 <div className="flex items-center gap-2 text-[11px]">
                   {isCameraActive ? (
-                    <span className="flex items-center gap-1.5 text-emerald-800 font-bold bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                      <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-                      <span>{faceDetected ? "Live Face Mesh Active" : "Live Camera (Mirror)"}</span>
+                    <span className="flex items-center gap-1.5 text-emerald-800 font-semibold bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
+                      <span>{faceDetected ? "Face Mesh Live" : "Mirror Active"}</span>
                     </span>
                   ) : sourceMode === "upload" ? (
-                    <span className="text-primary font-semibold bg-surface-container px-2 py-0.5 rounded-full">
-                      Custom Selfie
+                    <span className="text-primary font-semibold bg-surface-container px-2.5 py-0.5 rounded-full">
+                      Uploaded Photo
                     </span>
                   ) : (
                     <span className="text-on-surface-variant font-medium">
-                      {isModelLoading ? "AI Loading..." : "Sample Portrait"}
+                      {isModelLoading ? "Loading AR..." : "Sample Portrait"}
                     </span>
                   )}
 
                   <button
+                    type="button"
                     onClick={() => {
                       setViewMode("split");
                       setSliderPercent(100);
                     }}
-                    className="px-2.5 py-1 rounded-full bg-surface-container-lowest text-primary text-[10px] font-bold hover:bg-white border border-surface-container-high/60 shadow-xs"
+                    className="px-2.5 py-1 rounded-full bg-surface-container-lowest text-primary text-[11px] font-semibold hover:bg-white border border-outline-variant/30"
                   >
                     Reset Bare
                   </button>
@@ -644,9 +631,9 @@ export default function FestivalARPage() {
 
               {/* Error Banner if Camera Fails */}
               {cameraError && (
-                <div className="p-3 bg-amber-50 border-b border-amber-200 text-amber-900 text-[12px] flex items-center justify-between gap-3">
+                <div className="px-3.5 py-2.5 bg-amber-50 border-b border-amber-200 text-amber-900 text-[12px] flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[18px] text-amber-700">warning</span>
+                    <span className="material-symbols-outlined text-[17px] text-amber-700">warning</span>
                     <span>{cameraError}</span>
                   </div>
                   <label className="px-3 py-1 bg-amber-800 text-white rounded-full text-[10px] font-bold cursor-pointer shrink-0 hover:bg-amber-900">
@@ -664,9 +651,8 @@ export default function FestivalARPage() {
                 onMouseUp={handleMouseUp}
                 onTouchStart={handleTouchMove}
                 onTouchMove={handleTouchMove}
-                className="relative w-full aspect-[4/3] md:aspect-[16/10] max-h-[290px] sm:max-h-[330px] lg:max-h-[350px] overflow-hidden select-none bg-black cursor-ew-resize"
+                className="relative flex-1 min-h-[300px] sm:min-h-[340px] max-h-[390px] overflow-hidden select-none bg-surface-container-low cursor-ew-resize"
               >
-                {/* Hidden video element feeding canvas */}
                 <video
                   ref={videoRef}
                   playsInline
@@ -675,158 +661,190 @@ export default function FestivalARPage() {
                   style={{ display: "none", transform: "scaleX(-1)" }}
                 />
 
-                {/* Main Dynamic Canvas */}
                 <canvas
                   ref={canvasRef}
-                  className="w-full h-full object-contain bg-[#1a1c1b]"
+                  className="w-full h-full object-cover object-[50%_20%]"
                 />
 
-                {/* Vertical Divider Slider Handle */}
                 {viewMode === "split" && (
                   <div
                     className="absolute top-0 bottom-0 z-20 flex items-center justify-center cursor-ew-resize pointer-events-none"
                     style={{ left: `${sliderPercent}%` }}
                   >
                     <div className="w-0.5 h-full bg-white shadow-md" />
-                    <div className="absolute w-7 h-7 rounded-full bg-white shadow-md flex items-center justify-center text-primary border border-surface-container-high">
+                    <div className="absolute w-7 h-7 rounded-full bg-white shadow-md flex items-center justify-center text-primary border border-outline-variant/30">
                       <span className="material-symbols-outlined text-[15px]">swap_horiz</span>
                     </div>
                   </div>
                 )}
 
-                {/* Dynamic Labels */}
                 {viewMode === "split" && (
                   <div className="absolute bottom-3 left-3 z-20 pointer-events-none">
-                    <span className="px-2.5 py-0.5 rounded-md bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-black/55 backdrop-blur-md text-white text-[10px] font-semibold">
                       Bare Natural
                     </span>
                   </div>
                 )}
                 <div className="absolute bottom-3 right-3 z-20 pointer-events-none">
-                  <span className="px-2.5 py-0.5 rounded-md bg-primary/90 backdrop-blur-md text-white text-[10px] font-semibold">
-                    {activeShade.name} • {activeCategory.toUpperCase()}
+                  <span className="px-2.5 py-0.5 rounded-full bg-primary/90 backdrop-blur-md text-white text-[10px] font-semibold">
+                    {activeShade.name}
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Right Shade Selector & Opacity Controls */}
-            <div className="lg:col-span-4 bg-surface-container-low p-3.5 sm:p-4 rounded-xl border border-surface-container-high/60 space-y-3">
-              {/* Category Pills */}
-              <div className="flex items-center gap-1.5">
-                <button
-                  onClick={() => handleCategoryChange("lip")}
-                  className={`flex-1 py-1 rounded-full text-[11px] font-bold transition-all ${
-                    activeCategory === "lip" ? "bg-primary text-on-primary shadow-xs" : "bg-surface-container-lowest text-on-surface-variant hover:text-primary"
-                  }`}
-                >
-                  Lip Tint
-                </button>
-                <button
-                  onClick={() => handleCategoryChange("blush")}
-                  className={`flex-1 py-1 rounded-full text-[11px] font-bold transition-all ${
-                    activeCategory === "blush" ? "bg-primary text-on-primary shadow-xs" : "bg-surface-container-lowest text-on-surface-variant hover:text-primary"
-                  }`}
-                >
-                  Cheek Dew
-                </button>
-                <button
-                  onClick={() => handleCategoryChange("kajal")}
-                  className={`flex-1 py-1 rounded-full text-[11px] font-bold transition-all ${
-                    activeCategory === "kajal" ? "bg-primary text-on-primary shadow-xs" : "bg-surface-container-lowest text-on-surface-variant hover:text-primary"
-                  }`}
-                >
-                  Kajal
-                </button>
-              </div>
+            {/* Right Shade Selector & Controls (Clean, Uncrowded, Zero Truncation) */}
+            <div className="lg:col-span-5 bg-surface-container-lowest p-4 sm:p-5 rounded-2xl border border-outline-variant/25 shadow-sm flex flex-col justify-between gap-3.5">
+              <div className="space-y-3.5">
+                {/* Category Tabs */}
+                <div className="grid grid-cols-3 gap-1.5 bg-surface-container-low p-1 rounded-full border border-outline-variant/20">
+                  <button
+                    type="button"
+                    onClick={() => handleCategoryChange("lip")}
+                    className={`py-1.5 rounded-full text-[11px] font-semibold transition-all ${
+                      activeCategory === "lip" ? "bg-primary text-on-primary shadow-xs" : "text-on-surface-variant hover:text-primary"
+                    }`}
+                  >
+                    Lip Tint
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleCategoryChange("blush")}
+                    className={`py-1.5 rounded-full text-[11px] font-semibold transition-all ${
+                      activeCategory === "blush" ? "bg-primary text-on-primary shadow-xs" : "text-on-surface-variant hover:text-primary"
+                    }`}
+                  >
+                    Cheek Dew
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleCategoryChange("kajal")}
+                    className={`py-1.5 rounded-full text-[11px] font-semibold transition-all ${
+                      activeCategory === "kajal" ? "bg-primary text-on-primary shadow-xs" : "text-on-surface-variant hover:text-primary"
+                    }`}
+                  >
+                    Kajal
+                  </button>
+                </div>
 
-              {/* Swatch Buttons */}
-              <div className="space-y-1">
-                <span className="text-[10px] font-bold text-secondary uppercase tracking-wider block">
-                  Select Botanical Pigment
-                </span>
-                <div className="grid grid-cols-2 gap-1.5">
-                  {CATEGORY_SWATCHES[activeCategory].map((swatch) => (
-                    <button
-                      key={swatch.name}
-                      onClick={() => setActiveShade(swatch)}
-                      className={`p-1.5 rounded-lg border text-left transition-all flex items-center gap-1.5 ${
-                        activeShade.name === swatch.name
-                          ? "border-primary bg-surface-container-lowest shadow-xs ring-1 ring-primary/20"
-                          : "border-surface-container-high bg-surface-container-lowest/60 hover:bg-surface-container-lowest"
-                      }`}
-                    >
-                      <div
-                        className="w-3.5 h-3.5 rounded-full shadow-inner border border-black/10 shrink-0"
-                        style={{ backgroundColor: swatch.hex }}
-                      />
-                      <div className="min-w-0">
-                        <div className="font-bold text-[10px] sm:text-[11px] text-primary truncate">{swatch.name}</div>
-                        <div className="text-[9px] text-on-surface-variant">₹{swatch.price}</div>
-                      </div>
-                    </button>
-                  ))}
+                {/* Swatch Grid */}
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="font-semibold uppercase tracking-wider text-secondary">Select Shade</span>
+                    <span className="text-on-surface-variant">Tested at Desk #1</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    {CATEGORY_SWATCHES[activeCategory].map((swatch) => {
+                      const [mainLabel, subLabel] = swatch.name.split(" (");
+                      const cleanSub = subLabel ? subLabel.replace(")", "") : null;
+                      const isSelected = activeShade.name === swatch.name;
+
+                      return (
+                        <button
+                          key={swatch.name}
+                          type="button"
+                          onClick={() => setActiveShade(swatch)}
+                          className={`p-2 rounded-xl border text-left transition-all flex items-center gap-2.5 ${
+                            isSelected
+                              ? "border-primary bg-primary/5 ring-1 ring-primary/20"
+                              : "border-outline-variant/30 bg-surface-container-lowest hover:border-outline-variant/70"
+                          }`}
+                        >
+                          <div
+                            className="w-4 h-4 rounded-full border border-black/10 shrink-0"
+                            style={{ backgroundColor: swatch.hex }}
+                          />
+                          <div className="min-w-0 flex-1">
+                            <div className="font-semibold text-[11px] text-on-surface truncate leading-tight">
+                              {mainLabel}
+                            </div>
+                            <div className="text-[10px] text-on-surface-variant truncate leading-tight">
+                              {cleanSub ? `${cleanSub} • ₹${swatch.price}` : `₹${swatch.price}`}
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Coverage & Intensity Slider */}
+                <div className="p-3 bg-surface-container-low/70 rounded-xl border border-outline-variant/20 space-y-1.5">
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="font-semibold text-on-surface">Shade Intensity</span>
+                    <span className="font-mono font-bold text-secondary">{Math.round(opacity * 100)}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0.2"
+                    max="1.0"
+                    step="0.05"
+                    value={opacity}
+                    onChange={(e) => setOpacity(parseFloat(e.target.value))}
+                    className="w-full accent-primary h-1.5 bg-surface-container rounded-lg cursor-pointer"
+                  />
+                  <div className="flex justify-between text-[10px] text-on-surface-variant">
+                    <span>Sheer Coat</span>
+                    <span>Full Matte Pigment</span>
+                  </div>
                 </div>
               </div>
 
-              {/* Opacity / Intensity Slider */}
-              <div className="p-2.5 bg-surface-container-lowest rounded-xl border border-surface-container-high/60 space-y-1">
-                <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-semibold text-primary">Coverage & Intensity</span>
-                  <span className="font-mono font-bold text-secondary">{Math.round(opacity * 100)}%</span>
-                </div>
-                <input
-                  type="range"
-                  min="0.2"
-                  max="1.0"
-                  step="0.05"
-                  value={opacity}
-                  onChange={(e) => setOpacity(parseFloat(e.target.value))}
-                  className="w-full accent-primary h-1.5 bg-surface-container rounded-lg cursor-pointer"
-                />
-                <div className="flex justify-between text-[9px] text-on-surface-variant">
-                  <span>Soft Feathered</span>
-                  <span>Vivid Mineral</span>
+              {/* Clean Active Selection Note + Aligned CTA Row */}
+              <div className="space-y-2.5 pt-2 border-t border-outline-variant/20">
+                <p className="text-[11px] text-on-surface-variant truncate">
+                  <span className="font-semibold text-on-surface">{activeShade.name}:</span> {activeShade.desc}
+                </p>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={handleAddLookToBag}
+                    className="h-10 px-3 rounded-full bg-primary-container hover:bg-primary text-on-primary font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-xs"
+                  >
+                    <span className="material-symbols-outlined text-[15px]">shopping_bag</span>
+                    <span>Add Look • ₹{activeShade.price}</span>
+                  </button>
+
+                  <a
+                    href={`https://wa.me/919876543210?text=${encodeURIComponent(
+                      `Hi Riddhi Siddhi Cosmetics, I tried ${activeShade.name} on your AR Mirror (₹${activeShade.price}) and want to reserve/order it!`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="h-10 px-3 rounded-full bg-secondary-fixed hover:bg-secondary-container text-on-secondary-fixed border border-secondary/25 font-bold text-xs transition-colors flex items-center justify-center gap-1.5"
+                  >
+                    <span className="material-symbols-outlined text-[15px] text-secondary">chat</span>
+                    <span>Order on WhatsApp</span>
+                  </a>
                 </div>
               </div>
-
-              {/* Active Shade Summary Card */}
-              <div className="p-2.5 bg-surface-container-lowest rounded-xl border border-surface-container-high/60 space-y-0.5">
-                <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-primary text-[12px]">{activeShade.name}</h4>
-                  <span className="font-bold text-primary text-[13px]">₹{activeShade.price}</span>
-                </div>
-                <p className="text-[10px] sm:text-[11px] text-on-surface-variant leading-relaxed line-clamp-1">{activeShade.desc}</p>
-              </div>
-
-              {/* Add Look to Bag */}
-              <button
-                onClick={handleAddLookToBag}
-                className="w-full py-2 px-4 rounded-full bg-primary text-on-primary font-bold text-[12px] hover:bg-primary-container transition-all flex items-center justify-center gap-1.5 shadow-xs"
-              >
-                <span className="material-symbols-outlined text-[15px]">shopping_bag</span>
-                <span>Add Look to Bag • ₹{activeShade.price}</span>
-              </button>
             </div>
           </div>
         </section>
 
-        {/* 3. Limited Edition Gift Hampers */}
-        <section className="space-y-4 pt-6 border-t border-outline-variant/30">
-          <div className="text-center max-w-xl mx-auto space-y-1">
-            <span className="text-[10px] font-semibold text-secondary uppercase tracking-widest block">
-              Counter Festive &amp; Bridal Hampers
-            </span>
-            <h2 className="font-headline-md text-[22px] sm:text-[26px] font-medium text-primary tracking-tight">
-              Curated Everyday &amp; Festive Combos
-            </h2>
-            <p className="text-[12px] sm:text-[13px] text-on-surface-variant">
-              Genuine distributor-sealed cosmetic bundles packed fresh at Station Road counter.
-            </p>
+        {/* 2. Curated Counter Combos */}
+        <section className="space-y-4 pt-6 border-t border-outline-variant/20">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span className="text-[11px] font-semibold text-secondary uppercase tracking-widest block">
+                Station Road Counter Combos
+              </span>
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-primary tracking-tight mt-0.5">
+                Curated Everyday &amp; Festive Combos
+              </h2>
+            </div>
+            <Link
+              href="/catalog"
+              className="text-xs font-semibold text-primary hover:text-secondary transition-colors inline-flex items-center gap-1"
+            >
+              <span>Browse Full Store</span>
+              <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            <div className="p-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/30 space-y-2.5 hover-lift">
+            <div className="p-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/25 space-y-2.5 shadow-xs">
               <div className="aspect-[16/10] max-h-[160px] rounded-xl overflow-hidden bg-surface-container-low">
                 <img src="/images/riddhi-9bacf8635e.jpg" alt="Bridal Beauty Hamper" className="w-full h-full object-cover" />
               </div>
@@ -834,9 +852,10 @@ export default function FestivalARPage() {
                 <h3 className="text-[14px] font-bold text-primary">Festive Bridal Glow Gift Basket</h3>
                 <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">Lip Shades + Compact + Serum + Micellar Duo</p>
               </div>
-              <div className="flex items-center justify-between pt-2 border-t border-outline-variant/25">
+              <div className="flex items-center justify-between pt-2 border-t border-outline-variant/20">
                 <span className="font-bold text-[15px] text-primary">₹1,899</span>
                 <button
+                  type="button"
                   onClick={() =>
                     addToCart({
                       id: "festive-bridal-basket",
@@ -846,14 +865,14 @@ export default function FestivalARPage() {
                       image: "/images/riddhi-9bacf8635e.jpg",
                     })
                   }
-                  className="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary text-[11px] font-bold hover:bg-primary shadow-xs"
+                  className="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary text-[11px] font-semibold hover:bg-primary transition-colors"
                 >
                   Add to Bag
                 </button>
               </div>
             </div>
 
-            <div className="p-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/30 space-y-2.5 hover-lift">
+            <div className="p-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/25 space-y-2.5 shadow-xs">
               <div className="aspect-[16/10] max-h-[160px] rounded-xl overflow-hidden bg-surface-container-low">
                 <img src="/images/riddhi-f13e5a8593.jpg" alt="Lip Shade Trio" className="w-full h-full object-cover" />
               </div>
@@ -861,9 +880,10 @@ export default function FestivalARPage() {
                 <h3 className="text-[14px] font-bold text-primary">Matte Lipstick &amp; Liner Trio</h3>
                 <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">Ruler + Pioneer + Swiss Beauty Cherry Liner</p>
               </div>
-              <div className="flex items-center justify-between pt-2 border-t border-outline-variant/25">
+              <div className="flex items-center justify-between pt-2 border-t border-outline-variant/20">
                 <span className="font-bold text-[15px] text-primary">₹1,099</span>
                 <button
+                  type="button"
                   onClick={() =>
                     addToCart({
                       id: "matte-lipstick-trio",
@@ -873,14 +893,14 @@ export default function FestivalARPage() {
                       image: "/images/riddhi-f13e5a8593.jpg",
                     })
                   }
-                  className="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary text-[11px] font-bold hover:bg-primary shadow-xs"
+                  className="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary text-[11px] font-semibold hover:bg-primary transition-colors"
                 >
                   Add to Bag
                 </button>
               </div>
             </div>
 
-            <div className="p-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/30 space-y-2.5 hover-lift">
+            <div className="p-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/25 space-y-2.5 shadow-xs">
               <div className="aspect-[16/10] max-h-[160px] rounded-xl overflow-hidden bg-surface-container-low">
                 <img src="/images/riddhi-f7f1548118.jpg" alt="15-Min Express Essentials" className="w-full h-full object-cover" />
               </div>
@@ -888,9 +908,10 @@ export default function FestivalARPage() {
                 <h3 className="text-[14px] font-bold text-primary">Daily Routine Express Bag</h3>
                 <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">Pond&apos;s Gel + Eyeconic Kajal + Garnier Cleanser</p>
               </div>
-              <div className="flex items-center justify-between pt-2 border-t border-outline-variant/25">
+              <div className="flex items-center justify-between pt-2 border-t border-outline-variant/20">
                 <span className="font-bold text-[15px] text-primary">₹649</span>
                 <button
+                  type="button"
                   onClick={() =>
                     addToCart({
                       id: "daily-express-bag",
@@ -900,7 +921,7 @@ export default function FestivalARPage() {
                       image: "/images/riddhi-f7f1548118.jpg",
                     })
                   }
-                  className="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary text-[11px] font-bold hover:bg-primary shadow-xs"
+                  className="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary text-[11px] font-semibold hover:bg-primary transition-colors"
                 >
                   Add to Bag
                 </button>
