@@ -16,7 +16,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Header onOpenMobileNav={() => setMobileNavOpen(true)} />
-      <main className="w-full pt-[92px] md:pt-[144px] pb-16 md:pb-0 bg-surface min-h-[calc(100vh-16rem)]">
+      <main className="w-full pt-[84px] md:pt-[144px] bg-surface min-h-[calc(100vh-16rem)]">
         {children}
       </main>
       <Footer />

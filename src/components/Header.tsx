@@ -53,17 +53,17 @@ export default function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => vo
       </div>
 
       {/* Main Header Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 h-16 md:h-[72px] flex items-center justify-between gap-3 md:gap-6">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 md:px-10 h-14 md:h-[72px] flex items-center justify-between gap-2 md:gap-6">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-          <div className="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-xs shrink-0 border border-secondary/30">
-            <span className="font-editorial text-[16px] font-bold text-secondary-fixed tracking-tight">RS</span>
+        <Link href="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink group">
+          <div className="w-8 h-8 md:w-9 md:h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-xs shrink-0 border border-secondary/30">
+            <span className="font-editorial text-[14px] md:text-[16px] font-bold text-secondary-fixed tracking-tight">RS</span>
           </div>
-          <div className="flex flex-col">
-            <span className="text-[18px] sm:text-[20px] font-semibold text-primary tracking-tight leading-tight group-hover:text-primary-container transition-colors">
+          <div className="flex flex-col min-w-0">
+            <span className="text-[15px] sm:text-[19px] md:text-[20px] font-semibold text-primary tracking-tight leading-tight group-hover:text-primary-container transition-colors truncate">
               Riddhi Siddhi
             </span>
-            <span className="text-[10px] sm:text-[11px] font-semibold text-secondary tracking-[0.04em] -mt-0.5">
+            <span className="text-[9px] sm:text-[10px] md:text-[11px] font-semibold text-secondary tracking-[0.02em] sm:tracking-[0.04em] -mt-0.5 truncate">
               Cosmetics &amp; Beauty Store
             </span>
           </div>
@@ -90,7 +90,7 @@ export default function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => vo
         </form>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 md:gap-4 shrink-0">
           <div className="hidden xl:flex flex-col text-right">
             <span className="text-[10px] font-semibold text-outline uppercase tracking-wider">Store Counter</span>
             <span className="text-[12px] font-semibold text-on-surface">Open 9AM – 10PM</span>
@@ -112,9 +112,9 @@ export default function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => vo
           {/* Mobile Quick Blinkit Pill (Desktop shows in sub-nav strip below) */}
           <Link
             href="/#blinkit-store"
-            className="md:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-secondary-fixed hover:bg-secondary-container text-on-secondary-fixed border border-secondary/25 text-[11px] font-bold transition-colors shrink-0"
+            className="md:hidden inline-flex items-center gap-0.5 px-2 py-1 rounded-full bg-secondary-fixed hover:bg-secondary-container text-on-secondary-fixed border border-secondary/25 text-[10px] font-bold transition-colors shrink-0"
           >
-            <span className="material-symbols-outlined text-[14px] text-secondary">bolt</span>
+            <span className="material-symbols-outlined text-[13px] text-secondary">bolt</span>
             <span>Blinkit</span>
           </Link>
 
@@ -122,9 +122,9 @@ export default function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => vo
             type="button"
             onClick={openCart}
             aria-label="Pickup Bag"
-            className="flex items-center gap-1.5 py-1.5 px-3 sm:px-4 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-colors text-[12px] font-semibold border border-outline-variant/40"
+            className="flex items-center gap-1 sm:gap-1.5 py-1 px-2.5 sm:py-1.5 sm:px-4 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-colors text-[11px] sm:text-[12px] font-semibold border border-outline-variant/40 shrink-0"
           >
-            <span className="material-symbols-outlined text-[18px] text-primary">shopping_bag</span>
+            <span className="material-symbols-outlined text-[16px] sm:text-[18px] text-primary">shopping_bag</span>
             <span className="hidden sm:inline">Pickup Bag ({totalCount})</span>
             <span className="sm:hidden">{totalCount}</span>
           </button>
@@ -133,9 +133,9 @@ export default function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => vo
             type="button"
             onClick={onOpenMobileNav}
             aria-label="Open Navigation"
-            className="md:hidden p-1.5 text-on-surface-variant hover:text-primary transition-colors"
+            className="md:hidden p-1 text-on-surface-variant hover:text-primary transition-colors shrink-0"
           >
-            <span className="material-symbols-outlined text-[24px]">menu</span>
+            <span className="material-symbols-outlined text-[22px]">menu</span>
           </button>
         </div>
       </div>

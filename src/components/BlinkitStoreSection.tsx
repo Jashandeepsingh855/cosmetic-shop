@@ -62,19 +62,19 @@ export default function BlinkitStoreSection() {
   };
 
   return (
-    <section className="w-full bg-surface-container-low py-10 sm:py-12 border-y border-outline-variant/30" id="blinkit-store">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 space-y-6">
+    <section className="w-full bg-surface-container-low py-7 sm:py-12 border-y border-outline-variant/30" id="blinkit-store">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 md:px-10 space-y-5 sm:space-y-6">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3.5 sm:gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE100] text-black font-bold text-[11px] shadow-xs">
-              <span className="material-symbols-outlined text-[15px]">bolt</span>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE100] text-black font-bold text-[10.5px] sm:text-[11px] shadow-xs">
+              <span className="material-symbols-outlined text-[14px] sm:text-[15px]">bolt</span>
               <span>10-Minute Doorstep Delivery via Blinkit</span>
             </div>
-            <h2 className="font-headline-md text-[26px] sm:text-[32px] font-medium text-primary tracking-tight">
+            <h2 className="font-headline-md text-[22px] sm:text-[32px] font-medium text-primary tracking-tight leading-snug">
               Buy on Blinkit from Our Counter Store
             </h2>
-            <p className="text-[13px] text-on-surface-variant max-w-2xl leading-relaxed">
+            <p className="text-[12.5px] sm:text-[13px] text-on-surface-variant max-w-2xl leading-relaxed">
               Need an urgent lip shade, shampoo, or moisturizer? Our genuine sealed retail stock is synced with local Blinkit dark stores for 10-minute doorstep delivery.
             </p>
           </div>
@@ -107,17 +107,17 @@ export default function BlinkitStoreSection() {
         </div>
 
         {/* Live Dispatch Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-surface-container-lowest rounded-xl border border-outline-variant/40 text-[11px] text-on-surface">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
-            <span className="font-bold text-primary">Live Blinkit Counter Sync:</span>
-            <span className="text-on-surface-variant">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 p-3 bg-surface-container-lowest rounded-xl border border-outline-variant/40 text-[11px] text-on-surface">
+          <p className="leading-snug text-on-surface-variant">
+            <span className="inline-block w-2 h-2 rounded-full bg-emerald-600 animate-ping mr-2 align-middle" />
+            <span className="font-bold text-primary mr-1">Live Blinkit Counter Sync:</span>
+            <span>
               {selectedHub === "station"
                 ? "Shop No. 14 Main Market Hub #RS-01 (Station Road, Clock Tower, Market Ward)"
                 : "Civil Lines Hub #RS-02 (Civil Lines, C-Scheme, University Enclave)"}
             </span>
-          </div>
-          <div className="flex items-center gap-3 text-secondary font-semibold">
+          </p>
+          <div className="flex flex-wrap items-center gap-3 text-secondary font-semibold shrink-0">
             <span className="flex items-center gap-1">
               <span className="material-symbols-outlined text-[15px]">timer</span>
               <span>8–10 Min Drop</span>
@@ -130,18 +130,18 @@ export default function BlinkitStoreSection() {
         </div>
 
         {/* Blinkit Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {blinkitItems.map((item) => (
             <div
               key={item.id}
-              className="bg-surface-container-lowest rounded-2xl p-4 border border-outline-variant/30 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
+              className="bg-surface-container-lowest rounded-2xl p-3.5 sm:p-4 border border-outline-variant/30 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
             >
-              <div className="space-y-3">
-                <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-surface-container-low p-3 flex items-center justify-center">
+              <div className="space-y-2.5 sm:space-y-3">
+                <div className="relative aspect-[16/10] sm:aspect-[4/3] rounded-xl overflow-hidden bg-surface-container-low">
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-[#FFE100] text-black font-bold text-[9px] shadow-xs flex items-center gap-0.5">
                     <span className="material-symbols-outlined text-[12px]">bolt</span>
@@ -209,7 +209,7 @@ export default function BlinkitStoreSection() {
           <button
             type="button"
             onClick={() => handleLaunchBlinkit()}
-            className="px-5 py-2.5 rounded-full bg-primary-container hover:bg-primary text-on-primary font-semibold text-[12px] transition-all flex items-center gap-1.5 shadow-xs shrink-0"
+            className="w-full sm:w-auto justify-center px-5 py-2.5 rounded-full bg-primary-container hover:bg-primary text-on-primary font-semibold text-[12px] transition-all flex items-center gap-1.5 shadow-xs shrink-0"
           >
             <span>Explore Blinkit Store</span>
             <span className="material-symbols-outlined text-[15px]">open_in_new</span>

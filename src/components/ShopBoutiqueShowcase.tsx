@@ -62,49 +62,49 @@ export default function ShopBoutiqueShowcase() {
   };
 
   return (
-    <section className="w-full bg-surface py-10 sm:py-14 border-b border-outline-variant/30" id="flagship-sanctuary">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 space-y-8">
+    <section className="w-full bg-surface py-7 sm:py-14 border-b border-outline-variant/30" id="flagship-sanctuary">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 md:px-10 space-y-5 sm:space-y-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-semibold uppercase tracking-wider">
-              <span className="material-symbols-outlined text-[15px]">storefront</span>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3.5 sm:gap-4">
+          <div className="space-y-1.5 sm:space-y-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider">
+              <span className="material-symbols-outlined text-[14px] sm:text-[15px]">storefront</span>
               <span>Physical Beauty Store · Shop No. 14, Station Road Market</span>
             </div>
-            <h2 className="font-headline-md text-[28px] sm:text-[34px] font-medium text-primary tracking-tight leading-tight">
+            <h2 className="font-headline-md text-[24px] sm:text-[34px] font-medium text-primary tracking-tight leading-tight">
               Inside Riddhi Siddhi Cosmetics Store
             </h2>
-            <p className="text-[13px] sm:text-[14px] text-on-surface-variant max-w-2xl leading-relaxed">
+            <p className="text-[12.5px] sm:text-[14px] text-on-surface-variant max-w-2xl leading-relaxed">
               Visit our physical shop counter on Station Road for sanitized lipstick tester mirrors, barcode authenticity checks before paying, and 15-minute click-and-collect pickup.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 shrink-0 w-full sm:w-auto">
             <button
               type="button"
               onClick={() => setIsBookingOpen(true)}
-              className="px-5 py-2.5 rounded-full bg-primary-container hover:bg-primary text-on-primary font-semibold text-[12px] transition-all flex items-center gap-1.5 shadow-xs"
+              className="px-3 sm:px-5 py-2.5 rounded-full bg-primary-container hover:bg-primary text-on-primary font-semibold text-[11.5px] sm:text-[12px] transition-all flex items-center justify-center gap-1.5 shadow-xs"
             >
-              <span className="material-symbols-outlined text-[16px]">calendar_today</span>
-              <span>Reserve 15-Min Pickup</span>
+              <span className="material-symbols-outlined text-[15px] sm:text-[16px]">calendar_today</span>
+              <span>Reserve Pickup</span>
             </button>
             <Link
               href="/festival-ar"
-              className="px-4 py-2.5 rounded-full border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-primary font-semibold text-[12px] transition-colors flex items-center gap-1.5"
+              className="px-3 sm:px-4 py-2.5 rounded-full border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-primary font-semibold text-[11.5px] sm:text-[12px] transition-colors flex items-center justify-center gap-1.5"
             >
-              <span className="material-symbols-outlined text-[16px] text-secondary">view_in_ar</span>
-              <span>Virtual AR Mirror</span>
+              <span className="material-symbols-outlined text-[15px] sm:text-[16px] text-secondary">view_in_ar</span>
+              <span>AR Mirror</span>
             </Link>
           </div>
         </div>
 
         {/* Store Photos + Google Maps Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          {/* Physical Shop Gallery (7 cols) */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
+          {/* Physical Shop Gallery (Compact 1+2 Collage on Mobile & Desktop) */}
+          <div className="lg:col-span-7 grid grid-cols-2 gap-2.5 sm:gap-3.5">
             <div
               onClick={() => setSelectedImage(images[0])}
-              className="sm:col-span-2 relative aspect-[16/9] rounded-2xl overflow-hidden group cursor-pointer border border-outline-variant/40 shadow-xs bg-surface-container"
+              className="col-span-2 relative aspect-[16/9] rounded-xl sm:rounded-2xl overflow-hidden group cursor-pointer border border-outline-variant/40 shadow-xs bg-surface-container"
             >
               <img
                 src={images[0].image}
@@ -112,12 +112,12 @@ export default function ShopBoutiqueShowcase() {
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-              <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-surface-container-lowest/90 text-primary font-bold text-[10px]">
+              <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 px-2.5 py-0.5 rounded-full bg-surface-container-lowest/90 text-primary font-bold text-[9.5px] sm:text-[10px]">
                 {images[0].tag}
               </div>
-              <div className="absolute bottom-3.5 left-4 right-4 text-white">
-                <h3 className="font-semibold text-[15px]">{images[0].title}</h3>
-                <p className="text-[11px] text-white/80 line-clamp-1">{images[0].description}</p>
+              <div className="absolute bottom-3 left-3.5 right-3.5 text-white">
+                <h3 className="font-semibold text-[13.5px] sm:text-[15px]">{images[0].title}</h3>
+                <p className="text-[10.5px] sm:text-[11px] text-white/80 line-clamp-1">{images[0].description}</p>
               </div>
             </div>
 
@@ -133,20 +133,20 @@ export default function ShopBoutiqueShowcase() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-surface-container-lowest/90 text-primary font-bold text-[9px]">
+                <div className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 px-2 py-0.5 rounded-full bg-surface-container-lowest/90 text-primary font-bold text-[8.5px] sm:text-[9px]">
                   {item.tag}
                 </div>
-                <div className="absolute bottom-3 left-3 right-3 text-white">
-                  <h4 className="font-semibold text-[13px] leading-snug">{item.title}</h4>
-                  <p className="text-[10px] text-white/80 line-clamp-1">{item.description}</p>
+                <div className="absolute bottom-2.5 left-2.5 right-2.5 text-white">
+                  <h4 className="font-semibold text-[11.5px] sm:text-[13px] leading-snug line-clamp-2">{item.title}</h4>
+                  <p className="hidden sm:block text-[10px] text-white/80 line-clamp-1">{item.description}</p>
                 </div>
               </div>
             ))}
           </div>
 
           {/* Interactive Google Maps, Actual Shop Photo & Counter Card (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-surface-container-lowest rounded-2xl p-4 sm:p-5 border border-outline-variant/40 shadow-xs gap-4">
-            <div className="relative w-full h-[220px] sm:h-[235px] rounded-xl overflow-hidden border border-outline-variant/40">
+          <div className="lg:col-span-5 flex flex-col justify-between bg-surface-container-lowest rounded-2xl p-3.5 sm:p-5 border border-outline-variant/40 shadow-xs gap-3.5 sm:gap-4">
+            <div className="relative w-full h-[195px] sm:h-[235px] rounded-xl overflow-hidden border border-outline-variant/40 bg-surface-container">
               <iframe
                 src="https://maps.google.com/maps?q=Station+Road+Market+Jaipur&t=&z=15&ie=UTF8&iwloc=&output=embed"
                 title="Riddhi Siddhi Cosmetics Store Google Maps Location"
@@ -154,7 +154,7 @@ export default function ShopBoutiqueShowcase() {
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
-              <div className="absolute top-2.5 right-2.5 bg-surface/95 backdrop-blur-xs px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1.5 border border-outline-variant/40 pointer-events-none">
+              <div className="absolute bottom-2.5 left-2.5 bg-surface/95 backdrop-blur-xs px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1.5 border border-outline-variant/40 pointer-events-none">
                 <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
                 <span className="text-[10px] font-bold text-primary">Counter Open (9AM–10PM)</span>
               </div>
@@ -217,19 +217,19 @@ export default function ShopBoutiqueShowcase() {
               <p className="text-on-surface-variant text-[12px] leading-relaxed">
                 Opposite City Clock Tower • Inspect batch seal &amp; GST invoice directly at our cash counter before paying.
               </p>
-              <div className="flex flex-wrap items-center gap-2 pt-1 md:pr-8">
+              <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 pt-1 md:pr-8">
                 <a
                   href="https://maps.google.com/?q=Station+Road+Market+Jaipur"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 rounded-full bg-primary-container hover:bg-primary text-on-primary text-[11px] font-semibold flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-2 rounded-full bg-primary-container hover:bg-primary text-on-primary text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <span className="material-symbols-outlined text-[15px]">directions</span>
                   <span>Google Maps Directions</span>
                 </a>
                 <a
                   href="tel:+919876543210"
-                  className="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low hover:bg-surface-container text-primary text-[11px] font-semibold flex items-center gap-1.5 transition-colors"
+                  className="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low hover:bg-surface-container text-primary text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <span className="material-symbols-outlined text-[15px]">call</span>
                   <span>Call Counter</span>
