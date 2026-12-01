@@ -4,6 +4,7 @@ import { getCachedProducts } from "@/lib/cache";
 import ComboCard from "@/components/ComboCard";
 import BlinkitStoreSection from "@/components/BlinkitStoreSection";
 import ShopBoutiqueShowcase from "@/components/ShopBoutiqueShowcase";
+import InstagramReelsSection from "@/components/InstagramReelsSection";
 
 const CATEGORY_CIRCLES = [
   { href: "/catalog?category=creams", bg: "bg-[#fde8e4]", icon: "spa", label: "Creams & Lotions" },
@@ -252,7 +253,10 @@ export default async function HomePage() {
       {/* 6. PHYSICAL STORE GALLERY & GOOGLE MAPS LOCATOR */}
       <ShopBoutiqueShowcase />
 
-      {/* 7. LOVED BY NEIGHBORHOOD FAMILIES (3-Column Testimonials) */}
+      {/* 7. SOCIAL MEDIA INSTAGRAM REELS & STORE MOMENTS */}
+      <InstagramReelsSection />
+
+      {/* 8. LOVED BY NEIGHBORHOOD FAMILIES (3-Column Testimonials) */}
       <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-10 py-10">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
           <div className="flex items-center gap-2">

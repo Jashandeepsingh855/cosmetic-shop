@@ -11,6 +11,7 @@ import {
 } from "@/app/actions/adminActions";
 import type { Product, Booking, Order, NewProduct } from "@/db/schema";
 import { initialShopImages, type ShopImage } from "@/data/shopGallery";
+import { loadSocialReels, saveSocialReels } from "@/data/socialReels";
 
 export default function AdminConsole({
   initialProducts,
@@ -198,6 +199,20 @@ export default function AdminConsole({
       description: newShopDesc.trim() || "Authentic store counter display inside Riddhi Siddhi Cosmetics.",
     };
     setShopImages((prev) => [newEntry, ...prev]);
+    const currentReels = loadSocialReels();
+    saveSocialReels([
+      {
+        id: newEntry.id,
+        title: newEntry.title,
+        caption: newEntry.description,
+        kind: "photo",
+        mediaUrl: newEntry.image,
+        thumbnailUrl: newEntry.image,
+        instagramUrl: "https://instagram.com",
+        tag: newEntry.tag,
+      },
+      ...currentReels,
+    ]);
     setIsAddShopModalOpen(false);
     setNewShopTitle("");
     setNewShopDesc("");
