@@ -80,8 +80,8 @@ export default function Footer() {
               <Link href="/catalog" className="hover:text-on-primary transition-colors">
                 Store Catalog
               </Link>
-              <Link href="/product" className="hover:text-on-primary transition-colors">
-                Shade Tester
+              <Link href="/catalog?category=lipsticks" className="hover:text-on-primary transition-colors">
+                Lipsticks
               </Link>
               <Link href="/festival-ar" className="hover:text-on-primary transition-colors text-secondary-fixed">
                 AR Try-On

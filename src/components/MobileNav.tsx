@@ -66,10 +66,6 @@ export default function MobileNav({
               <span className="material-symbols-outlined text-[20px]">grid_view</span>
               <span>Everyday Catalog</span>
             </Link>
-            <Link href="/product" onClick={onClose} className={linkClass("/product")}>
-              <span className="material-symbols-outlined text-[20px]">brush</span>
-              <span>Product &amp; Shade Tester</span>
-            </Link>
             <Link href="/festival-ar" onClick={onClose} className={linkClass("/festival-ar")}>
               <span className="material-symbols-outlined text-[20px] text-secondary">view_in_ar</span>
               <span>Live AR Shade Try-On</span>

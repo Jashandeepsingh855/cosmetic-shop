@@ -21,7 +21,7 @@ export default function MobileBottomBar() {
     }`;
 
   return (
-    <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface/95 backdrop-blur-md border-t border-outline-variant/40 px-4 py-2 flex items-center justify-around shadow-[0_-4px_16px_rgba(0,0,0,0.05)]">
+    <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface/95 backdrop-blur-md border-t border-outline-variant/40 px-2 py-2 grid grid-cols-4 items-center shadow-[0_-4px_16px_rgba(0,0,0,0.05)]">
       <Link href="/" className={itemClass("/")}>
         <span className="material-symbols-outlined text-[22px]">home</span>
         <span className="text-[10px]">Home</span>
@@ -35,21 +35,20 @@ export default function MobileBottomBar() {
         <span className="text-[10px]">AR Mirror</span>
       </Link>
       <button
+        type="button"
         onClick={openCart}
-        className="relative flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary focus:outline-none"
+        className="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary focus:outline-none"
       >
-        <span className="material-symbols-outlined text-[22px]">shopping_bag</span>
-        {totalCount > 0 && (
-          <span className="absolute -top-1 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-primary-container text-[9px] font-bold text-on-primary">
-            {totalCount}
-          </span>
-        )}
+        <span className="relative inline-flex">
+          <span className="material-symbols-outlined text-[22px]">shopping_bag</span>
+          {totalCount > 0 && (
+            <span className="absolute -top-1 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-primary-container text-[9px] font-bold text-on-primary">
+              {totalCount}
+            </span>
+          )}
+        </span>
         <span className="text-[10px] font-medium">Bag</span>
       </button>
-      <Link href="/product" className={itemClass("/product")}>
-        <span className="material-symbols-outlined text-[22px]">brush</span>
-        <span className="text-[10px]">Shades</span>
-      </Link>
     </nav>
   );
 }

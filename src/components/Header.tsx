@@ -154,7 +154,6 @@ export default function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => vo
               <Link href="/catalog?category=creams" className={navClass("/catalog?category=creams")}>Creams</Link>
               <Link href="/catalog?category=haircare" className={navClass("/catalog?category=haircare")}>Haircare</Link>
               <Link href="/catalog?category=lipsticks" className={navClass("/catalog?category=lipsticks")}>Lipsticks</Link>
-              <Link href="/product" className={navClass("/product")}>Shade Tester</Link>
               <Link href="/festival-ar" className={navClass("/festival-ar")}>
                 <span className="material-symbols-outlined text-[14px] text-secondary group-hover:text-secondary-fixed transition-colors">
                   view_in_ar
