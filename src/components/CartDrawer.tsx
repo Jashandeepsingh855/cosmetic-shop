@@ -23,20 +23,42 @@ export default function CartDrawer({ onOpenPickupModal }: { onOpenPickupModal?: 
   const [promoMsg, setPromoMsg] = useState("");
   const [checkoutToast, setCheckoutToast] = useState("");
 
-  // Lock background page & Lenis smooth scroll whenever CartDrawer is open
+  // Lock background page & Lenis smooth scroll completely (mouse wheel + iOS touch) while CartDrawer is open
   useEffect(() => {
     if (!isOpen) return;
 
+    const savedScrollY = window.scrollY;
     const prevHtmlOverflow = document.documentElement.style.overflow;
-    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlHeight = document.documentElement.style.height;
+    const prevBodyStyle = {
+      overflow: document.body.style.overflow,
+      position: document.body.style.position,
+      top: document.body.style.top,
+      left: document.body.style.left,
+      right: document.body.style.right,
+      width: document.body.style.width,
+    };
 
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
     window.dispatchEvent(new CustomEvent("riddhi-scroll-lock", { detail: true }));
+    document.documentElement.style.overflow = "hidden";
+    document.documentElement.style.height = "100%";
+    document.body.style.overflow = "hidden";
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${savedScrollY}px`;
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
 
     return () => {
       document.documentElement.style.overflow = prevHtmlOverflow;
-      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.height = prevHtmlHeight;
+      document.body.style.overflow = prevBodyStyle.overflow;
+      document.body.style.position = prevBodyStyle.position;
+      document.body.style.top = prevBodyStyle.top;
+      document.body.style.left = prevBodyStyle.left;
+      document.body.style.right = prevBodyStyle.right;
+      document.body.style.width = prevBodyStyle.width;
+      window.scrollTo(0, savedScrollY);
       window.dispatchEvent(new CustomEvent("riddhi-scroll-lock", { detail: false }));
     };
   }, [isOpen]);
