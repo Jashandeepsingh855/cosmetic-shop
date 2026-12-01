@@ -13,22 +13,22 @@ type Shade = {
 
 const CATEGORY_SWATCHES: Record<"lip" | "blush" | "kajal", Shade[]> = {
   lip: [
-    { name: "01 Gulab Petal", hex: "#BE3455", desc: "Fresh Wild Rose & Manjistha Root Extract", price: 599 },
-    { name: "02 Saffron Terracotta", hex: "#C85A32", desc: "Organic Beetroot, Saffron & Rosehip Extract", price: 599 },
-    { name: "03 Raw Beetroot", hex: "#8A2232", desc: "Deep Ruby Bio-Stain with Cold-Pressed Castor Oil", price: 599 },
-    { name: "04 Wild Plum Dew", hex: "#6B1D2F", desc: "Himalayan Wild Plum & Black Grape Antioxidants", price: 649 },
+    { name: "#80 Ruler (Berry Mauve)", hex: "#8c3b4f", desc: "Maybelline SuperStay Matte Ink • 16HR Transferproof • Shelf A-2", price: 549 },
+    { name: "#130 Self-Starter (Terracotta)", hex: "#b55d49", desc: "Maybelline SuperStay Matte Ink • Warm Terracotta Peach", price: 549 },
+    { name: "#65 Seductress (Rosy Nude)", hex: "#a46b60", desc: "Maybelline SuperStay Matte Ink • Everyday Rosy Nude", price: 549 },
+    { name: "#20 Pioneer (Classic Red)", hex: "#9d1c24", desc: "Maybelline SuperStay Matte Ink • True Classic Crimson", price: 549 },
   ],
   blush: [
-    { name: "01 Saffron Glow", hex: "#E08A56", desc: "Crushed Saffron & Marigold Petal Radiance", price: 649 },
-    { name: "02 Kashmiri Rose", hex: "#C7526D", desc: "Steam-Distilled Damascena Rose Dew", price: 649 },
-    { name: "03 Spiced Berry", hex: "#9E3C50", desc: "Wild Jamun & Pomegranate Bio-Flavonoids", price: 699 },
-    { name: "04 Sunlit Amber", hex: "#D67738", desc: "Turmeric Root & Warm Mica Shimmer", price: 649 },
+    { name: "01 Coral Peach Tint", hex: "#E08A56", desc: "Soft Luminous Peach Cheek & Lip Stain • Shelf B-1", price: 399 },
+    { name: "02 RoseFlush Dew", hex: "#C7526D", desc: "Everyday Rosy Natural Flush • Sanitized Tester Ready", price: 449 },
+    { name: "03 Sugar Wine Glow", hex: "#9E3C50", desc: "Bold Plum Berry Cheek Tint • Longwear Matte", price: 399 },
+    { name: "04 Warm Caramel Glow", hex: "#D67738", desc: "Sunlit Warm Bronzing Dew • Shelf B-2", price: 499 },
   ],
   kajal: [
-    { name: "01 Charcoal Kohl", hex: "#1C1C1E", desc: "Camphor & Castor Oil Soot Ayurvedic Kohl", price: 499 },
-    { name: "02 Forest Teak", hex: "#3A2E2B", desc: "Black Walnut Husk & Triphala Pigment", price: 499 },
-    { name: "03 Midnight Indigo", hex: "#202A3E", desc: "Fermented Indigofera Leaf Extract", price: 549 },
-    { name: "04 Smoked Copper", hex: "#5C3829", desc: "Organic Copper Bhasma Mineral Line", price: 549 },
+    { name: "Lakmé Eyeconic Deep Black", hex: "#1C1C1E", desc: "24hr Smudge-Proof Waterproof Kajal Twin Pack • Shelf A-4", price: 280 },
+    { name: "Classic Brown Kohl", hex: "#3A2E2B", desc: "Soft Everyday Espresso Eye Definer", price: 299 },
+    { name: "Midnight Indigo Liner", hex: "#202A3E", desc: "Rich Deep Navy Waterproof Stroke", price: 325 },
+    { name: "Smoked Copper Gel", hex: "#5C3829", desc: "Festive Shimmer Bronze Eye Pencil", price: 349 },
   ],
 };
 
@@ -489,37 +489,37 @@ export default function FestivalARPage() {
 
   const handleAddLookToBag = () => {
     addToCart({
-      id: `shade-${activeShade.name.toLowerCase().replace(/\s+/g, "-")}`,
-      name: `Botanical Velvet Tint (${activeShade.name})`,
-      size: `15ml Glass Pot • ${activeCategory.toUpperCase()} Formulation`,
+      id: `shade-${activeShade.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+      name: `${activeShade.name}`,
+      size: `15-Min Counter Pickup • ${activeCategory.toUpperCase()} Shade`,
       price: activeShade.price,
-      originalPrice: 750,
-      image: "/images/botanical-4b31360c59.jpg",
+      originalPrice: activeShade.price + 120,
+      image: "/images/riddhi-8c25fd1c1f.jpg",
       quantity: 1,
     });
   };
 
   return (
-    <div className="w-full bg-surface py-4 md:py-6 space-y-6">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-6">
+    <div className="w-full bg-surface py-6 md:py-10 space-y-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 space-y-6">
         {/* Breadcrumb Bar */}
         <div className="flex items-center gap-2 text-secondary text-[11px] font-semibold uppercase tracking-wider">
           <Link href="/" className="hover:underline">Home</Link>
           <span>/</span>
-          <span className="text-primary font-bold">Festive Ritual & Virtual Studio</span>
+          <span className="text-primary font-bold">Riddhi Siddhi Live AR Shade Mirror</span>
         </div>
 
         {/* 1. Festive Promo Strip */}
-        <div className="rounded-xl bg-primary text-on-primary py-2.5 px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+        <div className="rounded-2xl bg-primary-container text-on-primary py-3 px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 shadow-xs">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-bold uppercase tracking-wider">
-              Festive Offer
+            <span className="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase tracking-wider">
+              Counter Promo
             </span>
-            <span className="text-[13px] font-medium text-white/90">
-              Get 25% off festive sets with code
+            <span className="text-[13px] font-medium text-white/95">
+              Save up to 35% below MRP + extra Festive Discount with code
             </span>
-            <div className="flex items-center bg-black/25 rounded-full px-2.5 py-0.5 border border-white/20 gap-2">
-              <span className="font-mono text-tertiary-fixed font-bold text-[13px] tracking-wider">
+            <div className="flex items-center bg-primary rounded-full px-2.5 py-0.5 border border-white/20 gap-2">
+              <span className="font-mono text-secondary-fixed font-bold text-[13px] tracking-wider">
                 FESTIVE25
               </span>
               <button
@@ -531,23 +531,23 @@ export default function FestivalARPage() {
             </div>
           </div>
 
-          <div className="text-[11px] text-white/80 hidden md:block">
-            Complimentary Rose Quartz Gua Sha on orders &gt; ₹2,499
+          <div className="text-[11px] text-secondary-fixed hidden md:block font-semibold">
+            Ready at Station Road Mirror Desk #1 in 15 mins
           </div>
         </div>
 
-        {/* 2. Live Botanical Color Try-On Studio */}
+        {/* 2. Live Shade AR Try-On Studio */}
         <section className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div className="space-y-0.5">
-              <span className="text-[10px] font-bold text-secondary uppercase tracking-wider block">
-                Virtual Studio Mirror
+              <span className="text-[11px] font-bold text-secondary uppercase tracking-wider block">
+                Virtual Counter Mirror
               </span>
-              <h1 className="text-[22px] sm:text-[28px] font-bold text-primary tracking-tight">
-                Live Botanical Color Try-On
+              <h1 className="font-headline-lg text-[26px] sm:text-[34px] font-medium text-primary tracking-tight leading-tight">
+                Live AR Shade Try-On Studio
               </h1>
-              <p className="text-[12px] sm:text-[13px] text-on-surface-variant max-w-xl">
-                Experience cold-pressed organic mineral tints live on your face with your front camera or sample portrait.
+              <p className="text-[13px] sm:text-[14px] text-on-surface-variant max-w-xl">
+                Test lipsticks, cheek tints, and smudge-proof kajal live on your front camera or uploaded photo before picking up at our counter.
               </p>
             </div>
 
@@ -812,95 +812,95 @@ export default function FestivalARPage() {
         </section>
 
         {/* 3. Limited Edition Gift Hampers */}
-        <section className="space-y-4 pt-4 border-t border-surface-container">
-          <div className="text-center max-w-xl mx-auto space-y-0.5">
+        <section className="space-y-4 pt-6 border-t border-outline-variant/30">
+          <div className="text-center max-w-xl mx-auto space-y-1">
             <span className="text-[10px] font-semibold text-secondary uppercase tracking-widest block">
-              Heirloom Gift Boxes
+              Counter Festive &amp; Bridal Hampers
             </span>
-            <h2 className="text-[20px] sm:text-[24px] font-bold text-primary tracking-tight">
-              Limited Edition Gift Hampers & Combo Boxes
+            <h2 className="font-headline-md text-[22px] sm:text-[26px] font-medium text-primary tracking-tight">
+              Curated Everyday &amp; Festive Combos
             </h2>
             <p className="text-[12px] sm:text-[13px] text-on-surface-variant">
-              Heirloom gift boxes crafted with recycled handmade paper and sealed with pure Vedic beeswax.
+              Genuine distributor-sealed cosmetic bundles packed fresh at Station Road counter.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-4">
-            <div className="p-3.5 sm:p-4 bg-surface-container-low rounded-xl border border-surface-container-high/60 space-y-2.5 hover-lift">
-              <div className="aspect-[16/10] max-h-[150px] rounded-lg overflow-hidden bg-surface-container-high/30">
-                <img src="/images/botanical-3644534024.jpg" alt="Shubh Sandhya Hamper" className="w-full h-full object-cover" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="p-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/30 space-y-2.5 hover-lift">
+              <div className="aspect-[16/10] max-h-[160px] rounded-xl overflow-hidden bg-surface-container-low">
+                <img src="/images/riddhi-9bacf8635e.jpg" alt="Bridal Beauty Hamper" className="w-full h-full object-cover" />
               </div>
               <div className="space-y-0.5">
-                <h3 className="text-[14px] font-bold text-primary">Shubh Sandhya Radiance Hamper</h3>
-                <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">Wild Rose Serum + Kansa Massager + Terracotta Lip Tint</p>
+                <h3 className="text-[14px] font-bold text-primary">Festive Bridal Glow Gift Basket</h3>
+                <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">Lip Shades + Compact + Serum + Micellar Duo</p>
               </div>
-              <div className="flex items-center justify-between pt-1.5 border-t border-surface-container-high/60">
-                <span className="font-bold text-[15px] text-primary">₹2,799</span>
+              <div className="flex items-center justify-between pt-2 border-t border-outline-variant/25">
+                <span className="font-bold text-[15px] text-primary">₹1,899</span>
                 <button
                   onClick={() =>
                     addToCart({
-                      id: "shubh-sandhya-hamper",
-                      name: "Shubh Sandhya Radiance Hamper",
-                      size: "Curated 3-Piece Festive Box",
-                      price: 2799,
-                      image: "/images/botanical-3644534024.jpg",
+                      id: "festive-bridal-basket",
+                      name: "Festive Bridal Glow Gift Basket",
+                      size: "Curated Counter Gift Kit",
+                      price: 1899,
+                      image: "/images/riddhi-9bacf8635e.jpg",
                     })
                   }
-                  className="px-3 py-1 rounded-full bg-primary text-on-primary text-[10px] font-bold hover:bg-primary-container shadow-xs"
+                  className="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary text-[11px] font-bold hover:bg-primary shadow-xs"
                 >
                   Add to Bag
                 </button>
               </div>
             </div>
 
-            <div className="p-3.5 sm:p-4 bg-surface-container-low rounded-xl border border-surface-container-high/60 space-y-2.5 hover-lift">
-              <div className="aspect-[16/10] max-h-[150px] rounded-lg overflow-hidden bg-surface-container-high/30">
-                <img src="/images/botanical-de1d47be1b.jpg" alt="Ubtan & Chandan Bridal Glow" className="w-full h-full object-cover" />
+            <div className="p-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/30 space-y-2.5 hover-lift">
+              <div className="aspect-[16/10] max-h-[160px] rounded-xl overflow-hidden bg-surface-container-low">
+                <img src="/images/riddhi-f13e5a8593.jpg" alt="Lip Shade Trio" className="w-full h-full object-cover" />
               </div>
               <div className="space-y-0.5">
-                <h3 className="text-[14px] font-bold text-primary">Ubtan & Chandan Bridal Glow Box</h3>
-                <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">Kumkumadi 24K Taila + Mysore Sandalwood Ubtan + Rose Mist</p>
+                <h3 className="text-[14px] font-bold text-primary">Matte Lipstick &amp; Liner Trio</h3>
+                <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">Ruler + Pioneer + Swiss Beauty Cherry Liner</p>
               </div>
-              <div className="flex items-center justify-between pt-1.5 border-t border-surface-container-high/60">
-                <span className="font-bold text-[15px] text-primary">₹3,450</span>
+              <div className="flex items-center justify-between pt-2 border-t border-outline-variant/25">
+                <span className="font-bold text-[15px] text-primary">₹1,099</span>
                 <button
                   onClick={() =>
                     addToCart({
-                      id: "bridal-glow-box",
-                      name: "Ubtan & Chandan Bridal Glow Box",
-                      size: "Heirloom 3-Piece Gold Edit",
-                      price: 3450,
-                      image: "/images/botanical-de1d47be1b.jpg",
+                      id: "matte-lipstick-trio",
+                      name: "Matte Lipstick & Liner Trio",
+                      size: "Counter Value Set",
+                      price: 1099,
+                      image: "/images/riddhi-f13e5a8593.jpg",
                     })
                   }
-                  className="px-3 py-1 rounded-full bg-primary text-on-primary text-[10px] font-bold hover:bg-primary-container shadow-xs"
+                  className="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary text-[11px] font-bold hover:bg-primary shadow-xs"
                 >
                   Add to Bag
                 </button>
               </div>
             </div>
 
-            <div className="p-3.5 sm:p-4 bg-surface-container-low rounded-xl border border-surface-container-high/60 space-y-2.5 hover-lift">
-              <div className="aspect-[16/10] max-h-[150px] rounded-lg overflow-hidden bg-surface-container-high/30">
-                <img src="/images/botanical-4b31360c59.jpg" alt="Vedic Color Triad" className="w-full h-full object-cover" />
+            <div className="p-4 bg-surface-container-lowest rounded-2xl border border-outline-variant/30 space-y-2.5 hover-lift">
+              <div className="aspect-[16/10] max-h-[160px] rounded-xl overflow-hidden bg-surface-container-low">
+                <img src="/images/riddhi-f7f1548118.jpg" alt="15-Min Express Essentials" className="w-full h-full object-cover" />
               </div>
               <div className="space-y-0.5">
-                <h3 className="text-[14px] font-bold text-primary">Vedic Color Triad Palette</h3>
-                <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">3 Botanical Plant Tints (Gulab, Terracotta, Beetroot)</p>
+                <h3 className="text-[14px] font-bold text-primary">Daily Routine Express Bag</h3>
+                <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">Pond&apos;s Gel + Eyeconic Kajal + Garnier Cleanser</p>
               </div>
-              <div className="flex items-center justify-between pt-1.5 border-t border-surface-container-high/60">
-                <span className="font-bold text-[15px] text-primary">₹1,850</span>
+              <div className="flex items-center justify-between pt-2 border-t border-outline-variant/25">
+                <span className="font-bold text-[15px] text-primary">₹649</span>
                 <button
                   onClick={() =>
                     addToCart({
-                      id: "color-triad-palette",
-                      name: "Vedic Color Triad Palette",
-                      size: "Set of 3 Organic Tints",
-                      price: 1850,
-                      image: "/images/botanical-4b31360c59.jpg",
+                      id: "daily-express-bag",
+                      name: "Daily Routine Express Bag",
+                      size: "15-Min Pickup Combo",
+                      price: 649,
+                      image: "/images/riddhi-f7f1548118.jpg",
                     })
                   }
-                  className="px-3 py-1 rounded-full bg-primary text-on-primary text-[10px] font-bold hover:bg-primary-container shadow-xs"
+                  className="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary text-[11px] font-bold hover:bg-primary shadow-xs"
                 >
                   Add to Bag
                 </button>

@@ -1,231 +1,442 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useCart } from "./CartContext";
 import type { Product } from "@/db/schema";
 
+const CATEGORY_TABS = [
+  { key: "all", label: "All Items", badge: "140+" },
+  { key: "Creams", label: "Creams & Moisturizers" },
+  { key: "Haircare", label: "Shampoos & Haircare" },
+  { key: "Lipsticks", label: "Lipsticks & Lip Shades" },
+  { key: "Kajal", label: "Kajal & Eye Makeup" },
+  { key: "Hair Colors", label: "Hair Colors" },
+];
+
+const BRANDS = ["Lakmé", "Maybelline", "L'Oréal", "Ponds", "Nivea", "Tresemmé", "Sugar", "Garnier"];
+
+const PRICE_RANGES = [
+  { key: "under-150", label: "Under ₹150" },
+  { key: "150-300", label: "₹150 – ₹300" },
+  { key: "300-600", label: "₹300 – ₹600" },
+  { key: "above-600", label: "Above ₹600" },
+];
+
 export default function CatalogClient({ initialProducts }: { initialProducts: Product[] }) {
   const { addToCart } = useCart();
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [selectedDosha, setSelectedDosha] = useState("All");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [sortBy, setSortBy] = useState("featured");
-  const [onlyInStock, setOnlyInStock] = useState(false);
+  const searchParams = useSearchParams();
 
-  const categories = ["All", "Skincare", "Haircare", "Festive", "Apothecary"];
-  const doshas = ["All", "Tridoshic", "Vata", "Pitta", "Kapha"];
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
+  const [selectedPriceRange, setSelectedPriceRange] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [reservedId, setReservedId] = useState<number | null>(null);
+
+  useEffect(() => {
+    const q = searchParams.get("q");
+    const cat = searchParams.get("category");
+    if (q) setSearchQuery(q);
+    if (cat) {
+      const normalized = cat.toLowerCase();
+      if (normalized.includes("cream") || normalized.includes("skin")) setSelectedCategory("Creams");
+      else if (normalized.includes("haircare") || normalized.includes("shampoo")) setSelectedCategory("Haircare");
+      else if (normalized.includes("lip")) setSelectedCategory("Lipsticks");
+      else if (normalized.includes("kajal") || normalized.includes("eye")) setSelectedCategory("Kajal");
+      else if (normalized.includes("color")) setSelectedCategory("Hair Colors");
+    }
+  }, [searchParams]);
 
   const filteredProducts = useMemo(() => {
-    return initialProducts
-      .filter((p) => {
-        if (selectedCategory !== "All" && p.category !== selectedCategory) return false;
-        if (selectedDosha !== "All" && p.dosha && !p.dosha.includes(selectedDosha)) return false;
-        if (onlyInStock && !p.inStock) return false;
-        if (searchQuery.trim()) {
-          const q = searchQuery.toLowerCase();
-          const matches =
-            p.name.toLowerCase().includes(q) ||
-            p.description.toLowerCase().includes(q) ||
-            (p.ingredients && p.ingredients.toLowerCase().includes(q));
-          if (!matches) return false;
-        }
-        return true;
-      })
-      .sort((a, b) => {
-        if (sortBy === "price-asc") return a.price - b.price;
-        if (sortBy === "price-desc") return b.price - a.price;
-        if (sortBy === "rating") return Number(b.rating || 0) - Number(a.rating || 0);
-        return 0; // featured default
-      });
-  }, [initialProducts, selectedCategory, selectedDosha, searchQuery, sortBy, onlyInStock]);
+    return initialProducts.filter((p) => {
+      if (selectedCategory !== "all" && p.category !== selectedCategory) return false;
+      if (selectedBrand) {
+        const brandSource = `${p.subcategory || ""} ${p.name}`.toLowerCase();
+        const normalizedBrand = selectedBrand.toLowerCase().replace("é", "e");
+        const normalizedSource = brandSource.replace("é", "e");
+        if (!normalizedSource.includes(normalizedBrand)) return false;
+      }
+      if (selectedPriceRange === "under-150" && p.price >= 150) return false;
+      if (selectedPriceRange === "150-300" && (p.price < 150 || p.price > 300)) return false;
+      if (selectedPriceRange === "300-600" && (p.price <= 300 || p.price > 600)) return false;
+      if (selectedPriceRange === "above-600" && p.price <= 600) return false;
 
-  const handleAdd = (p: Product) => {
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase();
+        const blob = `${p.name} ${p.volume || ""} ${p.subcategory || ""} ${p.dosha || ""} ${p.description}`.toLowerCase();
+        if (!blob.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [initialProducts, selectedCategory, selectedBrand, selectedPriceRange, searchQuery]);
+
+  const resetAll = () => {
+    setSearchQuery("");
+    setSelectedCategory("all");
+    setSelectedBrand(null);
+    setSelectedPriceRange(null);
+  };
+
+  const handlePickup = (p: Product) => {
     addToCart({
       id: String(p.id),
       name: p.name,
-      size: p.volume || "30ml Full Size",
+      size: p.volume || "Standard Sealed Pack",
       price: p.price,
       originalPrice: p.originalPrice || undefined,
       image: p.image,
       quantity: 1,
     });
+    setReservedId(p.id);
+    setTimeout(() => setReservedId(null), 1800);
   };
 
   return (
-    <div className="space-y-4 sm:space-y-5">
-      {/* Control Bar: Categories, Search, Doshas, Sort */}
-      <div className="p-3 sm:p-3.5 bg-surface-container-low rounded-xl border border-surface-container-high/60 space-y-2.5">
-        {/* Top Row: Categories & Search */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 md:pb-0 scrollbar-none">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1 rounded-full text-[12px] font-medium whitespace-nowrap transition-all ${
-                  selectedCategory === cat
-                    ? "bg-primary text-on-primary shadow-xs font-semibold"
-                    : "bg-surface-container-lowest text-on-surface hover:bg-surface-container"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          <div className="relative w-full md:w-60">
-            <span className="material-symbols-outlined absolute left-2.5 top-1.5 text-[16px] text-outline">search</span>
+    <div className="space-y-6">
+      {/* Search Bar & Filter Pills */}
+      <div className="flex flex-col gap-4">
+        <div className="w-full flex flex-col sm:flex-row items-center gap-3 bg-surface-container-lowest p-1.5 rounded-full shadow-[0px_4px_20px_-2px_rgba(15,56,44,0.04)] border border-outline-variant/30">
+          <div className="relative flex-1 w-full flex items-center">
+            <span className="material-symbols-outlined absolute left-4 text-outline text-[20px]">search</span>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search botanical herbs..."
-              className="w-full pl-8 pr-3 py-1 bg-surface-container-lowest rounded-full text-[12px] border border-surface-container-high focus:outline-none focus:border-primary"
+              placeholder="Filter by product name, shade code, or counter shelf..."
+              className="w-full bg-transparent pl-12 pr-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:outline-none"
             />
           </div>
+          <div className="flex items-center gap-2 px-2 shrink-0 pb-1 sm:pb-0">
+            <span className="text-[11px] font-semibold text-on-surface-variant hidden lg:inline">
+              Showing {filteredProducts.length} of {initialProducts.length} featured items
+            </span>
+            <button
+              type="button"
+              onClick={resetAll}
+              className="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant text-[12px] font-semibold hover:bg-surface-container-high transition-colors"
+            >
+              Clear All
+            </button>
+          </div>
         </div>
 
-        {/* Bottom Row: Doshas, Sort, In-Stock Toggle */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-surface-container-high/50 text-[11px]">
-          <div className="flex items-center gap-1 overflow-x-auto pb-0.5 sm:pb-0 scrollbar-none">
-            <span className="text-[10px] font-semibold text-secondary uppercase tracking-wider mr-1">Dosha:</span>
-            {doshas.map((d) => (
+        {/* Category Filter Rail */}
+        <div className="w-full overflow-x-auto pb-1 scrollbar-none flex items-center gap-2">
+          {CATEGORY_TABS.map((tab) => {
+            const active = selectedCategory === tab.key;
+            return (
               <button
-                key={d}
-                onClick={() => setSelectedDosha(d)}
-                className={`px-2 py-0.5 rounded-full text-[11px] transition-colors ${
-                  selectedDosha === d
-                    ? "bg-secondary-container text-on-secondary-container font-semibold"
-                    : "bg-surface-container-lowest text-on-surface-variant hover:text-primary"
+                key={tab.key}
+                type="button"
+                onClick={() => setSelectedCategory(tab.key)}
+                className={`px-4 py-2 rounded-full text-[12px] font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${
+                  active
+                    ? "bg-primary-container text-on-primary shadow-xs"
+                    : "bg-surface-container-low text-on-surface hover:bg-surface-container-high"
                 }`}
               >
-                {d}
+                <span>{tab.label}</span>
+                {tab.badge && (
+                  <span className="bg-primary/40 text-[10px] px-1.5 py-0.5 rounded-full text-on-primary">
+                    {tab.badge}
+                  </span>
+                )}
               </button>
-            ))}
+            );
+          })}
+        </div>
+
+        {/* Brand & Price Secondary Filters */}
+        <div className="w-full flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div className="flex items-center flex-wrap gap-1.5">
+            <span className="text-[11px] font-semibold text-outline uppercase tracking-wider mr-1">Brand:</span>
+            {BRANDS.map((brand) => {
+              const active = selectedBrand === brand;
+              return (
+                <button
+                  key={brand}
+                  type="button"
+                  onClick={() => setSelectedBrand(active ? null : brand)}
+                  className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors shadow-xs ${
+                    active
+                      ? "bg-primary-container text-on-primary"
+                      : "bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container"
+                  }`}
+                >
+                  {brand}
+                </button>
+              );
+            })}
           </div>
 
-          <div className="flex items-center gap-3 ml-auto">
-            <label className="flex items-center gap-1.5 cursor-pointer select-none text-[11px] font-medium text-on-surface">
-              <input
-                type="checkbox"
-                checked={onlyInStock}
-                onChange={(e) => setOnlyInStock(e.target.checked)}
-                className="accent-primary rounded"
-              />
-              <span>In Stock Only</span>
-            </label>
-
-            <div className="flex items-center gap-1">
-              <span className="text-[11px] text-on-surface-variant">Sort:</span>
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                className="px-2 py-0.5 bg-surface-container-lowest rounded-lg border border-surface-container-high text-[11px] text-on-surface focus:outline-none"
-              >
-                <option value="featured">Featured</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-                <option value="rating">Highest Rated</option>
-              </select>
-            </div>
+          <div className="flex items-center flex-wrap gap-1.5">
+            <span className="text-[11px] font-semibold text-outline uppercase tracking-wider mr-1">Price:</span>
+            {PRICE_RANGES.map((range) => {
+              const active = selectedPriceRange === range.key;
+              return (
+                <button
+                  key={range.key}
+                  type="button"
+                  onClick={() => setSelectedPriceRange(active ? null : range.key)}
+                  className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors shadow-xs ${
+                    active
+                      ? "bg-primary-container text-on-primary"
+                      : "bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container"
+                  }`}
+                >
+                  {range.label}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
 
-      {/* Results Count */}
-      <div className="flex items-center justify-between text-[12px] text-on-surface-variant px-1">
-        <span>Showing <strong>{filteredProducts.length}</strong> botanical formulations</span>
-        {(selectedCategory !== "All" || selectedDosha !== "All" || searchQuery) && (
-          <button
-            onClick={() => {
-              setSelectedCategory("All");
-              setSelectedDosha("All");
-              setSearchQuery("");
-            }}
-            className="text-primary hover:underline text-[11px] font-semibold"
-          >
-            Reset filters
-          </button>
-        )}
+      {/* Product Count & Guarantees */}
+      <div className="flex items-center justify-between py-1">
+        <div className="flex items-center gap-2">
+          <h2 className="text-[19px] font-semibold text-primary">All Daily Essentials</h2>
+          <span className="text-[12px] font-semibold text-outline">({filteredProducts.length} items)</span>
+        </div>
+        <div className="hidden md:flex items-center gap-4 text-[11px] font-semibold text-on-surface-variant">
+          <span className="flex items-center gap-1">
+            <span className="material-symbols-outlined text-[16px] text-secondary">inventory_2</span>
+            Daily Fresh Inventory
+          </span>
+          <span className="flex items-center gap-1">
+            <span className="material-symbols-outlined text-[16px] text-secondary">verified</span>
+            Guaranteed Seal
+          </span>
+          <span className="flex items-center gap-1">
+            <span className="material-symbols-outlined text-[16px] text-secondary">flash_on</span>
+            Ready for Counter Pickup
+          </span>
+        </div>
       </div>
 
-      {/* Products Grid */}
+      {/* Spacious 4-Column Product Grid */}
       {filteredProducts.length === 0 ? (
-        <div className="p-10 text-center rounded-xl bg-surface-container-low border border-surface-container-high/60 space-y-2.5">
-          <span className="material-symbols-outlined text-[36px] text-outline">search_off</span>
-          <h3 className="text-[16px] font-semibold text-primary">No formulations found</h3>
-          <p className="text-[12px] text-on-surface-variant max-w-sm mx-auto">
-            Try adjusting your dosha filter, category, or search term to discover our wild-harvested potions.
+        <div className="bg-surface-container-lowest rounded-2xl p-10 text-center space-y-3 border border-outline-variant/40">
+          <span className="material-symbols-outlined text-[40px] text-outline">search_off</span>
+          <h3 className="text-[17px] font-semibold text-primary">No matching products found</h3>
+          <p className="text-[13px] text-on-surface-variant">
+            Send a photo of your cosmetic list on WhatsApp or clear filters to browse all counter stock.
           </p>
+          <button
+            type="button"
+            onClick={resetAll}
+            className="px-5 py-2 rounded-full bg-primary-container text-on-primary text-[12px] font-semibold"
+          >
+            Reset All Filters
+          </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-4.5">
-          {filteredProducts.map((p) => (
-            <div
-              key={p.id}
-              className="bg-surface-container-lowest rounded-xl border border-surface-container-high/80 overflow-hidden shadow-xs hover-lift flex flex-col justify-between group transition-all"
-            >
-              <div>
-                <div className="relative aspect-[4/3] sm:aspect-square max-h-[140px] sm:max-h-[160px] md:max-h-[175px] w-full overflow-hidden bg-surface-container-low">
-                  <Link href="/product" className="block w-full h-full">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {filteredProducts.map((p) => {
+            const discountPct =
+              p.originalPrice && p.originalPrice > p.price
+                ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100)
+                : null;
+            const saveAmt = p.originalPrice && p.originalPrice > p.price ? p.originalPrice - p.price : null;
+            const isReserved = reservedId === p.id;
+
+            return (
+              <div
+                key={p.id}
+                className="group flex flex-col justify-between bg-surface-container-lowest p-4 rounded-xl shadow-[0px_4px_20px_-2px_rgba(15,56,44,0.04)] hover:shadow-[0px_12px_28px_-4px_rgba(15,56,44,0.08)] border border-outline-variant/20 transition-all duration-300"
+              >
+                <div className="flex flex-col">
+                  {/* Visual & Badges */}
+                  <Link
+                    href={`/product/${p.id}`}
+                    className="relative w-full aspect-square bg-surface-container-low rounded-lg overflow-hidden flex items-center justify-center p-4 mb-3.5 group-hover:bg-surface-container transition-colors"
+                  >
+                    {discountPct && (
+                      <span className="absolute top-2.5 left-2.5 z-10 bg-tertiary-container text-on-primary text-[11px] px-2 py-0.5 rounded-full shadow-xs font-semibold">
+                        -{discountPct}%
+                      </span>
+                    )}
+                    <span className="absolute top-2.5 right-2.5 z-10 bg-surface-container-lowest/90 backdrop-blur-xs text-secondary text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-0.5">
+                      <span className="material-symbols-outlined text-[13px]">inventory_2</span>
+                      <span>{p.dosha || "Shelf A-2"}</span>
+                    </span>
                     <img
                       src={p.image}
                       alt={p.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                     />
                   </Link>
-                  {p.featured && (
-                    <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-secondary-container/90 backdrop-blur-xs text-on-secondary-container text-[9px] sm:text-[10px] font-semibold tracking-wide">
-                      Bestseller
-                    </span>
-                  )}
-                </div>
 
-                <div className="p-2.5 sm:p-3 space-y-1">
-                  <span className="text-[9px] sm:text-[10px] font-semibold text-secondary uppercase tracking-wider block truncate">
-                    {p.subcategory || p.category}
-                  </span>
-                  <Link href="/product" className="block group-hover:text-primary transition-colors">
-                    <h3 className="text-[12px] sm:text-[13px] font-bold text-primary leading-snug line-clamp-1">
+                  {/* Distributor & Rating Meta */}
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <div className="flex items-center gap-1 text-secondary text-[11px] font-semibold">
+                      <span className="material-symbols-outlined text-[14px]">verified</span>
+                      <span>{p.concern || "Distributor Sealed"}</span>
+                    </div>
+                    <div className="flex items-center gap-1 text-[11px] font-semibold text-on-surface-variant">
+                      <span className="material-symbols-outlined text-[14px] text-secondary" style={{ fontVariationSettings: "'FILL' 1" }}>
+                        star
+                      </span>
+                      <span>{p.rating || "4.8"} ({p.reviewsCount || 89})</span>
+                    </div>
+                  </div>
+
+                  <Link href={`/product/${p.id}`}>
+                    <h3 className="text-[15px] font-semibold text-on-surface line-clamp-2 leading-snug group-hover:text-primary transition-colors">
                       {p.name}
                     </h3>
                   </Link>
-                  <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug hidden sm:block">
-                    {p.description}
+                  <p className="text-[12px] text-on-surface-variant mt-0.5 line-clamp-1">
+                    {p.volume || p.subcategory}
                   </p>
                 </div>
-              </div>
 
-              <div className="p-2.5 sm:p-3 pt-1.5 border-t border-surface-container-high/60 flex items-center justify-between gap-1.5">
-                <div className="flex items-baseline gap-1 truncate">
-                  <span className="text-[14px] sm:text-[15px] font-bold text-primary">
-                    ₹{p.price.toLocaleString("en-IN")}
-                  </span>
-                  {p.originalPrice && (
-                    <span className="text-[10px] sm:text-[11px] line-through text-outline hidden xs:inline">
-                      ₹{p.originalPrice.toLocaleString("en-IN")}
-                    </span>
-                  )}
+                {/* Pricing & Counter Actions */}
+                <div className="mt-4 pt-2 border-t border-outline-variant/20">
+                  <div className="flex items-baseline gap-1.5 mb-2.5">
+                    <span className="text-[18px] font-bold text-primary">₹{p.price.toLocaleString("en-IN")}</span>
+                    {p.originalPrice && (
+                      <span className="text-[12px] text-outline line-through">
+                        ₹{p.originalPrice.toLocaleString("en-IN")}
+                      </span>
+                    )}
+                    {saveAmt && (
+                      <span className="text-[11px] text-secondary font-semibold ml-auto">Save ₹{saveAmt}</span>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => handlePickup(p)}
+                      disabled={!p.inStock}
+                      className={`flex items-center justify-center gap-1 py-2 px-2 rounded-full text-[11px] font-semibold transition-colors ${
+                        !p.inStock
+                          ? "bg-surface-container text-outline cursor-not-allowed"
+                          : isReserved
+                          ? "bg-secondary text-on-secondary"
+                          : "bg-primary-container text-on-primary hover:bg-primary"
+                      }`}
+                    >
+                      <span className="material-symbols-outlined text-[15px]">
+                        {isReserved ? "check" : "storefront"}
+                      </span>
+                      <span>{!p.inStock ? "Out of Stock" : isReserved ? "Added!" : "15m Pickup"}</span>
+                    </button>
+
+                    <a
+                      href={
+                        "https://wa.me/919876543210?text=" +
+                        encodeURIComponent(`Hello Riddhi Siddhi, I want to buy ${p.name} (₹${p.price}). Is it ready at the counter?`)
+                      }
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-1 py-2 px-2 rounded-full bg-surface-container-high text-on-surface text-[11px] font-semibold hover:bg-secondary-container transition-colors"
+                    >
+                      <span className="material-symbols-outlined text-[15px] text-secondary">chat</span>
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
                 </div>
-
-                <button
-                  onClick={() => handleAdd(p)}
-                  disabled={!p.inStock}
-                  className={`py-1 px-2.5 sm:px-3 rounded-full font-semibold text-[10px] sm:text-[11px] flex items-center gap-1 transition-all shrink-0 ${
-                    p.inStock
-                      ? "bg-primary text-on-primary hover:bg-primary-container shadow-xs"
-                      : "bg-surface-container-high text-outline cursor-not-allowed"
-                  }`}
-                >
-                  <span className="material-symbols-outlined text-[13px]">shopping_bag</span>
-                  <span>{p.inStock ? "Add" : "Out"}</span>
-                </button>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
+
+      {/* 'Send Your Handwritten List' WhatsApp Assistance Strip */}
+      <div className="w-full rounded-2xl bg-surface-container-lowest p-6 sm:p-8 shadow-[0px_4px_20px_-2px_rgba(15,56,44,0.04)] border border-outline-variant/30 relative overflow-hidden">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
+          <div className="flex items-start gap-4 max-w-3xl">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-surface-container flex items-center justify-center shrink-0 shadow-xs text-secondary">
+              <span className="material-symbols-outlined text-[28px] sm:text-[32px]">photo_camera</span>
+            </div>
+            <div className="flex flex-col">
+              <div className="flex items-center gap-2 mb-1 text-[11px] font-semibold uppercase tracking-widest">
+                <span className="text-secondary">Store Counter Direct Desk</span>
+                <span className="text-outline">•</span>
+                <span className="text-outline">Fast 15-Minute Reply</span>
+              </div>
+              <h2 className="font-headline-md text-[24px] sm:text-[28px] text-primary tracking-tight leading-snug">
+                Can&apos;t find your exact brand or shade?
+              </h2>
+              <p className="text-[13px] sm:text-[14px] text-on-surface-variant mt-1 leading-relaxed">
+                Take a photo of your empty bottle or handwritten cosmetic list and send it to our WhatsApp desk. We check the counter shelves and confirm availability, batch freshness, and pricing within 15 minutes.
+              </p>
+              <div className="flex flex-wrap items-center gap-4 mt-3 text-[11px] font-semibold text-outline">
+                <span className="flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[15px] text-primary">check_circle</span>
+                  Zero waiting time
+                </span>
+                <span className="flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[15px] text-primary">check_circle</span>
+                  Photos of shade swatches sent on request
+                </span>
+                <span className="flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[15px] text-primary">check_circle</span>
+                  Counter payment or COD
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center gap-2.5 shrink-0 w-full lg:w-auto">
+            <a
+              href={
+                "https://wa.me/919876543210?text=" +
+                encodeURIComponent("Hello Riddhi Siddhi, here is my cosmetic list / product photo to check shelf stock.")
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto px-6 py-3 rounded-full bg-primary-container text-on-primary text-[12px] font-semibold hover:bg-primary shadow-sm transition-all flex items-center justify-center gap-1.5"
+            >
+              <span className="material-symbols-outlined text-[18px]">chat</span>
+              <span>Send List on WhatsApp</span>
+            </a>
+            <a
+              href="tel:+919876543210"
+              className="w-full sm:w-auto px-5 py-3 rounded-full bg-surface-container text-on-surface text-[12px] font-semibold hover:bg-surface-container-high transition-colors flex items-center justify-center gap-1.5"
+            >
+              <span className="material-symbols-outlined text-[18px]">call</span>
+              <span>Call Counter</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Customer Peace-of-Mind Badges */}
+      <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-4 pb-4">
+        <div className="flex items-center gap-3 p-4 rounded-xl bg-surface-container-low">
+          <div className="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-xs">
+            <span className="material-symbols-outlined text-[20px]">verified_user</span>
+          </div>
+          <div>
+            <p className="text-[12px] font-semibold text-on-surface">100% Counter-Verified Original</p>
+            <p className="text-[11px] text-on-surface-variant">Sourced solely via authorised brand distributors.</p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3 p-4 rounded-xl bg-surface-container-low">
+          <div className="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-xs">
+            <span className="material-symbols-outlined text-[20px]">timer</span>
+          </div>
+          <div>
+            <p className="text-[12px] font-semibold text-on-surface">15-Minute Local Pickup</p>
+            <p className="text-[11px] text-on-surface-variant">Packed neatly at Station Road desk before arrival.</p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3 p-4 rounded-xl bg-surface-container-low">
+          <div className="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-xs">
+            <span className="material-symbols-outlined text-[20px]">price_check</span>
+          </div>
+          <div>
+            <p className="text-[12px] font-semibold text-on-surface">Guaranteed Everyday Discounts</p>
+            <p className="text-[11px] text-on-surface-variant">Honest neighborhood rates lower than regular MRP.</p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

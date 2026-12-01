@@ -1,5 +1,4 @@
-import React from "react";
-import Link from "next/link";
+import React, { Suspense } from "react";
 import { getCachedProducts } from "@/lib/cache";
 import CatalogClient from "@/components/CatalogClient";
 
@@ -7,25 +6,41 @@ export default async function CatalogPage() {
   const products = await getCachedProducts();
 
   return (
-    <div className="w-full bg-surface py-4 md:py-6 min-h-screen">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-5">
-        {/* Editorial Catalog Header (Compact & Crisp) */}
-        <div className="space-y-1">
-          <div className="flex items-center gap-1.5 text-secondary text-[11px] font-semibold uppercase tracking-wider">
-            <Link href="/" className="hover:underline">Home</Link>
-            <span>/</span>
-            <span className="text-primary font-bold">Apothecary Collection</span>
+    <div className="w-full bg-surface py-6 md:py-10 min-h-screen">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 space-y-6">
+        {/* Top Category Hero Banner & Live Counter Status (Stitch Design) */}
+        <div className="w-full flex flex-col md:flex-row md:items-end justify-between pb-4 gap-4 border-b border-outline-variant/30">
+          <div className="flex flex-col max-w-2xl">
+            <div className="flex items-center gap-2 mb-1">
+              <span className="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+              <span className="text-[11px] font-semibold text-secondary tracking-widest uppercase">
+                Verified Counter Stock
+              </span>
+            </div>
+            <h1 className="font-headline-lg text-[30px] sm:text-[38px] text-primary tracking-tight leading-tight">
+              Everyday Cosmetics Catalog
+            </h1>
+            <p className="text-[14px] text-on-surface-variant mt-1">
+              Browse 100% genuine daily cosmetics, haircare, and skincare verified by our local store counter.
+            </p>
           </div>
-          <h1 className="text-[24px] sm:text-[30px] font-bold text-primary tracking-tight">
-            Nectar of the Earth. Crafted for Cellular Radiance.
-          </h1>
-          <p className="text-[13px] text-on-surface-variant max-w-2xl leading-relaxed">
-            Wild-harvested herbal potions, cold-pressed facial elixirs, and scalp therapies. Formulated without parabens, silicones, artificial fragrances, or cruelty.
-          </p>
+
+          {/* Live Store Counter Tag */}
+          <div className="flex items-center gap-2 bg-surface-container-low px-4 py-2 rounded-full self-start md:self-auto shadow-xs border border-outline-variant/30 shrink-0">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-600 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-700"></span>
+            </span>
+            <span className="text-[12px] font-semibold text-primary">In Stock at Counter Now (9 AM – 10 PM)</span>
+            <span className="text-outline-variant hidden sm:inline">•</span>
+            <span className="text-[11px] font-medium text-secondary hidden sm:inline">Station Road Main Counter</span>
+          </div>
         </div>
 
         {/* Interactive Filter & Product Grid */}
-        <CatalogClient initialProducts={products} />
+        <Suspense fallback={<div className="py-12 text-center text-outline text-sm">Loading catalog...</div>}>
+          <CatalogClient initialProducts={products} />
+        </Suspense>
       </div>
     </div>
   );

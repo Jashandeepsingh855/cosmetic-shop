@@ -1,13 +1,15 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useCart } from "./CartContext";
 
 export default function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
   const pathname = usePathname();
+  const router = useRouter();
   const { openCart, totalCount } = useCart();
+  const [search, setSearch] = useState("");
 
   const isActive = (path: string) => {
     if (path === "/" && pathname === "/") return true;
@@ -16,80 +18,157 @@ export default function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => vo
   };
 
   const navClass = (path: string) =>
-    `text-[13px] tracking-wide transition-colors py-1 ${
-      isActive(path)
-        ? "text-primary font-semibold border-b border-primary"
-        : "text-on-surface-variant hover:text-primary"
+    `transition-colors py-2.5 text-[12px] tracking-[0.02em] whitespace-nowrap ${
+      isActive(path) ? "text-primary font-bold" : "text-on-surface-variant hover:text-primary font-semibold"
     }`;
 
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = search.trim();
+    router.push(q ? `/catalog?q=${encodeURIComponent(q)}` : "/catalog");
+  };
+
   return (
-    <div className="fixed top-0 w-full z-50">
-      {/* 1. Calm, Minimal Announcement Banner */}
-      <div className="w-full bg-[#1b3720] text-[#FAF8F5] py-1.5 px-4 text-center text-[11px] font-medium tracking-wider flex items-center justify-center gap-2">
-        <span>Festive Edit: Extra 15% off with code <strong className="text-tertiary-fixed font-bold tracking-normal">BOTANICAL15</strong></span>
-        <span className="hidden sm:inline">• Free In-Store Pickup in 30 Mins</span>
-      </div>
-
-      {/* 2. Primary Navigation Bar */}
-      <header className="h-14 md:h-15 w-full bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E5E0D7] transition-all">
-        <div className="max-w-[1280px] h-full mx-auto px-4 sm:px-6 md:px-8 flex items-center justify-between gap-4">
-          {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2 shrink-0 group">
-            <div className="w-7 h-7 rounded-full bg-[#1b3720] text-[#FAF8F5] flex items-center justify-center shadow-xs shrink-0">
-              <span className="material-symbols-outlined text-[16px] text-tertiary-fixed">spa</span>
-            </div>
-            <span className="text-[17px] sm:text-[18px] text-primary tracking-tight font-bold group-hover:text-primary-container transition-colors">
-              Purevia Botanicals
-            </span>
-          </Link>
-
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-6">
-            <Link href="/" className={navClass("/")}>Home</Link>
-            <Link href="/catalog" className={navClass("/catalog")}>Shop Catalog</Link>
-            <Link href="/product" className={navClass("/product")}>Wild Rose Serum</Link>
-            <Link href="/festival-ar" className={navClass("/festival-ar")}>Virtual Mirror</Link>
-            <Link href="/admin" className={navClass("/admin")}>Store Desk</Link>
-          </nav>
-
-          {/* Right Action Controls */}
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-            {/* Catalog Search / Link */}
-            <Link
-              href="/catalog"
-              aria-label="Search Catalog"
-              className="p-2 text-on-surface-variant hover:text-primary transition-colors focus:outline-none"
-            >
-              <span className="material-symbols-outlined text-[21px]">search</span>
-            </Link>
-
-            {/* Shopping Bag Trigger */}
-            <button
-              type="button"
-              onClick={openCart}
-              aria-label="Shopping Bag"
-              className="relative p-2 text-on-surface-variant hover:text-primary transition-colors focus:outline-none"
-            >
-              <span className="material-symbols-outlined text-[22px]">shopping_bag</span>
-              {totalCount > 0 && (
-                <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-on-primary">
-                  {totalCount}
-                </span>
-              )}
-            </button>
-
-            {/* Mobile Hamburger Menu Button */}
-            <button
-              type="button"
-              onClick={onOpenMobileNav}
-              aria-label="Open Navigation"
-              className="lg:hidden p-2 text-on-surface-variant hover:text-primary transition-colors focus:outline-none"
-            >
-              <span className="material-symbols-outlined text-[24px]">menu</span>
-            </button>
+    <header className="fixed top-0 left-0 w-full z-50 bg-surface/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+      {/* Top Utility Strip */}
+      <div className="w-full bg-primary-container text-on-primary py-1.5 px-4 sm:px-6 md:px-10">
+        <div className="max-w-7xl mx-auto flex items-center justify-between text-[11px] font-semibold tracking-wide">
+          <div className="flex items-center gap-1.5">
+            <span className="material-symbols-outlined text-[14px]">local_shipping</span>
+            <span>Free Delivery Over ₹499</span>
+          </div>
+          <div className="hidden md:flex items-center gap-1.5">
+            <span className="material-symbols-outlined text-[14px]">storefront</span>
+            <span>15-Minute Local Counter Pickup</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <span className="material-symbols-outlined text-[14px]">verified</span>
+            <span className="hidden sm:inline">100% Genuine Sealed Products</span>
+            <span className="sm:hidden">100% Original</span>
           </div>
         </div>
-      </header>
-    </div>
+      </div>
+
+      {/* Main Header Bar */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 h-16 md:h-[72px] flex items-center justify-between gap-3 md:gap-6">
+        {/* Brand Logo */}
+        <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+          <div className="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-xs shrink-0 border border-secondary/30">
+            <span className="font-editorial text-[16px] font-bold text-secondary-fixed tracking-tight">RS</span>
+          </div>
+          <div className="flex flex-col">
+            <span className="text-[18px] sm:text-[20px] font-semibold text-primary tracking-tight leading-tight group-hover:text-primary-container transition-colors">
+              Riddhi Siddhi
+            </span>
+            <span className="text-[10px] sm:text-[11px] font-semibold text-secondary tracking-[0.04em] -mt-0.5">
+              Cosmetics &amp; Beauty Store
+            </span>
+          </div>
+        </Link>
+
+        {/* Desktop Pill Search */}
+        <form onSubmit={handleSearch} className="flex-1 max-w-xl hidden lg:block">
+          <div className="relative flex items-center w-full">
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search everyday cosmetics, creams, shampoos, lip shades, brands..."
+              className="w-full bg-surface-container-lowest text-on-surface placeholder:text-outline py-2 pl-5 pr-12 rounded-full text-[13px] border border-outline-variant/50 shadow-[0_2px_12px_rgba(15,56,44,0.04)] focus:outline-none focus:border-primary-container"
+            />
+            <button
+              type="submit"
+              aria-label="Search Catalog"
+              className="absolute right-1.5 w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center hover:bg-primary transition-colors"
+            >
+              <span className="material-symbols-outlined text-[18px]">search</span>
+            </button>
+          </div>
+        </form>
+
+        {/* Right Controls */}
+        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+          <div className="hidden xl:flex flex-col text-right">
+            <span className="text-[10px] font-semibold text-outline uppercase tracking-wider">Store Counter</span>
+            <span className="text-[12px] font-semibold text-on-surface">Open 9AM – 10PM</span>
+          </div>
+
+          <a
+            href={
+              "https://wa.me/919876543210?text=" +
+              encodeURIComponent("Hello Riddhi Siddhi Store, I would like to place an order or check shade stock.")
+            }
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:flex items-center gap-1.5 text-[12px] font-semibold text-on-surface-variant hover:text-primary transition-colors"
+          >
+            <span className="material-symbols-outlined text-secondary text-[19px]">chat</span>
+            <span>WhatsApp Order</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={openCart}
+            aria-label="Pickup Bag"
+            className="flex items-center gap-1.5 py-1.5 px-3 sm:px-4 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-colors text-[12px] font-semibold border border-outline-variant/40"
+          >
+            <span className="material-symbols-outlined text-[18px] text-primary">shopping_bag</span>
+            <span className="hidden sm:inline">Pickup Bag ({totalCount})</span>
+            <span className="sm:hidden">{totalCount}</span>
+          </button>
+
+          <Link
+            href="/admin"
+            aria-label="Shopkeeper Counter Admin"
+            className="hidden md:flex w-8 h-8 rounded-full bg-primary text-on-primary items-center justify-center shrink-0 hover:bg-primary-container transition-colors"
+            title="Shopkeeper Counter Desk"
+          >
+            <span className="material-symbols-outlined text-[18px]">person</span>
+          </Link>
+
+          <button
+            type="button"
+            onClick={onOpenMobileNav}
+            aria-label="Open Navigation"
+            className="md:hidden p-1.5 text-on-surface-variant hover:text-primary transition-colors"
+          >
+            <span className="material-symbols-outlined text-[24px]">menu</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Secondary Sub-Nav Strip (Desktop & Tablet) */}
+      <div className="hidden md:block w-full bg-surface-container-low/80 border-t border-outline-variant/30">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-5 lg:gap-6 overflow-x-auto scrollbar-none">
+            <Link
+              href="/catalog"
+              className="flex items-center gap-1.5 py-1.5 px-3.5 rounded-full bg-primary-container text-on-primary text-[12px] font-semibold hover:bg-primary transition-colors my-1.5 shrink-0"
+            >
+              <span className="material-symbols-outlined text-[16px]">menu</span>
+              <span>All Categories</span>
+            </Link>
+
+            <nav className="flex items-center gap-4 lg:gap-5">
+              <Link href="/" className={navClass("/")}>Home</Link>
+              <Link href="/catalog?category=creams" className={navClass("/catalog?category=creams")}>Creams &amp; Skincare</Link>
+              <Link href="/catalog?category=haircare" className={navClass("/catalog?category=haircare")}>Shampoos &amp; Haircare</Link>
+              <Link href="/catalog?category=lipsticks" className={navClass("/catalog?category=lipsticks")}>Lipsticks &amp; Lip Shades</Link>
+              <Link href="/product" className={navClass("/product")}>Shade Tester</Link>
+              <Link href="/festival-ar" className={`${navClass("/festival-ar")} flex items-center gap-1`}>
+                <span className="material-symbols-outlined text-[15px] text-secondary">view_in_ar</span>
+                <span>Live AR Try-On</span>
+              </Link>
+              <Link href="/admin" className={navClass("/admin")}>Shopkeeper Counter</Link>
+            </nav>
+          </div>
+
+          <div className="hidden lg:flex items-center gap-1 text-secondary text-[11px] font-semibold shrink-0">
+            <span className="material-symbols-outlined text-[15px]">pin_drop</span>
+            <span>Station Road Market</span>
+          </div>
+        </div>
+      </div>
+    </header>
   );
 }

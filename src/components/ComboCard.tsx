@@ -1,18 +1,19 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { useCart } from "./CartContext";
 import type { Product } from "@/db/schema";
 
 export default function ComboCard({ product }: { product: Product }) {
   const { addToCart } = useCart();
+  const [liked, setLiked] = useState(false);
 
   const handleAdd = () => {
     addToCart({
       id: String(product.id),
       name: product.name,
-      size: product.volume || "Full Size Ritual",
+      size: product.volume || "Counter Pack",
       price: product.price,
       originalPrice: product.originalPrice || undefined,
       image: product.image,
@@ -26,53 +27,80 @@ export default function ComboCard({ product }: { product: Product }) {
       : null;
 
   return (
-    <div className="bg-surface-container-lowest rounded-xl overflow-hidden border border-surface-container-high/80 shadow-xs hover-lift flex flex-col group transition-all">
-      <div className="relative aspect-[16/10] sm:aspect-[4/3] max-h-[160px] sm:max-h-[180px] w-full overflow-hidden bg-surface-container-low">
+    <div className="group relative bg-surface-container-lowest p-4 rounded-2xl shadow-xs hover:shadow-xl border border-outline-variant/25 transition-all duration-300 flex flex-col justify-between">
+      {/* Floating Discount Badge */}
+      {discountPercent && (
+        <div className="absolute top-3.5 left-3.5 z-10 px-2 py-0.5 rounded-full bg-tertiary-container text-tertiary-fixed text-[10px] font-bold">
+          -{discountPercent}%
+        </div>
+      )}
+
+      {/* Wishlist Icon */}
+      <button
+        type="button"
+        onClick={() => setLiked((prev) => !prev)}
+        aria-label="Save to Wishlist"
+        className={`absolute top-3.5 right-3.5 z-10 transition-colors ${
+          liked ? "text-error" : "text-outline hover:text-error"
+        }`}
+      >
+        <span
+          className="material-symbols-outlined text-[20px]"
+          style={{ fontVariationSettings: liked ? "'FILL' 1" : "'FILL' 0" }}
+        >
+          favorite
+        </span>
+      </button>
+
+      {/* Product Image */}
+      <Link
+        href={`/product/${product.id}`}
+        className="w-full h-44 rounded-xl bg-surface-container-low mb-3 overflow-hidden flex items-center justify-center p-2"
+      >
         <img
           src={product.image}
           alt={product.name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
         />
-        {discountPercent && (
-          <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-secondary-container/90 backdrop-blur-xs text-on-secondary-container text-[10px] font-semibold tracking-wide">
-            Save {discountPercent}%
-          </span>
-        )}
-      </div>
+      </Link>
 
-      <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-2">
-        <div className="space-y-1">
-          <span className="text-[10px] font-semibold text-secondary uppercase tracking-wider block">
-            {product.subcategory || product.category}
-          </span>
-          <Link href="/product" className="block group-hover:text-primary transition-colors">
-            <h3 className="text-[14px] sm:text-[15px] font-bold text-primary leading-snug line-clamp-1">
-              {product.name}
-            </h3>
-          </Link>
-          <p className="text-[11px] sm:text-[12px] text-on-surface-variant line-clamp-1 sm:line-clamp-2 leading-relaxed">
-            {product.description}
-          </p>
+      {/* Product Details */}
+      <div className="flex flex-col gap-1 flex-1">
+        <span className="text-[10px] font-semibold text-outline uppercase tracking-wider">
+          {product.subcategory || product.category}
+        </span>
+        <Link href={`/product/${product.id}`}>
+          <h3 className="text-[14px] text-on-surface font-semibold line-clamp-2 leading-snug group-hover:text-primary transition-colors">
+            {product.name}
+          </h3>
+        </Link>
+        <div className="flex items-center gap-1 my-0.5">
+          <div className="flex text-secondary text-[14px]">
+            <span className="material-symbols-outlined text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+            <span className="material-symbols-outlined text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+            <span className="material-symbols-outlined text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+            <span className="material-symbols-outlined text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+            <span className="material-symbols-outlined text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>star_half</span>
+          </div>
+          <span className="text-[11px] text-outline">({(product.reviewsCount || 120).toLocaleString("en-IN")})</span>
         </div>
 
-        <div className="pt-2 border-t border-surface-container-high/60 flex items-center justify-between gap-2">
+        <div className="flex items-baseline justify-between mt-auto pt-2">
           <div className="flex items-baseline gap-1.5">
-            <span className="text-[16px] sm:text-[17px] font-bold text-primary">
-              ₹{product.price.toLocaleString("en-IN")}
-            </span>
+            <span className="text-[17px] font-bold text-primary">₹{product.price.toLocaleString("en-IN")}</span>
             {product.originalPrice && (
-              <span className="text-[11px] line-through text-outline">
+              <span className="text-[12px] text-outline line-through">
                 ₹{product.originalPrice.toLocaleString("en-IN")}
               </span>
             )}
           </div>
-
           <button
+            type="button"
             onClick={handleAdd}
-            className="py-1.5 px-3 rounded-full bg-primary text-on-primary font-semibold text-[11px] hover:bg-primary-container transition-all flex items-center gap-1 shrink-0 shadow-xs"
+            aria-label="Quick Add to Bag"
+            className="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center hover:bg-primary transition-colors shadow-xs"
           >
-            <span className="material-symbols-outlined text-[14px]">shopping_bag</span>
-            <span>Add</span>
+            <span className="material-symbols-outlined text-[18px]">add_shopping_cart</span>
           </button>
         </div>
       </div>

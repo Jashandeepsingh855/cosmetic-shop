@@ -5,603 +5,377 @@ import ComboCard from "@/components/ComboCard";
 import BlinkitStoreSection from "@/components/BlinkitStoreSection";
 import ShopBoutiqueShowcase from "@/components/ShopBoutiqueShowcase";
 
+const CATEGORY_CIRCLES = [
+  { href: "/catalog?category=creams", bg: "bg-[#fde8e4]", icon: "spa", label: "Creams & Lotions" },
+  { href: "/catalog?category=haircare", bg: "bg-[#e3efe7]", icon: "shower", label: "Shampoos & Rinses" },
+  { href: "/catalog?category=lipsticks", bg: "bg-[#fce4ec]", icon: "brush", label: "Lipsticks & Gloss" },
+  { href: "/catalog?category=kajal", bg: "bg-[#e1f0fa]", icon: "visibility", label: "Kajal & Eye Makeup" },
+  { href: "/catalog?category=haircare", bg: "bg-[#faedd9]", icon: "water_drop", label: "Hair Oils & Serums" },
+  { href: "/festival-ar", bg: "bg-[#f4ebe1]", icon: "view_in_ar", label: "AR Shade Try-On" },
+  { href: "/catalog", bg: "bg-surface-container-high", icon: "grid_view", label: "All Categories" },
+];
+
 export default async function HomePage() {
   const products = await getCachedProducts();
-  const featuredCombos = products.filter((p) => p.featured || p.category === "Festive");
+  const topPicks = products.slice(0, 5);
 
   return (
-    <div className="flex flex-col w-full">
-      {/* 1. Grand Editorial Hero Section */}
-      <section className="relative w-full overflow-hidden bg-surface py-8 sm:py-12 lg:py-16 border-b border-surface-container">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Hero Content: Editorial & Value Prop */}
-            <div className="lg:col-span-6 flex flex-col items-start z-10 space-y-4">
-              <div className="inline-flex items-center gap-2 bg-secondary-container text-on-secondary-container px-3 py-1.5 rounded-full shadow-xs">
-                <span className="material-symbols-outlined text-[16px] text-primary">eco</span>
-                <span className="text-[11px] uppercase tracking-wider font-semibold">Vedic Science Meets Clinical Efficacy</span>
+    <div className="flex flex-col w-full bg-surface">
+      {/* 1. HERO SECTION: Warm Editorial Organic Minimalist (Stitch Design) */}
+      <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-10 pt-5 sm:pt-8 pb-8">
+        <div className="relative w-full overflow-hidden bg-surface-container-low rounded-3xl p-6 sm:p-10 lg:p-14 border border-outline-variant/25">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left Content Column */}
+            <div className="lg:col-span-6 flex flex-col items-start gap-4 sm:gap-5">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-semibold tracking-wide uppercase">
+                <span className="material-symbols-outlined text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+                  local_offer
+                </span>
+                <span>FESTIVE RETAIL DEALS LIVE</span>
               </div>
 
-              <h1 className="font-editorial text-[38px] sm:text-[50px] lg:text-[56px] text-primary tracking-tight leading-[1.08] mb-1">
-                Pure Beauty <br />
-                <span className="italic font-normal text-secondary">From Nature</span>
+              <h1 className="font-headline-display text-[38px] sm:text-[48px] lg:text-[56px] font-medium text-primary leading-[1.08] tracking-[-0.02em]">
+                Everyday Beauty &amp; Care,{" "}
+                <span className="italic font-normal">at Your Counter</span>
               </h1>
 
-              <p className="text-[14px] sm:text-[15px] text-on-surface-variant max-w-xl leading-relaxed">
-                Handcrafted clean botanicals, clinically formulated for radiant resilience. Visit our flagship sanctuary in Jaipur or enjoy lightning-fast 10-minute delivery via Blinkit.
+              <p className="text-[15px] sm:text-[17px] text-on-surface-variant max-w-xl leading-relaxed">
+                100% genuine creams, shampoos, lip shades, and daily cosmetics at guaranteed below-MRP rates. Fast 15-minute counter pickup, 10-min Blinkit delivery, or live AR shade testing.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              {/* CTA Action Buttons */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href="/catalog"
-                  className="px-6 py-3 rounded-full bg-primary text-on-primary font-semibold text-[13px] hover:bg-primary-container transition-all shadow-md flex items-center gap-2 transform hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary-container text-on-primary text-[13px] font-semibold shadow-md hover:bg-primary transition-all"
                 >
-                  <span>Explore Festive Catalog</span>
-                  <span className="material-symbols-outlined text-[17px]">arrow_forward</span>
+                  <span>Explore Catalog</span>
+                  <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
                 </Link>
 
                 <Link
                   href="/festival-ar"
-                  className="px-5 py-3 rounded-full bg-surface-container hover:bg-surface-container-high text-primary font-semibold text-[13px] transition-all shadow-xs flex items-center gap-2"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-surface-container-lowest text-primary-container text-[13px] font-semibold shadow-xs border border-outline-variant/40 hover:bg-surface-variant transition-colors"
                 >
-                  <span className="material-symbols-outlined text-[17px] text-tertiary">view_in_ar</span>
-                  <span>Virtual AR Mirror</span>
+                  <span className="material-symbols-outlined text-secondary text-[19px]">view_in_ar</span>
+                  <span>Live AR Shade Mirror</span>
                 </Link>
-              </div>
 
-              {/* Quick Commerce & Boutique Quick-Links Strip */}
-              <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <a
                   href="#blinkit-store"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFE100] hover:bg-[#F4C430] text-black font-bold text-[12px] shadow-xs transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full bg-[#FFE100] hover:bg-[#F4C430] text-black text-[12px] font-bold shadow-xs transition-colors"
                 >
-                  <span className="material-symbols-outlined text-[15px]">bolt</span>
-                  <span>Order on Blinkit (10-Min Delivery)</span>
-                </a>
-                <a
-                  href="#flagship-sanctuary"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-container-high/70 hover:bg-surface-container-high text-primary font-medium text-[12px] transition-colors"
-                >
-                  <span className="material-symbols-outlined text-[15px]">storefront</span>
-                  <span>Visit Jaipur Sanctuary</span>
+                  <span className="material-symbols-outlined text-[16px]">bolt</span>
+                  <span>Blinkit 10-Min</span>
                 </a>
               </div>
 
-              {/* Trust Badges Row */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4 border-t border-surface-container-high/60 w-full text-center">
-                <div className="flex flex-col items-center p-2 rounded-xl bg-surface-container-low/70">
-                  <span className="material-symbols-outlined text-primary text-[22px] mb-0.5">spa</span>
-                  <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-on-surface">Clean Actives</span>
+              {/* Trust Badges Strip */}
+              <div className="grid grid-cols-3 gap-3 sm:gap-5 pt-3 w-full max-w-lg border-t border-outline-variant/30">
+                <div className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-secondary text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+                    verified
+                  </span>
+                  <div className="flex flex-col">
+                    <span className="text-[12px] font-semibold text-on-surface">100% Original</span>
+                    <span className="text-[10px] font-medium text-outline">Sealed Packs</span>
+                  </div>
                 </div>
-                <div className="flex flex-col items-center p-2 rounded-xl bg-surface-container-low/70">
-                  <span className="material-symbols-outlined text-primary text-[22px] mb-0.5">cruelty_free</span>
-                  <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-on-surface">Cruelty-Free</span>
+
+                <div className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-secondary text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+                    sell
+                  </span>
+                  <div className="flex flex-col">
+                    <span className="text-[12px] font-semibold text-on-surface">Below MRP</span>
+                    <span className="text-[10px] font-medium text-outline">Local Best Rate</span>
+                  </div>
                 </div>
-                <div className="flex flex-col items-center p-2 rounded-xl bg-surface-container-low/70">
-                  <span className="material-symbols-outlined text-primary text-[22px] mb-0.5">science</span>
-                  <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-on-surface">Paraben Free</span>
-                </div>
-                <div className="flex flex-col items-center p-2 rounded-xl bg-surface-container-low/70">
-                  <span className="material-symbols-outlined text-primary text-[22px] mb-0.5">water_drop</span>
-                  <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-on-surface">Sulfate Free</span>
+
+                <div className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-secondary text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+                    bolt
+                  </span>
+                  <div className="flex flex-col">
+                    <span className="text-[12px] font-semibold text-on-surface">15-Min Ready</span>
+                    <span className="text-[10px] font-medium text-outline">Counter Pickup</span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Right Hero Visual: Artisan Product Tableau */}
-            <div className="lg:col-span-6 relative">
-              <div className="relative w-full aspect-[4/3] sm:aspect-[5/4] max-h-[380px] lg:max-h-[440px] rounded-2xl overflow-hidden shadow-xl border border-surface-container-high/80 bg-surface-container">
+            {/* Right Visual Column */}
+            <div className="lg:col-span-6 relative flex justify-center items-center">
+              <div className="relative w-full max-w-md h-[320px] sm:h-[400px] rounded-3xl overflow-hidden bg-surface-container-lowest shadow-[0_20px_40px_-15px_rgba(15,56,44,0.08)] flex items-center justify-center p-3">
+                {/* Floating Seasonal Discount Pill */}
+                <div className="absolute top-4 right-4 z-10 bg-primary-container text-on-primary px-4 py-2.5 rounded-2xl shadow-xl flex flex-col items-center">
+                  <span className="text-[9px] font-bold tracking-widest uppercase text-secondary-fixed">Special</span>
+                  <span className="text-[17px] font-bold leading-tight">UP TO 35%</span>
+                  <span className="text-[9px] font-semibold text-outline-variant">OFF MRP</span>
+                </div>
                 <img
-                  src="/images/botanical-4bf94aa5c1.jpg"
-                  alt="Artisanal glass cosmetic bottles and luxury amber apothecary dropper serums"
-                  className="w-full h-full object-cover"
+                  src="/images/riddhi-1bb3377fb0.jpg"
+                  alt="Curated everyday beauty essentials including cream jar, shampoo, lipstick, and serum"
+                  className="w-full h-full object-cover rounded-2xl"
                 />
-                {/* Floating Feature Pill Card */}
-                <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-xs bg-surface-container-lowest/90 backdrop-blur-md p-3 sm:p-3.5 rounded-xl shadow-lg border border-surface-container-high/60 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
-                    <span className="material-symbols-outlined text-primary text-[20px]">verified</span>
-                  </div>
-                  <div>
-                    <p className="font-bold text-[12px] text-primary">Saffron &amp; Kumkumadi Glow Nectar</p>
-                    <p className="text-[10px] text-on-surface-variant">Cold-pressed harvest batch № 48 · 99.4% Active Pure Botanicals</p>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Live Marquee Ticker */}
-      <section className="w-full bg-surface-container-low py-2.5 border-b border-surface-container-high/60 overflow-hidden">
-        <div className="flex items-center gap-8 whitespace-nowrap animate-marquee text-[12px] font-medium text-primary">
-          <div className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[15px] text-primary">bolt</span>
-            <span>10-Minute Delivery via Blinkit in Select Hubs</span>
+      {/* 2. CATEGORY CIRCLE NAVIGATION */}
+      <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-10 py-4 sm:py-6">
+        <div className="flex items-center justify-between gap-4 sm:gap-6 overflow-x-auto pb-2 pt-1 scrollbar-none">
+          {CATEGORY_CIRCLES.map((cat) => (
+            <Link
+              key={cat.label}
+              href={cat.href}
+              className="group flex flex-col items-center gap-2 shrink-0 min-w-[84px]"
+            >
+              <div
+                className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full ${cat.bg} flex items-center justify-center text-primary-container shadow-xs group-hover:scale-105 group-hover:shadow-md transition-all duration-200`}
+              >
+                <span className="material-symbols-outlined text-[24px] sm:text-[26px]">{cat.icon}</span>
+              </div>
+              <span className="text-[11px] sm:text-[12px] font-semibold text-on-surface group-hover:text-primary transition-colors text-center">
+                {cat.label}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. TOP PICKS AT STORE COUNTER: 5-Column Daily Essentials Grid */}
+      <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-10 py-8" id="store-picks">
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center gap-2">
+            <h2 className="font-headline-md text-[24px] sm:text-[28px] font-semibold text-primary tracking-tight">
+              Top Picks at Store Counter
+            </h2>
+            <span className="material-symbols-outlined text-secondary text-[22px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+              auto_awesome
+            </span>
           </div>
-          <span className="text-outline/40">•</span>
-          <div className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[15px] text-secondary">storefront</span>
-            <span>Visit our Physical Flagship Boutique in Civil Lines, Jaipur</span>
+          <Link
+            href="/catalog"
+            className="inline-flex items-center gap-1 text-[12px] font-semibold text-on-surface-variant hover:text-primary transition-colors shrink-0"
+          >
+            <span>See All Products</span>
+            <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+          {topPicks.map((product) => (
+            <ComboCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+
+      {/* 4. 3-CARD PROMOTIONAL FEATURE BANNERS (Shade Bar & AR, 15-Min Pickup, Festival Hampers) */}
+      <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-10 py-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {/* Card 1: Shade Bar + Virtual AR Mirror */}
+          <div className="relative bg-surface-container-low rounded-3xl p-6 flex flex-col justify-between overflow-hidden shadow-xs hover:shadow-md transition-shadow group min-h-[200px] border border-outline-variant/25">
+            <div className="z-10 flex flex-col gap-1 max-w-[66%]">
+              <span className="text-[10px] font-bold text-secondary uppercase tracking-wider">In-Store &amp; Virtual AR</span>
+              <h3 className="text-[19px] font-semibold text-primary">Lipstick &amp; Shade Bar</h3>
+              <p className="text-[12px] text-on-surface-variant mt-0.5 leading-relaxed">
+                Test lip &amp; kajal shades live in our Virtual AR Mirror or at our sanitized counter mirror.
+              </p>
+              <Link
+                href="/festival-ar"
+                className="inline-flex items-center gap-1 text-[12px] font-bold text-primary mt-3 group-hover:translate-x-1 transition-transform"
+              >
+                <span>Open AR Shade Mirror</span>
+                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </Link>
+            </div>
+            <div className="absolute -right-3 -bottom-3 w-32 h-32 rounded-2xl overflow-hidden opacity-90 group-hover:scale-105 transition-transform duration-300">
+              <img src="/images/riddhi-f13e5a8593.jpg" alt="Lipstick shade bar" className="w-full h-full object-cover" />
+            </div>
           </div>
-          <span className="text-outline/40">•</span>
-          <div className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[15px] text-primary">verified</span>
-            <span>100% Certified ECOCERT Organic Botanical Extraction</span>
+
+          {/* Card 2: Fast Pickup */}
+          <div className="relative bg-[#e9f1ed] rounded-3xl p-6 flex flex-col justify-between overflow-hidden shadow-xs hover:shadow-md transition-shadow group min-h-[200px]">
+            <div className="z-10 flex flex-col gap-1 max-w-[66%]">
+              <span className="text-[10px] font-bold text-secondary uppercase tracking-wider">Express Counter</span>
+              <h3 className="text-[19px] font-semibold text-primary">15-Min Quick Pickup</h3>
+              <p className="text-[12px] text-on-surface-variant mt-0.5 leading-relaxed">
+                Send a picture of your empty bottle or shopping list; we keep it packed ready.
+              </p>
+              <a
+                href={
+                  "https://wa.me/919876543210?text=" +
+                  encodeURIComponent("Hello Riddhi Siddhi, here is my shopping list for 15-minute counter pickup.")
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[12px] font-bold text-primary mt-3 group-hover:translate-x-1 transition-transform"
+              >
+                <span>Send List on WhatsApp</span>
+                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+            <div className="absolute -right-3 -bottom-3 w-32 h-32 rounded-2xl overflow-hidden opacity-90 group-hover:scale-105 transition-transform duration-300">
+              <img src="/images/riddhi-f7f1548118.jpg" alt="Quick pickup bag" className="w-full h-full object-cover" />
+            </div>
           </div>
-          <span className="text-outline/40">•</span>
-          <div className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[15px] text-secondary">spa</span>
-            <span>In-Store Ayurvedic Consultations &amp; Quick 30-Min Pickup</span>
+
+          {/* Card 3: Festival Beauty Hampers */}
+          <div className="relative bg-[#faeedf] rounded-3xl p-6 flex flex-col justify-between overflow-hidden shadow-xs hover:shadow-md transition-shadow group min-h-[200px]">
+            <div className="z-10 flex flex-col gap-1 max-w-[66%]">
+              <span className="text-[10px] font-bold text-secondary uppercase tracking-wider">Festive &amp; Bridal</span>
+              <h3 className="text-[19px] font-semibold text-primary">Festival Beauty Hampers</h3>
+              <p className="text-[12px] text-on-surface-variant mt-0.5 leading-relaxed">
+                Custom gift kits with everyday skincare &amp; cosmetics at wholesale discount rates.
+              </p>
+              <Link
+                href="/catalog"
+                className="inline-flex items-center gap-1 text-[12px] font-bold text-primary mt-3 group-hover:translate-x-1 transition-transform"
+              >
+                <span>View Hampers</span>
+                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </Link>
+            </div>
+            <div className="absolute -right-3 -bottom-3 w-32 h-32 rounded-2xl overflow-hidden opacity-90 group-hover:scale-105 transition-transform duration-300">
+              <img src="/images/riddhi-9bacf8635e.jpg" alt="Festival hampers" className="w-full h-full object-cover" />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Blinkit 10-Minute Store Dispatch Section */}
+      {/* 5. BLINKIT 10-MINUTE DELIVERY FROM STORE */}
       <BlinkitStoreSection />
 
-      {/* 4. Inside Our Physical Sanctuary & Flagship Boutique Showcase */}
+      {/* 6. PHYSICAL STORE GALLERY & GOOGLE MAPS LOCATOR */}
       <ShopBoutiqueShowcase />
 
-      {/* 3. Explore by Category */}
-      <section className="w-full bg-surface py-6 md:py-8 border-b border-surface-container">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div className="space-y-0.5">
-              <span className="text-[10px] font-semibold text-secondary uppercase tracking-widest block">Apothecary Collection</span>
-              <h2 className="text-[20px] sm:text-[24px] font-bold text-primary tracking-tight">
-                Explore by Category
-              </h2>
-            </div>
-            <Link
-              href="/catalog"
-              className="text-primary font-semibold text-[12px] hover:underline flex items-center gap-1 shrink-0"
-            >
-              <span>View All Formulations</span>
-              <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
-            </Link>
+      {/* 7. LOVED BY NEIGHBORHOOD FAMILIES (3-Column Testimonials) */}
+      <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-10 py-10">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div className="flex items-center gap-2">
+            <h2 className="font-headline-md text-[24px] sm:text-[28px] font-semibold text-primary tracking-tight">
+              Loved by Neighborhood Families
+            </h2>
+            <span className="material-symbols-outlined text-secondary text-[22px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+              favorite
+            </span>
           </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            {/* Category Card 1 */}
-            <Link
-              href="/catalog?category=Skincare"
-              className="group p-2.5 sm:p-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all border border-surface-container-high/60 space-y-1.5"
-            >
-              <div className="aspect-[16/10] sm:aspect-[4/3] max-h-[110px] sm:max-h-[130px] rounded-lg overflow-hidden bg-surface-container-high/40">
-                <img
-                  src="/images/botanical-de1d47be1b.jpg"
-                  alt="Facial Elixirs"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div>
-                <h3 className="text-[13px] sm:text-[14px] font-bold text-primary group-hover:text-primary-container transition-colors truncate">
-                  Facial Elixirs & Nectars
-                </h3>
-                <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">Cellular repair, lipid barrier & saffron glow.</p>
-              </div>
-            </Link>
-
-            {/* Category Card 2 */}
-            <Link
-              href="/catalog?category=Skincare"
-              className="group p-2.5 sm:p-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all border border-surface-container-high/60 space-y-1.5"
-            >
-              <div className="aspect-[16/10] sm:aspect-[4/3] max-h-[110px] sm:max-h-[130px] rounded-lg overflow-hidden bg-surface-container-high/40">
-                <img
-                  src="/images/botanical-8b2999f8b2.jpg"
-                  alt="Active Mists"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div>
-                <h3 className="text-[13px] sm:text-[14px] font-bold text-primary group-hover:text-primary-container transition-colors truncate">
-                  Active Hydrosol Mists
-                </h3>
-                <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">Steam-distilled roots & Kannauj rose water.</p>
-              </div>
-            </Link>
-
-            {/* Category Card 3 */}
-            <Link
-              href="/catalog?category=Haircare"
-              className="group p-2.5 sm:p-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all border border-surface-container-high/60 space-y-1.5"
-            >
-              <div className="aspect-[16/10] sm:aspect-[4/3] max-h-[110px] sm:max-h-[130px] rounded-lg overflow-hidden bg-surface-container-high/40">
-                <img
-                  src="/images/botanical-5048881a72.jpg"
-                  alt="Scalp Therapies"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div>
-                <h3 className="text-[13px] sm:text-[14px] font-bold text-primary group-hover:text-primary-container transition-colors truncate">
-                  Scalp & Hair Therapies
-                </h3>
-                <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">Ancient Bhringraj & AnaGain tonics.</p>
-              </div>
-            </Link>
-
-            {/* Category Card 4 */}
-            <Link
-              href="/festival-ar"
-              className="group p-2.5 sm:p-3 rounded-xl bg-surface-container-low hover:bg-surface-container transition-all border border-surface-container-high/60 space-y-1.5"
-            >
-              <div className="aspect-[16/10] sm:aspect-[4/3] max-h-[110px] sm:max-h-[130px] rounded-lg overflow-hidden bg-surface-container-high/40">
-                <img
-                  src="/images/botanical-3644534024.jpg"
-                  alt="Festive Hampers"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div>
-                <h3 className="text-[13px] sm:text-[14px] font-bold text-primary group-hover:text-primary-container transition-colors truncate">
-                  Festive Edits & Gift Boxes
-                </h3>
-                <p className="text-[11px] text-on-surface-variant line-clamp-1 leading-snug">Heirloom sets & mineral plant tints.</p>
-              </div>
-            </Link>
+          <div className="flex items-center gap-1.5 text-[12px] font-semibold text-on-surface">
+            <span className="font-bold whitespace-nowrap">4.9 / 5</span>
+            <div className="flex text-secondary">
+              {[...Array(5)].map((_, idx) => (
+                <span key={idx} className="material-symbols-outlined text-[16px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+                  star
+                </span>
+              ))}
+            </div>
+            <span className="text-outline text-[11px] font-normal whitespace-nowrap">(520+ Reviews)</span>
           </div>
         </div>
-      </section>
 
-      {/* 4. Curated Festive Combos & Bundles */}
-      <section id="combos" className="w-full bg-surface-container-low py-6 md:py-8 border-b border-surface-container">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-4 sm:space-y-5">
-          <div className="text-center max-w-xl mx-auto space-y-0.5">
-            <span className="text-[10px] font-semibold text-secondary uppercase tracking-widest block">
-              Limited Harvest Editions
-            </span>
-            <h2 className="text-[20px] sm:text-[24px] font-bold text-primary tracking-tight">
-              Curated Festive Combos & Bundles
-            </h2>
-            <p className="text-[12px] sm:text-[13px] text-on-surface-variant">
-              Holistic ritual boxes calibrated for immediate radiance. Extra 15% off with code <strong className="text-primary font-bold">BOTANICAL15</strong>.
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {/* Testimonial 1 */}
+          <div className="bg-surface-container-lowest p-6 rounded-2xl shadow-xs border border-outline-variant/25 flex flex-col justify-between gap-4">
+            <p className="text-[14px] text-on-surface-variant italic leading-relaxed">
+              &ldquo;I used to doubt online stores for duplicate cosmetics. Riddhi Siddhi has been on Station Road for years. Every bottle and lipstick is 100% genuine sealed, and counter rates are cheaper than large supermarkets.&rdquo;
             </p>
+            <div className="flex items-center gap-3 pt-1">
+              <div className="w-11 h-11 rounded-full bg-surface-container overflow-hidden shrink-0">
+                <img src="/images/riddhi-480dab419e.jpg" alt="Sarah Mukherjee" className="w-full h-full object-cover" />
+              </div>
+              <div className="flex flex-col">
+                <div className="flex items-center gap-1">
+                  <span className="text-[12px] font-semibold text-on-surface">Sarah Mukherjee</span>
+                  <span className="material-symbols-outlined text-secondary text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+                    verified
+                  </span>
+                </div>
+                <span className="text-[11px] text-outline">Resident, Civil Lines</span>
+              </div>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-4">
-            {featuredCombos.slice(0, 3).map((combo) => (
-              <ComboCard key={combo.id} product={combo} />
-            ))}
+          {/* Testimonial 2 */}
+          <div className="bg-surface-container-lowest p-6 rounded-2xl shadow-xs border border-outline-variant/25 flex flex-col justify-between gap-4">
+            <p className="text-[14px] text-on-surface-variant italic leading-relaxed">
+              &ldquo;Their 15-minute WhatsApp pickup is a lifesaver! I simply send a snapshot of my shampoo and kajal before leaving college, and the packed bag with bill is ready at the billing counter when I reach.&rdquo;
+            </p>
+            <div className="flex items-center gap-3 pt-1">
+              <div className="w-11 h-11 rounded-full bg-surface-container overflow-hidden shrink-0">
+                <img src="/images/riddhi-59a2456e83.jpg" alt="Priya Kapoor" className="w-full h-full object-cover" />
+              </div>
+              <div className="flex flex-col">
+                <div className="flex items-center gap-1">
+                  <span className="text-[12px] font-semibold text-on-surface">Priya Kapoor</span>
+                  <span className="material-symbols-outlined text-secondary text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+                    verified
+                  </span>
+                </div>
+                <span className="text-[11px] text-outline">Regular Shopper &amp; Student</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Testimonial 3 */}
+          <div className="bg-surface-container-lowest p-6 rounded-2xl shadow-xs border border-outline-variant/25 flex flex-col justify-between gap-4">
+            <p className="text-[14px] text-on-surface-variant italic leading-relaxed">
+              &ldquo;I source my bridal makeup and bulk parlor supplies exclusively from here. Genuine salon-grade products, fresh batch numbers, and always respectable pricing for regular beauty specialists.&rdquo;
+            </p>
+            <div className="flex items-center gap-3 pt-1">
+              <div className="w-11 h-11 rounded-full bg-surface-container overflow-hidden shrink-0">
+                <img src="/images/riddhi-d24c3cfe97.jpg" alt="Anita Sharma" className="w-full h-full object-cover" />
+              </div>
+              <div className="flex flex-col">
+                <div className="flex items-center gap-1">
+                  <span className="text-[12px] font-semibold text-on-surface">Anita Sharma</span>
+                  <span className="material-symbols-outlined text-secondary text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+                    verified
+                  </span>
+                </div>
+                <span className="text-[11px] text-outline">Owner, Glamour Beauty Parlor</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 5. Founder & Formulator Spotlight */}
-      <section className="w-full bg-surface py-6 md:py-8 border-b border-surface-container">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
-            <div className="lg:col-span-5 max-w-[240px] sm:max-w-[260px] mx-auto lg:mx-0 aspect-[4/5] rounded-xl overflow-hidden shadow-xs border border-surface-container-high/60">
-              <img
-                src="/images/botanical-21a6e1bd73.jpg"
-                alt="Dr. Ananya Sharma, Ayurvedic Biochemist"
-                className="w-full h-full object-cover"
-              />
+      {/* 8. STORE COUNTER & WHATSAPP ACTION STRIP */}
+      <section className="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-10 pb-8">
+        <div className="w-full bg-primary-container text-on-primary rounded-3xl p-6 lg:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 shadow-lg">
+          <div className="flex items-center gap-4">
+            <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-primary flex items-center justify-center text-secondary-fixed shrink-0">
+              <span className="material-symbols-outlined text-[30px]">store</span>
             </div>
-            <div className="lg:col-span-7 space-y-2.5">
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-secondary-container/80 text-on-secondary-container text-[10px] font-bold uppercase tracking-wider">
-                Ethical Alchemy
+            <div className="flex flex-col">
+              <span className="text-[18px] sm:text-[20px] font-semibold text-on-primary">
+                Shop No. 14, Station Road Market
               </span>
-              <h2 className="text-[20px] sm:text-[24px] font-bold text-primary tracking-tight leading-snug">
-                Vedic Bio-Actives Powered by Modern Dermatology
-              </h2>
-              <p className="text-[13px] text-on-surface-variant leading-relaxed">
-                "Our ancestors understood that cellular rejuvenation requires living botanicals, not synthetic fillers. We wild-harvest each herb at peak potency during the lunar cycle, cold-pressing them within hours into ultraviolet-filtering miron glass."
-              </p>
-              <div className="pt-0.5">
-                <div className="text-[14px] font-bold text-primary">Dr. Ananya Sharma</div>
-                <div className="text-[11px] text-on-surface-variant">Ayurvedic Biochemist & Cosmetic Scientist, Jaipur</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Customer Reviews & Clinical Proof */}
-      <section className="w-full bg-surface py-8 sm:py-12 border-b border-surface-container">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-6">
-          <div className="text-center max-w-2xl mx-auto space-y-1.5">
-            <span className="text-[11px] font-semibold text-secondary uppercase tracking-wider block">
-              Verified Communal Experiences
-            </span>
-            <h2 className="font-editorial text-[26px] sm:text-[32px] font-medium text-primary tracking-tight">
-              Stories of Holistic Transformation
-            </h2>
-            <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 pt-1 text-tertiary text-center">
-              <div className="flex text-amber-600">
-                <span className="material-symbols-outlined text-[17px]">star</span>
-                <span className="material-symbols-outlined text-[17px]">star</span>
-                <span className="material-symbols-outlined text-[17px]">star</span>
-                <span className="material-symbols-outlined text-[17px]">star</span>
-                <span className="material-symbols-outlined text-[17px]">star</span>
-              </div>
-              <span className="text-[13px] text-primary font-bold whitespace-nowrap">4.92 / 5</span>
-              <span className="text-[12px] text-on-surface-variant whitespace-nowrap">(4,800+ Verified Rituals)</span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
-            {/* Review 1 */}
-            <div className="bg-surface-container-low rounded-2xl p-5 sm:p-6 flex flex-col justify-between border border-surface-container-high/60 shadow-xs hover-lift transition-all">
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex text-amber-600">
-                    <span className="material-symbols-outlined text-[16px]">star</span>
-                    <span className="material-symbols-outlined text-[16px]">star</span>
-                    <span className="material-symbols-outlined text-[16px]">star</span>
-                    <span className="material-symbols-outlined text-[16px]">star</span>
-                    <span className="material-symbols-outlined text-[16px]">star</span>
-                  </div>
-                  <span className="bg-surface-container-lowest text-primary text-[10px] font-semibold px-2 py-0.5 rounded-full border border-surface-container-high/60">
-                    Sensitive &amp; Reactive
-                  </span>
-                </div>
-                <h3 className="text-[14px] font-bold text-primary leading-snug">
-                  "Calmed my hormonal redness within 10 days"
-                </h3>
-                <p className="text-[12px] text-on-surface-variant leading-relaxed">
-                  "The Kumkumadi Radiance Nectar is completely non-sticky. My barrier was compromised from synthetic peels, and this restored my natural dewiness without clogging pores."
-                </p>
-              </div>
-              <div className="pt-3 mt-3 border-t border-surface-container-high/60 flex items-center justify-between">
-                <div>
-                  <p className="text-[12px] font-bold text-primary">Meera Sengupta</p>
-                  <p className="text-[10px] text-on-surface-variant">Verified Buyer · Jaipur Store</p>
-                </div>
-                <span className="material-symbols-outlined text-primary text-[18px]">verified</span>
-              </div>
-            </div>
-
-            {/* Review 2 */}
-            <div className="bg-surface-container-low rounded-2xl p-5 sm:p-6 flex flex-col justify-between border border-surface-container-high/60 shadow-xs hover-lift transition-all">
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex text-amber-600">
-                    <span className="material-symbols-outlined text-[16px]">star</span>
-                    <span className="material-symbols-outlined text-[16px]">star</span>
-                    <span className="material-symbols-outlined text-[16px]">star</span>
-                    <span className="material-symbols-outlined text-[16px]">star</span>
-                    <span className="material-symbols-outlined text-[16px]">star</span>
-                  </div>
-                  <span className="bg-surface-container-lowest text-primary text-[10px] font-semibold px-2 py-0.5 rounded-full border border-surface-container-high/60">
-                    Acne-Prone
-                  </span>
-                </div>
-                <h3 className="text-[14px] font-bold text-primary leading-snug">
-                  "Delivered via Blinkit in literally 8 minutes!"
-                </h3>
-                <p className="text-[12px] text-on-surface-variant leading-relaxed">
-                  "Needed the Clarifying Neem wash before traveling for a wedding. Placed an order and it was at my doorstep in minutes. Efficacy is unmatched—so soothing and fresh."
-                </p>
-              </div>
-              <div className="pt-3 mt-3 border-t border-surface-container-high/60 flex items-center justify-between">
-                <div>
-                  <p className="text-[12px] font-bold text-primary">Rohan Kapadia</p>
-                  <p className="text-[10px] text-on-surface-variant">Verified Buyer · Express Delivery</p>
-                </div>
-                <span className="material-symbols-outlined text-primary text-[18px]">verified</span>
-              </div>
-            </div>
-
-            {/* Review 3 */}
-            <div className="bg-surface-container-low rounded-2xl p-5 sm:p-6 flex flex-col justify-between border border-surface-container-high/60 shadow-xs hover-lift transition-all">
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex text-amber-600">
-                    <span className="material-symbols-outlined text-[16px]">star</span>
-                    <span className="material-symbols-outlined text-[16px]">star</span>
-                    <span className="material-symbols-outlined text-[16px]">star</span>
-                    <span className="material-symbols-outlined text-[16px]">star</span>
-                    <span className="material-symbols-outlined text-[16px]">star</span>
-                  </div>
-                  <span className="bg-surface-container-lowest text-primary text-[10px] font-semibold px-2 py-0.5 rounded-full border border-surface-container-high/60">
-                    Mature / Dry Skin
-                  </span>
-                </div>
-                <h3 className="text-[14px] font-bold text-primary leading-snug">
-                  "The festive bridal bundle is worth every rupee"
-                </h3>
-                <p className="text-[12px] text-on-surface-variant leading-relaxed">
-                  "Gifted this to my sister and ended up buying one for myself. The dark biophotonic violet miron glass bottles keep the natural extracts so fresh, fragrant, and active."
-                </p>
-              </div>
-              <div className="pt-3 mt-3 border-t border-surface-container-high/60 flex items-center justify-between">
-                <div>
-                  <p className="text-[12px] font-bold text-primary">Sunita Nair</p>
-                  <p className="text-[10px] text-on-surface-variant">Verified Buyer · Store Pickup</p>
-                </div>
-                <span className="material-symbols-outlined text-primary text-[18px]">verified</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Instagram & Community Photos and Videos Gallery */}
-      <section className="w-full bg-surface-container-low py-8 sm:py-12 border-b border-surface-container">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-secondary block">
-                Join The Botanical Circle
+              <span className="text-[13px] sm:text-[14px] text-outline-variant">
+                Open All 7 Days: 9:00 AM – 10:00 PM • Instant WhatsApp Dispatch
               </span>
-              <h2 className="font-editorial text-[24px] sm:text-[30px] font-medium text-primary tracking-tight mt-0.5">
-                @pureviabotanicals on Instagram
-              </h2>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 shrink-0">
+            <div className="flex items-center gap-1.5 text-[12px] font-semibold text-secondary-fixed">
+              <span className="material-symbols-outlined text-[19px]">phone_in_talk</span>
+              <span>Helpline: +91 98765 43210</span>
             </div>
             <a
-              href="https://instagram.com"
+              href={
+                "https://wa.me/919876543210?text=" +
+                encodeURIComponent("Hello Riddhi Siddhi Cosmetics Store, I want to place an instant WhatsApp order.")
+              }
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[12px] font-semibold text-primary hover:underline inline-flex items-center gap-1 shrink-0"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-surface text-primary text-[13px] font-semibold hover:bg-surface-variant transition-colors shadow-md"
             >
-              <span>Follow Ritual Stories</span>
-              <span className="material-symbols-outlined text-[15px]">open_in_new</span>
+              <span className="material-symbols-outlined text-secondary text-[19px]">send</span>
+              <span>Order Instantly on WhatsApp</span>
             </a>
-          </div>
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            {/* Post 1: Video Reel */}
-            <div className="relative aspect-square rounded-xl overflow-hidden group shadow-xs bg-surface-container border border-surface-container-high/60">
-              <img
-                src="/images/botanical-5ca09820b9.jpg"
-                alt="Woman gently applying facial elixir in sunset glow"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white gap-1 p-2">
-                <span className="material-symbols-outlined text-[32px]">play_circle</span>
-                <span className="text-[11px] font-semibold">Sunset Glow Reel</span>
-              </div>
-              <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-xs text-white text-[9px] font-semibold flex items-center gap-1">
-                <span className="material-symbols-outlined text-[11px]">movie</span>
-                <span>Reel</span>
-              </div>
-            </div>
-
-            {/* Post 2: Photo */}
-            <div className="relative aspect-square rounded-xl overflow-hidden group shadow-xs bg-surface-container border border-surface-container-high/60">
-              <img
-                src="/images/botanical-646b7b48fd.jpg"
-                alt="Unboxing sustainable festive ritual package"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white gap-1 p-2">
-                <span className="material-symbols-outlined text-[30px]">favorite</span>
-                <span className="text-[11px] font-semibold">4.8k Likes</span>
-              </div>
-              <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-xs text-white text-[9px] font-semibold flex items-center gap-1">
-                <span className="material-symbols-outlined text-[11px]">photo</span>
-                <span>Post</span>
-              </div>
-            </div>
-
-            {/* Post 3: Photo */}
-            <div className="relative aspect-square rounded-xl overflow-hidden group shadow-xs bg-surface-container border border-surface-container-high/60">
-              <img
-                src="/images/botanical-1b09be274c.jpg"
-                alt="Fresh organic saffron and turmeric root cold extraction"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white gap-1 p-2">
-                <span className="material-symbols-outlined text-[30px]">photo_camera</span>
-                <span className="text-[11px] font-semibold">Harvest № 48</span>
-              </div>
-              <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-xs text-white text-[9px] font-semibold flex items-center gap-1">
-                <span className="material-symbols-outlined text-[11px]">photo</span>
-                <span>Post</span>
-              </div>
-            </div>
-
-            {/* Post 4: Video Reel */}
-            <div className="relative aspect-square rounded-xl overflow-hidden group shadow-xs bg-surface-container border border-surface-container-high/60">
-              <img
-                src="/images/botanical-6ad64d5ebc.jpg"
-                alt="Apothecary interior skin consultation"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white gap-1 p-2">
-                <span className="material-symbols-outlined text-[32px]">play_circle</span>
-                <span className="text-[11px] font-semibold">Boutique Tour</span>
-              </div>
-              <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-xs text-white text-[9px] font-semibold flex items-center gap-1">
-                <span className="material-symbols-outlined text-[11px]">movie</span>
-                <span>Reel</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Store Locator & Interactive Google Maps Section */}
-      <section className="w-full bg-surface py-8 sm:py-12" id="store-locator">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-          <div className="bg-surface-container-lowest rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-xs border border-surface-container-high/80 overflow-hidden">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-              {/* Store Information & Direct Contacts */}
-              <div className="lg:col-span-5 space-y-4">
-                <div className="inline-flex items-center gap-1.5 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider">
-                  <span className="material-symbols-outlined text-[15px] text-primary">store</span>
-                  <span>Flagship Sanctuary Dispensary</span>
-                </div>
-
-                <h3 className="font-editorial text-[24px] sm:text-[30px] text-primary tracking-tight font-medium leading-snug">
-                  Visit Greenway Sanctuary Store
-                </h3>
-
-                <p className="text-[13px] text-on-surface-variant leading-relaxed">
-                  Step in for sensory botanical testing, complimentary skin Dosha diagnosis, and immediate 30-minute click-and-collect fulfillment.
-                </p>
-
-                <div className="space-y-2.5 pt-1 text-[12px] text-on-surface">
-                  <div className="flex items-start gap-2.5">
-                    <span className="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">location_on</span>
-                    <div>
-                      <p className="font-bold">42 Greenway Promenade, Civil Lines</p>
-                      <p className="text-on-surface-variant text-[11px]">Jaipur, RJ 302006 · Also in Indiranagar, Bangalore</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-2.5">
-                    <span className="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">schedule</span>
-                    <div>
-                      <p className="font-bold">Daily: 9:30 AM – 9:30 PM IST</p>
-                      <p className="text-emerald-800 font-semibold text-[11px] flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
-                        <span>Store Open Now · Curbside Pickup Ready</span>
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-2.5">
-                    <span className="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">call</span>
-                    <div>
-                      <p className="font-bold">+91 (0141) 287-4900 / +91 (80) 4122-8900</p>
-                      <p className="text-on-surface-variant text-[11px]">Direct Apothecary Concierge</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                  <a
-                    href="https://maps.google.com/?q=Civil+Lines+Jaipur+Rajasthan"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-primary hover:bg-primary-container text-on-primary px-4 py-2 rounded-full text-[12px] font-semibold transition-all flex items-center gap-1.5 shadow-xs"
-                  >
-                    <span className="material-symbols-outlined text-[16px]">directions</span>
-                    <span>Get Directions on Google Maps</span>
-                  </a>
-
-                  <a
-                    href="tel:+911412874900"
-                    className="bg-surface-container hover:bg-surface-container-high text-primary px-4 py-2 rounded-full text-[12px] font-semibold transition-all flex items-center gap-1.5 border border-surface-container-high"
-                  >
-                    <span className="material-symbols-outlined text-[16px]">call</span>
-                    <span>Call Store</span>
-                  </a>
-                </div>
-              </div>
-
-              {/* Interactive Google Map Embed */}
-              <div className="lg:col-span-7 relative">
-                <div className="relative w-full h-[280px] sm:h-[320px] md:h-[360px] rounded-2xl overflow-hidden border border-surface-container-high shadow-xs">
-                  <iframe
-                    src="https://maps.google.com/maps?q=Civil+Lines+Jaipur+Rajasthan&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                    title="Greenway Sanctuary Store Google Maps Location"
-                    className="w-full h-full border-0"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                  {/* Floating Live Pill */}
-                  <div className="absolute top-3 right-3 bg-surface/95 backdrop-blur-md px-3 py-1 rounded-full shadow-md flex items-center gap-1.5 border border-surface-container-high pointer-events-none">
-                    <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-                    <span className="text-[10px] font-bold text-primary">Live Dispensary Open (Ready in 30 Mins)</span>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>

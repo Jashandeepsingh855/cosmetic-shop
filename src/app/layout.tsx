@@ -5,8 +5,9 @@ import SmoothScroll from "@/components/SmoothScroll";
 import AppShell from "@/components/AppShell";
 
 export const metadata: Metadata = {
-  title: "Purevia Botanicals | High-Performance Ayurvedic Skincare & Cosmetics",
-  description: "Clinically formulated botanical alchemy uniting Vedic wisdom with modern clinical dermatology. Cold-pressed in biophotonic miron glass. Instant 10-min delivery via Blinkit.",
+  title: "Riddhi Siddhi | Cosmetics & Beauty Store — Authentic Everyday Beauty",
+  description:
+    "100% genuine creams, shampoos, lip shades, and daily cosmetics at guaranteed below-MRP rates. 15-minute local counter pickup, 10-min Blinkit delivery, and Live AR Shade Try-On.",
 };
 
 export default function RootLayout({
@@ -20,7 +21,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
           rel="stylesheet"
         />
       </head>

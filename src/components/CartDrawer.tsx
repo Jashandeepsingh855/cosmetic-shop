@@ -70,8 +70,8 @@ export default function CartDrawer({ onOpenPickupModal }: { onOpenPickupModal?: 
         <div className="p-5 md:p-6 border-b border-surface-container-high/60 flex items-center justify-between bg-surface">
           <div className="flex items-center gap-2.5">
             <span className="material-symbols-outlined text-primary text-[24px]">shopping_bag</span>
-            <h3 className="font-headline-sm text-[20px] font-bold text-primary">Your Ritual Bag</h3>
-            <span className="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-[11px] font-bold">
+            <h3 className="font-headline-sm text-[20px] font-bold text-primary">Pickup Bag</h3>
+            <span className="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[11px] font-bold">
               {totalCount}
             </span>
           </div>
@@ -84,13 +84,13 @@ export default function CartDrawer({ onOpenPickupModal }: { onOpenPickupModal?: 
           </button>
         </div>
 
-        {/* Free Gua Sha Progress Bar */}
-        <div className="px-5 md:px-6 py-3.5 bg-surface-container-low border-b border-surface-container-high/40">
+        {/* Free Delivery Progress Bar */}
+        <div className="px-5 md:px-6 py-3.5 bg-surface-container-low border-b border-outline-variant/40">
           <p className="font-body-sm text-[12px] text-on-surface-variant mb-2">
             {remainingForGuaSha === 0 ? (
-              <span>✨ <strong>Unlocked!</strong> Complimentary Rose Quartz Gua Sha included.</span>
+              <span>✨ <strong>Unlocked!</strong> Complimentary gift kit + Free Delivery included.</span>
             ) : (
-              <span>Add <strong>₹{remainingForGuaSha.toLocaleString("en-IN")}</strong> more for a Free Rose Quartz Gua Sha.</span>
+              <span>Add <strong>₹{remainingForGuaSha.toLocaleString("en-IN")}</strong> more for Complimentary Cotton Rounds &amp; Gift Kit.</span>
             )}
           </p>
           <div className="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">

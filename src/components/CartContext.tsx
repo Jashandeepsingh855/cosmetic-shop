@@ -33,22 +33,13 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 const defaultInitialCart: CartItem[] = [
   {
-    id: "wild-rose-30ml",
-    name: "Wild Rose & Niacinamide Radiance Serum",
-    size: "30ml Glass Pipette",
-    price: 849,
-    originalPrice: 1099,
+    id: "1",
+    name: "Maybelline SuperStay Matte Ink (#80 Ruler)",
+    size: "5ml Longwear • Shelf A-2",
+    price: 549,
+    originalPrice: 699,
     quantity: 1,
-    image: "/images/botanical-82f3b6e4e3.jpg",
-  },
-  {
-    id: "sovereign-festive-hamper",
-    name: "The Sovereign Festive Radiance Hamper",
-    size: "4-Piece Limited Edit",
-    price: 2499,
-    originalPrice: 3299,
-    quantity: 1,
-    image: "/images/botanical-3644534024.jpg",
+    image: "/images/riddhi-8c25fd1c1f.jpg",
   },
 ];
 
@@ -60,7 +51,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const stored = localStorage.getItem("purevia_cart_v2");
+      const stored = localStorage.getItem("riddhi_pickup_bag_v1");
       if (stored) {
         setCart(JSON.parse(stored));
       }
@@ -72,7 +63,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const saveCart = (newCart: CartItem[]) => {
     setCart(newCart);
     try {
-      localStorage.setItem("purevia_cart_v2", JSON.stringify(newCart));
+      localStorage.setItem("riddhi_pickup_bag_v1", JSON.stringify(newCart));
     } catch (e) {
       // ignore
     }

@@ -195,7 +195,7 @@ export default function AdminConsole({
       title: newShopTitle.trim(),
       tag: newShopTag,
       image: newShopImagePreview,
-      description: newShopDesc.trim() || "Authentic boutique dispensary ambiance inside Purevia Sanctuary.",
+      description: newShopDesc.trim() || "Authentic store counter display inside Riddhi Siddhi Cosmetics.",
     };
     setShopImages((prev) => [newEntry, ...prev]);
     setIsAddShopModalOpen(false);

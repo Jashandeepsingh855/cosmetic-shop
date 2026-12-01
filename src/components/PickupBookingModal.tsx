@@ -34,13 +34,13 @@ export default function PickupBookingModal({
       formulation,
       date,
       timeSlot,
-      storeLocation: "Greenway Sanctuary Store, Jaipur",
+      storeLocation: "Riddhi Siddhi Store, Station Road Market",
       notes,
     });
 
     setIsSubmitting(false);
     if (res.success) {
-      setSuccessMsg("✓ Reservation confirmed! Saved to Neon Database. We have reserved your formulation at the Greenway Sanctuary boutique counter.");
+      setSuccessMsg("✓ Reservation confirmed! Saved to Neon Database. Your order is being packed at the Station Road counter.");
       setTimeout(() => {
         setSuccessMsg("");
         onClose();
@@ -64,7 +64,7 @@ export default function PickupBookingModal({
                 <h3 className="font-headline-sm text-[19px] font-bold text-primary">
                   Reserve for In-Store Pickup
                 </h3>
-                <p className="text-[12px] text-on-surface-variant">Greenway Sanctuary Store • Civil Lines, Jaipur</p>
+                <p className="text-[12px] text-on-surface-variant">Riddhi Siddhi Store • Shop No. 14, Station Road</p>
               </div>
             </div>
             <button
