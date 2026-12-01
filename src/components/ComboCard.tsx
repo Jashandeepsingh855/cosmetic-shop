@@ -85,23 +85,51 @@ export default function ComboCard({ product }: { product: Product }) {
           <span className="text-[11px] text-outline">({(product.reviewsCount || 120).toLocaleString("en-IN")})</span>
         </div>
 
-        <div className="flex items-baseline justify-between mt-auto pt-2">
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-[17px] font-bold text-primary">₹{product.price.toLocaleString("en-IN")}</span>
-            {product.originalPrice && (
-              <span className="text-[12px] text-outline line-through">
-                ₹{product.originalPrice.toLocaleString("en-IN")}
-              </span>
-            )}
+        <div className="mt-auto pt-2.5 space-y-2.5 border-t border-outline-variant/20">
+          <div className="flex items-center justify-between">
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-[17px] font-bold text-primary">₹{product.price.toLocaleString("en-IN")}</span>
+              {product.originalPrice && (
+                <span className="text-[12px] text-outline line-through">
+                  ₹{product.originalPrice.toLocaleString("en-IN")}
+                </span>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={handleAdd}
+              aria-label="Quick Add to Bag"
+              title="Add to Pickup Bag"
+              className="w-8 h-8 rounded-full bg-surface-container-low text-primary flex items-center justify-center hover:bg-surface-container transition-colors"
+            >
+              <span className="material-symbols-outlined text-[16px]">add_shopping_cart</span>
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={handleAdd}
-            aria-label="Quick Add to Bag"
-            className="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center hover:bg-primary transition-colors shadow-xs"
-          >
-            <span className="material-symbols-outlined text-[18px]">add_shopping_cart</span>
-          </button>
+
+          <div className="grid grid-cols-2 gap-1.5">
+            <a
+              href={`https://blinkit.com/s/?q=${encodeURIComponent(product.name)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-1 py-2 px-2 rounded-full bg-secondary-fixed hover:bg-secondary-container text-on-secondary-fixed border border-secondary/25 text-[11px] font-bold transition-colors"
+            >
+              <span className="material-symbols-outlined text-[14px] text-secondary">bolt</span>
+              <span>Blinkit</span>
+            </a>
+
+            <a
+              href={
+                "https://wa.me/919876543210?text=" +
+                encodeURIComponent(`Hello Riddhi Siddhi, I want to order ${product.name} (₹${product.price}) via WhatsApp.`)
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-1 py-2 px-2 rounded-full bg-primary-container hover:bg-primary text-on-primary text-[11px] font-semibold transition-colors"
+            >
+              <span className="material-symbols-outlined text-[14px] text-secondary-fixed">chat</span>
+              <span>WhatsApp</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>

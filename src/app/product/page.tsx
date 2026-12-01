@@ -283,38 +283,50 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Action Buttons Block */}
-            <div className="flex flex-col sm:flex-row gap-3">
-              <button
-                type="button"
-                onClick={handleReservePickup}
-                className="flex-1 bg-primary text-on-primary py-3.5 px-6 rounded-full text-[13px] font-bold flex items-center justify-center gap-2 shadow-md hover:bg-primary-container transition-all"
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a
+                href={`https://blinkit.com/s/?q=${encodeURIComponent(`Maybelline SuperStay Matte Ink ${activeShade.code}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-secondary-fixed hover:bg-secondary-container text-on-secondary-fixed border border-secondary/25 py-3.5 px-5 rounded-full text-[13px] font-bold flex items-center justify-center gap-2 shadow-xs transition-all"
               >
-                <span className="material-symbols-outlined text-[20px]">storefront</span>
-                <span>Reserve for Counter Pickup • ₹549</span>
-              </button>
+                <span className="material-symbols-outlined text-[19px] text-secondary">bolt</span>
+                <span>Order with Blinkit (10m)</span>
+              </a>
 
               <a
                 href={
                   "https://wa.me/919876543210?text=" +
-                  encodeURIComponent(`Hello Riddhi Siddhi, please hold Maybelline SuperStay Matte Ink shade ${activeShade.label} (₹549) for me.`)
+                  encodeURIComponent(`Hello Riddhi Siddhi, I want to order Maybelline SuperStay Matte Ink shade ${activeShade.label} (₹549) via WhatsApp.`)
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-surface-container-lowest text-on-surface py-3.5 px-6 rounded-full text-[13px] font-semibold flex items-center justify-center gap-2 shadow-xs border border-outline-variant/40 hover:bg-surface-container-low transition-all"
+                className="bg-primary-container hover:bg-primary text-on-primary py-3.5 px-5 rounded-full text-[13px] font-bold flex items-center justify-center gap-2 shadow-md transition-all"
               >
-                <span className="material-symbols-outlined text-[19px] text-secondary">chat</span>
-                <span>WhatsApp Quick Order</span>
+                <span className="material-symbols-outlined text-[19px] text-secondary-fixed">chat</span>
+                <span>Order with WhatsApp</span>
               </a>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setIsPickupModalOpen(true)}
-              className="w-full py-2.5 px-4 rounded-full border border-outline-variant text-primary text-[12px] font-semibold hover:bg-surface-container-low transition-colors flex items-center justify-center gap-1.5"
-            >
-              <span className="material-symbols-outlined text-[16px]">calendar_today</span>
-              <span>Schedule Counter Visit &amp; Sanitized Tester Mirror Time Slot</span>
-            </button>
+            <div className="flex flex-col sm:flex-row gap-2.5">
+              <button
+                type="button"
+                onClick={handleReservePickup}
+                className="flex-1 py-2.5 px-4 rounded-full border border-outline-variant bg-surface-container-lowest text-primary text-[12px] font-semibold hover:bg-surface-container-low transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span className="material-symbols-outlined text-[16px]">shopping_bag</span>
+                <span>Add to Pickup Bag • ₹549</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsPickupModalOpen(true)}
+                className="flex-1 py-2.5 px-4 rounded-full border border-outline-variant text-primary text-[12px] font-semibold hover:bg-surface-container-low transition-colors flex items-center justify-center gap-1.5"
+              >
+                <span className="material-symbols-outlined text-[16px]">calendar_today</span>
+                <span>Schedule Tester Mirror Visit</span>
+              </button>
+            </div>
 
             <div className="grid grid-cols-3 gap-2 pt-1 text-[11px] font-semibold text-on-surface-variant">
               <div className="flex items-center gap-1">

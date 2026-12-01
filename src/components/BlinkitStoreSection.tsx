@@ -168,15 +168,27 @@ export default function BlinkitStoreSection() {
                 </div>
               </div>
 
-              <div className="pt-3 mt-3 border-t border-outline-variant/25">
+              <div className="pt-3 mt-3 border-t border-outline-variant/25 grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => handleOrderClick(item)}
-                  className="w-full py-2.5 px-3 rounded-full bg-[#FFE100] hover:bg-[#F4C430] text-black font-bold text-[12px] transition-all flex items-center justify-center gap-1.5 shadow-xs"
+                  className="py-2 px-3 rounded-full bg-secondary-fixed hover:bg-secondary-container text-on-secondary-fixed border border-secondary/25 font-bold text-[12px] transition-all flex items-center justify-center gap-1 shadow-xs"
                 >
-                  <span className="material-symbols-outlined text-[16px]">bolt</span>
-                  <span>Buy on Blinkit (10-Min Drop)</span>
+                  <span className="material-symbols-outlined text-[15px] text-secondary">bolt</span>
+                  <span>Blinkit</span>
                 </button>
+                <a
+                  href={
+                    "https://wa.me/919876543210?text=" +
+                    encodeURIComponent(`Hello Riddhi Siddhi, I want to order ${item.name} (₹${item.price}) via WhatsApp.`)
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-2 px-3 rounded-full bg-primary-container hover:bg-primary text-on-primary font-semibold text-[12px] transition-all flex items-center justify-center gap-1 shadow-xs"
+                >
+                  <span className="material-symbols-outlined text-[15px] text-secondary-fixed">chat</span>
+                  <span>WhatsApp</span>
+                </a>
               </div>
             </div>
           ))}

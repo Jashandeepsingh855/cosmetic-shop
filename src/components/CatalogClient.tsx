@@ -293,48 +293,60 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
                 </div>
 
                 {/* Pricing & Counter Actions */}
-                <div className="mt-4 pt-2 border-t border-outline-variant/20">
-                  <div className="flex items-baseline gap-1.5 mb-2.5">
-                    <span className="text-[18px] font-bold text-primary">₹{p.price.toLocaleString("en-IN")}</span>
-                    {p.originalPrice && (
-                      <span className="text-[12px] text-outline line-through">
-                        ₹{p.originalPrice.toLocaleString("en-IN")}
-                      </span>
-                    )}
-                    {saveAmt && (
-                      <span className="text-[11px] text-secondary font-semibold ml-auto">Save ₹{saveAmt}</span>
-                    )}
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-1.5">
+                <div className="mt-4 pt-2 border-t border-outline-variant/20 space-y-2.5">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-[18px] font-bold text-primary">₹{p.price.toLocaleString("en-IN")}</span>
+                      {p.originalPrice && (
+                        <span className="text-[12px] text-outline line-through">
+                          ₹{p.originalPrice.toLocaleString("en-IN")}
+                        </span>
+                      )}
+                      {saveAmt && (
+                        <span className="text-[11px] text-secondary font-semibold ml-1">Save ₹{saveAmt}</span>
+                      )}
+                    </div>
                     <button
                       type="button"
                       onClick={() => handlePickup(p)}
                       disabled={!p.inStock}
-                      className={`flex items-center justify-center gap-1 py-2 px-2 rounded-full text-[11px] font-semibold transition-colors ${
+                      title={p.inStock ? "Add to Pickup Bag" : "Out of Stock"}
+                      aria-label="Add to Pickup Bag"
+                      className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors shrink-0 ${
                         !p.inStock
                           ? "bg-surface-container text-outline cursor-not-allowed"
                           : isReserved
                           ? "bg-secondary text-on-secondary"
-                          : "bg-primary-container text-on-primary hover:bg-primary"
+                          : "bg-surface-container-low hover:bg-surface-container-high text-primary"
                       }`}
                     >
-                      <span className="material-symbols-outlined text-[15px]">
-                        {isReserved ? "check" : "storefront"}
+                      <span className="material-symbols-outlined text-[16px]">
+                        {isReserved ? "check" : "add_shopping_cart"}
                       </span>
-                      <span>{!p.inStock ? "Out of Stock" : isReserved ? "Added!" : "15m Pickup"}</span>
                     </button>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <a
+                      href={`https://blinkit.com/s/?q=${encodeURIComponent(p.name)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center gap-1 py-2 px-2 rounded-full bg-secondary-fixed hover:bg-secondary-container text-on-secondary-fixed border border-secondary/25 text-[11px] font-bold transition-colors tracking-tight"
+                    >
+                      <span className="material-symbols-outlined text-[15px] text-secondary">bolt</span>
+                      <span>Blinkit</span>
+                    </a>
 
                     <a
                       href={
                         "https://wa.me/919876543210?text=" +
-                        encodeURIComponent(`Hello Riddhi Siddhi, I want to buy ${p.name} (₹${p.price}). Is it ready at the counter?`)
+                        encodeURIComponent(`Hello Riddhi Siddhi, I want to order ${p.name} (₹${p.price}) via WhatsApp.`)
                       }
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-1 py-2 px-2 rounded-full bg-surface-container-high text-on-surface text-[11px] font-semibold hover:bg-secondary-container transition-colors"
+                      className="flex items-center justify-center gap-1 py-2 px-2 rounded-full bg-primary-container hover:bg-primary text-on-primary text-[11px] font-semibold transition-colors tracking-tight"
                     >
-                      <span className="material-symbols-outlined text-[15px] text-secondary">chat</span>
+                      <span className="material-symbols-outlined text-[15px] text-secondary-fixed">chat</span>
                       <span>WhatsApp</span>
                     </a>
                   </div>
