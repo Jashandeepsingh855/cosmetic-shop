@@ -93,36 +93,37 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Search Bar & Filter Pills */}
-      <div className="flex flex-col gap-4">
-        <div className="w-full flex flex-col sm:flex-row items-center gap-3 bg-surface-container-lowest p-1.5 rounded-full shadow-[0px_4px_20px_-2px_rgba(15,56,44,0.04)] border border-outline-variant/30">
-          <div className="relative flex-1 w-full flex items-center">
-            <span className="material-symbols-outlined absolute left-4 text-outline text-[20px]">search</span>
+      <div className="flex flex-col gap-3 sm:gap-4">
+        <div className="w-full flex items-center gap-2 bg-surface-container-lowest p-1.5 rounded-full shadow-[0px_4px_20px_-2px_rgba(15,56,44,0.04)] border border-outline-variant/30">
+          <div className="relative flex-1 min-w-0 flex items-center">
+            <span className="material-symbols-outlined absolute left-3 sm:left-4 text-outline text-[18px] sm:text-[20px]">search</span>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filter by product name, shade code, or counter shelf..."
-              className="w-full bg-transparent pl-12 pr-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:outline-none"
+              placeholder="Search product, shade, shelf..."
+              className="w-full bg-transparent pl-9 sm:pl-12 pr-2 sm:pr-4 py-2 text-[13px] sm:text-[14px] text-on-surface placeholder:text-outline focus:outline-none truncate"
             />
           </div>
-          <div className="flex items-center gap-2 px-2 shrink-0 pb-1 sm:pb-0">
+          <div className="flex items-center gap-2 pr-0.5 shrink-0">
             <span className="text-[11px] font-semibold text-on-surface-variant hidden lg:inline">
               Showing {filteredProducts.length} of {initialProducts.length} featured items
             </span>
             <button
               type="button"
               onClick={resetAll}
-              className="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant text-[12px] font-semibold hover:bg-surface-container-high transition-colors"
+              className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-surface-container text-on-surface-variant text-[11px] sm:text-[12px] font-semibold hover:bg-surface-container-high transition-colors whitespace-nowrap"
             >
-              Clear All
+              Clear
+              <span className="hidden sm:inline"> All</span>
             </button>
           </div>
         </div>
 
         {/* Category Filter Rail */}
-        <div className="w-full overflow-x-auto pb-1 scrollbar-none flex items-center gap-2">
+        <div className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 overflow-x-auto pb-1 scrollbar-none flex items-center gap-1.5 sm:gap-2">
           {CATEGORY_TABS.map((tab) => {
             const active = selectedCategory === tab.key;
             return (
@@ -130,7 +131,7 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
                 key={tab.key}
                 type="button"
                 onClick={() => setSelectedCategory(tab.key)}
-                className={`px-4 py-2 rounded-full text-[12px] font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${
+                className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11.5px] sm:text-[12px] font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 ${
                   active
                     ? "bg-primary-container text-on-primary shadow-xs"
                     : "bg-surface-container-low text-on-surface hover:bg-surface-container-high"
@@ -147,10 +148,12 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
           })}
         </div>
 
-        {/* Brand & Price Secondary Filters */}
-        <div className="w-full flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div className="flex items-center flex-wrap gap-1.5">
-            <span className="text-[11px] font-semibold text-outline uppercase tracking-wider mr-1">Brand:</span>
+        {/* Brand & Price Secondary Filters (Single-Row Scrollable Strips on Mobile, Wrapped on Desktop) */}
+        <div className="w-full flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3">
+          <div className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 flex items-center gap-1.5 overflow-x-auto sm:flex-wrap sm:overflow-visible scrollbar-none pb-0.5 sm:pb-0">
+            <span className="text-[10.5px] sm:text-[11px] font-semibold text-outline uppercase tracking-wider mr-0.5 shrink-0">
+              Brand:
+            </span>
             {BRANDS.map((brand) => {
               const active = selectedBrand === brand;
               return (
@@ -158,7 +161,7 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
                   key={brand}
                   type="button"
                   onClick={() => setSelectedBrand(active ? null : brand)}
-                  className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors shadow-xs ${
+                  className={`px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-semibold transition-colors shadow-xs whitespace-nowrap shrink-0 ${
                     active
                       ? "bg-primary-container text-on-primary"
                       : "bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container"
@@ -170,8 +173,10 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
             })}
           </div>
 
-          <div className="flex items-center flex-wrap gap-1.5">
-            <span className="text-[11px] font-semibold text-outline uppercase tracking-wider mr-1">Price:</span>
+          <div className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 flex items-center gap-1.5 overflow-x-auto sm:flex-wrap sm:overflow-visible scrollbar-none pb-0.5 sm:pb-0">
+            <span className="text-[10.5px] sm:text-[11px] font-semibold text-outline uppercase tracking-wider mr-0.5 shrink-0">
+              Price:
+            </span>
             {PRICE_RANGES.map((range) => {
               const active = selectedPriceRange === range.key;
               return (
@@ -179,7 +184,7 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
                   key={range.key}
                   type="button"
                   onClick={() => setSelectedPriceRange(active ? null : range.key)}
-                  className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors shadow-xs ${
+                  className={`px-2.5 sm:px-3 py-1 rounded-full text-[11px] font-semibold transition-colors shadow-xs whitespace-nowrap shrink-0 ${
                     active
                       ? "bg-primary-container text-on-primary"
                       : "bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container"
@@ -194,10 +199,10 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
       </div>
 
       {/* Product Count & Guarantees */}
-      <div className="flex items-center justify-between py-1">
+      <div className="flex items-center justify-between py-0.5">
         <div className="flex items-center gap-2">
-          <h2 className="text-[19px] font-semibold text-primary">All Daily Essentials</h2>
-          <span className="text-[12px] font-semibold text-outline">({filteredProducts.length} items)</span>
+          <h2 className="text-[17px] sm:text-[19px] font-semibold text-primary">All Daily Essentials</h2>
+          <span className="text-[11.5px] sm:text-[12px] font-semibold text-outline">({filteredProducts.length} items)</span>
         </div>
         <div className="hidden md:flex items-center gap-4 text-[11px] font-semibold text-on-surface-variant">
           <span className="flex items-center gap-1">
@@ -232,7 +237,7 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
           {filteredProducts.map((p) => {
             const discountPct =
               p.originalPrice && p.originalPrice > p.price
@@ -244,66 +249,67 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
             return (
               <div
                 key={p.id}
-                className="group flex flex-col justify-between bg-surface-container-lowest p-4 rounded-xl shadow-[0px_4px_20px_-2px_rgba(15,56,44,0.04)] hover:shadow-[0px_12px_28px_-4px_rgba(15,56,44,0.08)] border border-outline-variant/20 transition-all duration-300"
+                className="group flex flex-col justify-between bg-surface-container-lowest p-2.5 sm:p-4 rounded-xl shadow-[0px_4px_20px_-2px_rgba(15,56,44,0.04)] hover:shadow-[0px_12px_28px_-4px_rgba(15,56,44,0.08)] border border-outline-variant/20 transition-all duration-300"
               >
                 <div className="flex flex-col">
-                  {/* Visual & Badges */}
+                  {/* Visual & Badges (Full-Bleed 4:3 Framing, Zero Awkward Padding) */}
                   <Link
                     href={`/product/${p.id}`}
-                    className="relative w-full aspect-square bg-surface-container-low rounded-lg overflow-hidden flex items-center justify-center p-4 mb-3.5 group-hover:bg-surface-container transition-colors"
+                    className="relative w-full aspect-[4/3] bg-surface-container-low rounded-lg overflow-hidden mb-2 sm:mb-3 block"
                   >
                     {discountPct && (
-                      <span className="absolute top-2.5 left-2.5 z-10 bg-tertiary-container text-on-primary text-[11px] px-2 py-0.5 rounded-full shadow-xs font-semibold">
+                      <span className="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 z-10 bg-tertiary-container text-on-primary text-[9.5px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded-full shadow-xs font-semibold">
                         -{discountPct}%
                       </span>
                     )}
-                    <span className="absolute top-2.5 right-2.5 z-10 bg-surface-container-lowest/90 backdrop-blur-xs text-secondary text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-0.5">
-                      <span className="material-symbols-outlined text-[13px]">inventory_2</span>
+                    <span className="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 z-10 bg-surface-container-lowest/90 backdrop-blur-xs text-secondary text-[9px] sm:text-[10px] font-semibold px-1.5 sm:px-2 py-0.5 rounded-full flex items-center gap-0.5">
+                      <span className="material-symbols-outlined text-[11px] sm:text-[13px] hidden sm:inline">inventory_2</span>
                       <span>{p.dosha || "Shelf A-2"}</span>
                     </span>
                     <img
                       src={p.image}
                       alt={p.name}
-                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </Link>
 
                   {/* Distributor & Rating Meta */}
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <div className="flex items-center gap-1 text-secondary text-[11px] font-semibold">
-                      <span className="material-symbols-outlined text-[14px]">verified</span>
-                      <span>{p.concern || "Distributor Sealed"}</span>
+                  <div className="flex items-center justify-between gap-1.5 mb-1">
+                    <div className="flex items-center gap-0.5 sm:gap-1 text-secondary text-[9.5px] sm:text-[11px] font-semibold min-w-0">
+                      <span className="material-symbols-outlined text-[12px] sm:text-[14px] shrink-0">verified</span>
+                      <span className="truncate">{p.concern || "Sealed"}</span>
                     </div>
-                    <div className="flex items-center gap-1 text-[11px] font-semibold text-on-surface-variant">
-                      <span className="material-symbols-outlined text-[14px] text-secondary" style={{ fontVariationSettings: "'FILL' 1" }}>
+                    <div className="flex items-center gap-0.5 text-[10px] sm:text-[11px] font-semibold text-on-surface-variant shrink-0">
+                      <span className="material-symbols-outlined text-[12px] sm:text-[14px] text-secondary" style={{ fontVariationSettings: "'FILL' 1" }}>
                         star
                       </span>
-                      <span>{p.rating || "4.8"} ({p.reviewsCount || 89})</span>
+                      <span>{p.rating || "4.8"}</span>
+                      <span className="hidden sm:inline">({p.reviewsCount || 89})</span>
                     </div>
                   </div>
 
                   <Link href={`/product/${p.id}`}>
-                    <h3 className="text-[15px] font-semibold text-on-surface line-clamp-2 leading-snug group-hover:text-primary transition-colors">
+                    <h3 className="text-[12.5px] sm:text-[15px] font-semibold text-on-surface line-clamp-2 leading-snug group-hover:text-primary transition-colors min-h-[34px] sm:min-h-0">
                       {p.name}
                     </h3>
                   </Link>
-                  <p className="text-[12px] text-on-surface-variant mt-0.5 line-clamp-1">
+                  <p className="text-[10.5px] sm:text-[12px] text-on-surface-variant mt-0.5 line-clamp-1">
                     {p.volume || p.subcategory}
                   </p>
                 </div>
 
                 {/* Pricing & Counter Actions */}
-                <div className="mt-4 pt-2 border-t border-outline-variant/20 space-y-2.5">
-                  <div className="flex items-center justify-between gap-1.5">
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-[18px] font-bold text-primary">₹{p.price.toLocaleString("en-IN")}</span>
+                <div className="mt-2.5 sm:mt-4 pt-2 border-t border-outline-variant/20 space-y-2">
+                  <div className="flex items-center justify-between gap-1">
+                    <div className="flex items-baseline gap-1 sm:gap-1.5 min-w-0">
+                      <span className="text-[14.5px] sm:text-[18px] font-bold text-primary">₹{p.price.toLocaleString("en-IN")}</span>
                       {p.originalPrice && (
-                        <span className="text-[12px] text-outline line-through">
+                        <span className="text-[10.5px] sm:text-[12px] text-outline line-through">
                           ₹{p.originalPrice.toLocaleString("en-IN")}
                         </span>
                       )}
                       {saveAmt && (
-                        <span className="text-[11px] text-secondary font-semibold ml-1">Save ₹{saveAmt}</span>
+                        <span className="hidden sm:inline text-[11px] text-secondary font-semibold ml-1">Save ₹{saveAmt}</span>
                       )}
                     </div>
                     <button
@@ -312,7 +318,7 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
                       disabled={!p.inStock}
                       title={p.inStock ? "Add to Pickup Bag" : "Out of Stock"}
                       aria-label="Add to Pickup Bag"
-                      className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors shrink-0 ${
+                      className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-colors shrink-0 ${
                         !p.inStock
                           ? "bg-surface-container text-outline cursor-not-allowed"
                           : isReserved
@@ -320,20 +326,20 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
                           : "bg-surface-container-low hover:bg-surface-container-high text-primary"
                       }`}
                     >
-                      <span className="material-symbols-outlined text-[16px]">
+                      <span className="material-symbols-outlined text-[15px] sm:text-[16px]">
                         {isReserved ? "check" : "add_shopping_cart"}
                       </span>
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-1.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                     <a
                       href={`https://blinkit.com/s/?q=${encodeURIComponent(p.name)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-1 py-2 px-2 rounded-full bg-secondary-fixed hover:bg-secondary-container text-on-secondary-fixed border border-secondary/25 text-[11px] font-bold transition-colors tracking-tight"
+                      className="flex items-center justify-center gap-1 py-1.5 sm:py-2 px-2 rounded-full bg-secondary-fixed hover:bg-secondary-container text-on-secondary-fixed border border-secondary/25 text-[11px] font-bold transition-colors tracking-tight"
                     >
-                      <span className="material-symbols-outlined text-[15px] text-secondary">bolt</span>
+                      <span className="material-symbols-outlined text-[14px] sm:text-[15px] text-secondary">bolt</span>
                       <span>Blinkit</span>
                     </a>
 
@@ -344,9 +350,9 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
                       }
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-1 py-2 px-2 rounded-full bg-primary-container hover:bg-primary text-on-primary text-[11px] font-semibold transition-colors tracking-tight"
+                      className="flex items-center justify-center gap-1 py-1.5 sm:py-2 px-2 rounded-full bg-primary-container hover:bg-primary text-on-primary text-[11px] font-semibold transition-colors tracking-tight"
                     >
-                      <span className="material-symbols-outlined text-[15px] text-secondary-fixed">chat</span>
+                      <span className="material-symbols-outlined text-[14px] sm:text-[15px] text-secondary-fixed">chat</span>
                       <span>WhatsApp</span>
                     </a>
                   </div>
@@ -358,42 +364,47 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
       )}
 
       {/* 'Send Your Handwritten List' WhatsApp Assistance Strip */}
-      <div className="w-full rounded-2xl bg-surface-container-lowest p-6 sm:p-8 shadow-[0px_4px_20px_-2px_rgba(15,56,44,0.04)] border border-outline-variant/30 relative overflow-hidden">
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
-          <div className="flex items-start gap-4 max-w-3xl">
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-surface-container flex items-center justify-center shrink-0 shadow-xs text-secondary">
-              <span className="material-symbols-outlined text-[28px] sm:text-[32px]">photo_camera</span>
+      <div className="w-full rounded-2xl bg-surface-container-lowest p-4 sm:p-8 shadow-[0px_4px_20px_-2px_rgba(15,56,44,0.04)] border border-outline-variant/30 relative overflow-hidden">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 sm:gap-6 relative z-10">
+          <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4 max-w-3xl">
+            <div className="flex items-center gap-2.5 sm:block shrink-0">
+              <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-surface-container flex items-center justify-center shrink-0 shadow-xs text-secondary">
+                <span className="material-symbols-outlined text-[22px] sm:text-[32px]">photo_camera</span>
+              </div>
+              <span className="sm:hidden text-[10.5px] font-semibold uppercase tracking-widest text-secondary">
+                Store Counter Desk • 15-Min Reply
+              </span>
             </div>
             <div className="flex flex-col">
-              <div className="flex items-center gap-2 mb-1 text-[11px] font-semibold uppercase tracking-widest">
+              <div className="hidden sm:flex items-center gap-2 mb-1 text-[11px] font-semibold uppercase tracking-widest">
                 <span className="text-secondary">Store Counter Direct Desk</span>
                 <span className="text-outline">•</span>
                 <span className="text-outline">Fast 15-Minute Reply</span>
               </div>
-              <h2 className="font-headline-md text-[24px] sm:text-[28px] text-primary tracking-tight leading-snug">
+              <h2 className="font-headline-md text-[20px] sm:text-[28px] text-primary tracking-tight leading-snug">
                 Can&apos;t find your exact brand or shade?
               </h2>
-              <p className="text-[13px] sm:text-[14px] text-on-surface-variant mt-1 leading-relaxed">
+              <p className="text-[12.5px] sm:text-[14px] text-on-surface-variant mt-1 leading-relaxed">
                 Take a photo of your empty bottle or handwritten cosmetic list and send it to our WhatsApp desk. We check the counter shelves and confirm availability, batch freshness, and pricing within 15 minutes.
               </p>
-              <div className="flex flex-wrap items-center gap-4 mt-3 text-[11px] font-semibold text-outline">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-2.5 sm:mt-3 text-[11px] font-semibold text-outline">
                 <span className="flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[15px] text-primary">check_circle</span>
+                  <span className="material-symbols-outlined text-[14px] sm:text-[15px] text-primary">check_circle</span>
                   Zero waiting time
                 </span>
                 <span className="flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[15px] text-primary">check_circle</span>
-                  Photos of shade swatches sent on request
+                  <span className="material-symbols-outlined text-[14px] sm:text-[15px] text-primary">check_circle</span>
+                  Shade swatches on request
                 </span>
                 <span className="flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[15px] text-primary">check_circle</span>
+                  <span className="material-symbols-outlined text-[14px] sm:text-[15px] text-primary">check_circle</span>
                   Counter payment or COD
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-2.5 shrink-0 w-full lg:w-auto">
+          <div className="grid grid-cols-1 sm:flex sm:flex-row items-center gap-2 sm:gap-2.5 shrink-0 w-full lg:w-auto">
             <a
               href={
                 "https://wa.me/919876543210?text=" +
@@ -401,16 +412,16 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-6 py-3 rounded-full bg-primary-container text-on-primary text-[12px] font-semibold hover:bg-primary shadow-sm transition-all flex items-center justify-center gap-1.5"
+              className="w-full sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-primary-container text-on-primary text-[12px] font-semibold hover:bg-primary shadow-sm transition-all flex items-center justify-center gap-1.5"
             >
-              <span className="material-symbols-outlined text-[18px]">chat</span>
+              <span className="material-symbols-outlined text-[17px] sm:text-[18px]">chat</span>
               <span>Send List on WhatsApp</span>
             </a>
             <a
               href="tel:+919876543210"
-              className="w-full sm:w-auto px-5 py-3 rounded-full bg-surface-container text-on-surface text-[12px] font-semibold hover:bg-surface-container-high transition-colors flex items-center justify-center gap-1.5"
+              className="w-full sm:w-auto px-5 py-2.5 sm:py-3 rounded-full bg-surface-container text-on-surface text-[12px] font-semibold hover:bg-surface-container-high transition-colors flex items-center justify-center gap-1.5"
             >
-              <span className="material-symbols-outlined text-[18px]">call</span>
+              <span className="material-symbols-outlined text-[17px] sm:text-[18px]">call</span>
               <span>Call Counter</span>
             </a>
           </div>
@@ -418,10 +429,10 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
       </div>
 
       {/* Customer Peace-of-Mind Badges */}
-      <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-4 pb-4">
-        <div className="flex items-center gap-3 p-4 rounded-xl bg-surface-container-low">
-          <div className="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-xs">
-            <span className="material-symbols-outlined text-[20px]">verified_user</span>
+      <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-4 pb-2 sm:pb-4">
+        <div className="flex items-center gap-3 p-3 sm:p-4 rounded-xl bg-surface-container-low">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-xs">
+            <span className="material-symbols-outlined text-[18px] sm:text-[20px]">verified_user</span>
           </div>
           <div>
             <p className="text-[12px] font-semibold text-on-surface">100% Counter-Verified Original</p>
@@ -429,9 +440,9 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
           </div>
         </div>
 
-        <div className="flex items-center gap-3 p-4 rounded-xl bg-surface-container-low">
-          <div className="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-xs">
-            <span className="material-symbols-outlined text-[20px]">timer</span>
+        <div className="flex items-center gap-3 p-3 sm:p-4 rounded-xl bg-surface-container-low">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-xs">
+            <span className="material-symbols-outlined text-[18px] sm:text-[20px]">timer</span>
           </div>
           <div>
             <p className="text-[12px] font-semibold text-on-surface">15-Minute Local Pickup</p>
@@ -439,9 +450,9 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
           </div>
         </div>
 
-        <div className="flex items-center gap-3 p-4 rounded-xl bg-surface-container-low">
-          <div className="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-xs">
-            <span className="material-symbols-outlined text-[20px]">price_check</span>
+        <div className="flex items-center gap-3 p-3 sm:p-4 rounded-xl bg-surface-container-low">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-xs">
+            <span className="material-symbols-outlined text-[18px] sm:text-[20px]">price_check</span>
           </div>
           <div>
             <p className="text-[12px] font-semibold text-on-surface">Guaranteed Everyday Discounts</p>
