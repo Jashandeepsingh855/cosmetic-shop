@@ -13,13 +13,15 @@ export default function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => vo
 
   const isActive = (path: string) => {
     if (path === "/" && pathname === "/") return true;
-    if (path !== "/" && pathname.startsWith(path)) return true;
+    if (path !== "/" && !path.includes("?") && pathname.startsWith(path)) return true;
     return false;
   };
 
   const navClass = (path: string) =>
-    `transition-colors py-2 text-[11px] xl:text-[12px] tracking-[0.01em] whitespace-nowrap shrink-0 ${
-      isActive(path) ? "text-primary font-bold" : "text-on-surface-variant hover:text-primary font-semibold"
+    `group inline-flex items-center gap-1 px-2.5 lg:px-3 py-1.5 rounded-full border text-[11px] xl:text-[12px] tracking-[0.01em] whitespace-nowrap shrink-0 transition-all duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary/40 ${
+      isActive(path)
+        ? "text-primary font-bold border-primary/25 bg-surface-container-lowest/80 hover:bg-primary-container hover:text-on-primary hover:border-primary-container"
+        : "text-on-surface-variant font-semibold border-transparent hover:bg-primary-container hover:text-on-primary hover:border-primary-container"
     }`;
 
   const handleSearch = (e: React.FormEvent) => {
@@ -139,24 +141,23 @@ export default function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => vo
 
       {/* Secondary Sub-Nav Strip (Desktop & Tablet) */}
       <div className="hidden md:block w-full bg-surface-container-low/80 border-t border-outline-variant/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 lg:gap-5 overflow-x-auto scrollbar-none">
-            <Link
-              href="/catalog"
-              className="flex items-center gap-1 py-1.5 px-3 rounded-full bg-primary-container text-on-primary text-[11px] font-semibold hover:bg-primary transition-colors my-1.5 shrink-0"
-            >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-1.5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-1.5 lg:gap-2 overflow-x-auto scrollbar-none">
+            <Link href="/catalog" className={navClass("/catalog")}>
               <span className="material-symbols-outlined text-[15px]">menu</span>
               <span>Categories</span>
             </Link>
 
-            <nav className="flex items-center gap-3 lg:gap-4 xl:gap-5">
+            <nav className="flex items-center gap-1 lg:gap-1.5">
               <Link href="/" className={navClass("/")}>Home</Link>
               <Link href="/catalog?category=creams" className={navClass("/catalog?category=creams")}>Creams</Link>
               <Link href="/catalog?category=haircare" className={navClass("/catalog?category=haircare")}>Haircare</Link>
               <Link href="/catalog?category=lipsticks" className={navClass("/catalog?category=lipsticks")}>Lipsticks</Link>
               <Link href="/product" className={navClass("/product")}>Shade Tester</Link>
-              <Link href="/festival-ar" className={`${navClass("/festival-ar")} flex items-center gap-1`}>
-                <span className="material-symbols-outlined text-[14px] text-secondary">view_in_ar</span>
+              <Link href="/festival-ar" className={navClass("/festival-ar")}>
+                <span className="material-symbols-outlined text-[14px] text-secondary group-hover:text-secondary-fixed transition-colors">
+                  view_in_ar
+                </span>
                 <span>AR Try-On</span>
               </Link>
               <Link href="/admin" className={navClass("/admin")}>Counter Desk</Link>
