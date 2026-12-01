@@ -26,8 +26,8 @@ export default async function HomePage() {
       <section className="max-w-7xl w-full mx-auto px-3.5 sm:px-6 md:px-10 pt-3 sm:pt-8 pb-5 sm:pb-8">
         <div className="relative w-full overflow-hidden bg-surface-container-low rounded-2xl sm:rounded-3xl p-4 sm:p-10 lg:p-14 border border-outline-variant/25">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
-            {/* Left Content Column */}
-            <div className="lg:col-span-6 flex flex-col items-start gap-3 sm:gap-5">
+            {/* Left Content Column (Text below image on mobile, left on desktop) */}
+            <div className="lg:col-span-6 order-2 lg:order-1 flex flex-col items-start gap-3 sm:gap-5">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] sm:text-[11px] font-semibold tracking-wide uppercase">
                 <span className="material-symbols-outlined text-[14px] sm:text-[15px]" style={{ fontVariationSettings: "'FILL' 1" }}>
                   local_offer
@@ -106,8 +106,8 @@ export default async function HomePage() {
               </div>
             </div>
 
-            {/* Right Visual Column */}
-            <div className="lg:col-span-6 relative flex justify-center items-center">
+            {/* Right Visual Column (Image on top on mobile, right on desktop) */}
+            <div className="lg:col-span-6 order-1 lg:order-2 relative flex justify-center items-center">
               <div className="relative w-full max-w-md h-[230px] sm:h-[360px] lg:h-[400px] rounded-2xl sm:rounded-3xl overflow-hidden bg-surface-container-lowest shadow-[0_20px_40px_-15px_rgba(15,56,44,0.08)] flex items-center justify-center p-2 sm:p-3">
                 {/* Floating Seasonal Discount Pill */}
                 <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 bg-primary-container text-on-primary px-3 py-1.5 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl shadow-xl flex flex-col items-center">
