@@ -129,15 +129,6 @@ export default function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => vo
             <span className="sm:hidden">{totalCount}</span>
           </button>
 
-          <Link
-            href="/admin"
-            aria-label="Shopkeeper Counter Admin"
-            className="hidden md:flex w-8 h-8 rounded-full bg-primary text-on-primary items-center justify-center shrink-0 hover:bg-primary-container transition-colors"
-            title="Shopkeeper Counter Desk"
-          >
-            <span className="material-symbols-outlined text-[18px]">person</span>
-          </Link>
-
           <button
             type="button"
             onClick={onOpenMobileNav}
@@ -170,7 +161,6 @@ export default function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => vo
                 </span>
                 <span>AR Try-On</span>
               </Link>
-              <Link href="/admin" className={navClass("/admin")}>Counter Desk</Link>
             </nav>
           </div>
 

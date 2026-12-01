@@ -78,10 +78,6 @@ export default function MobileNav({
               <span className="material-symbols-outlined text-[20px] text-secondary">bolt</span>
               <span>Order with Blinkit (10m)</span>
             </Link>
-            <Link href="/admin" onClick={onClose} className={linkClass("/admin")}>
-              <span className="material-symbols-outlined text-[20px]">inventory</span>
-              <span>Shopkeeper Counter Desk</span>
-            </Link>
           </div>
 
           <div className="pt-4 border-t border-outline-variant/40 space-y-3">

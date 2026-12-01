@@ -74,17 +74,17 @@ export default function Footer() {
               </span>
             </div>
             <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-[12px] text-outline-variant max-w-[240px]">
+              <Link href="/" className="hover:text-on-primary transition-colors">
+                Home
+              </Link>
               <Link href="/catalog" className="hover:text-on-primary transition-colors">
                 Store Catalog
-              </Link>
-              <Link href="/festival-ar" className="hover:text-on-primary transition-colors text-secondary-fixed">
-                AR Try-On
               </Link>
               <Link href="/product" className="hover:text-on-primary transition-colors">
                 Shade Tester
               </Link>
-              <Link href="/admin" className="hover:text-on-primary transition-colors">
-                Counter Desk
+              <Link href="/festival-ar" className="hover:text-on-primary transition-colors text-secondary-fixed">
+                AR Try-On
               </Link>
             </div>
           </div>

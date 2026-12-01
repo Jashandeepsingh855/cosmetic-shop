@@ -46,9 +46,9 @@ export default function MobileBottomBar() {
         )}
         <span className="text-[10px] font-medium">Bag</span>
       </button>
-      <Link href="/admin" className={itemClass("/admin")}>
-        <span className="material-symbols-outlined text-[22px]">inventory</span>
-        <span className="text-[10px]">Counter</span>
+      <Link href="/product" className={itemClass("/product")}>
+        <span className="material-symbols-outlined text-[22px]">brush</span>
+        <span className="text-[10px]">Shades</span>
       </Link>
     </nav>
   );
