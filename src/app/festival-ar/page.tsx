@@ -111,7 +111,7 @@ export default function FestivalARPage() {
   // Load sample model image
   useEffect(() => {
     const img = new Image();
-    img.src = "/images/botanical-b2be23eaa0.jpg";
+    img.src = "/images/botanical-64014c5f38.jpg";
     img.crossOrigin = "anonymous";
     img.onload = () => {
       sampleImageRef.current = img;
@@ -415,24 +415,24 @@ export default function FestivalARPage() {
           ctx.restore();
         }
       } else {
-        // --- Clean Procedural Fallback (Soft feathered facial zones) ---
+        // --- Clean Procedural Fallback (Calibrated for portrait sample / pre-mesh frames) ---
         ctx.save();
-        const faceCenterX = w * 0.5;
-        const faceCenterY = h * 0.48;
+        const faceCenterX = isSample ? w * 0.485 : w * 0.5;
+        const faceCenterY = isSample ? h * 0.46 : h * 0.48;
 
         if (activeCategory === "lip") {
           // Natural mouth zone oval
           const lipX = faceCenterX;
-          const lipY = faceCenterY + h * 0.16;
-          const lipRadX = w * 0.09;
-          const lipRadY = h * 0.04;
+          const lipY = isSample ? h * 0.615 : faceCenterY + h * 0.16;
+          const lipRadX = isSample ? w * 0.068 : w * 0.09;
+          const lipRadY = isSample ? h * 0.048 : h * 0.04;
 
           const grad = ctx.createRadialGradient(lipX, lipY, 2, lipX, lipY, lipRadX);
           grad.addColorStop(0, hex);
           grad.addColorStop(0.7, hex);
           grad.addColorStop(1, "transparent");
 
-          ctx.globalAlpha = opacity * 0.7;
+          ctx.globalAlpha = opacity * 0.72;
           ctx.globalCompositeOperation = "color";
           ctx.fillStyle = grad;
           ctx.beginPath();
@@ -440,9 +440,9 @@ export default function FestivalARPage() {
           ctx.fill();
         } else if (activeCategory === "blush") {
           // Both cheekbones
-          const cheekY = faceCenterY + h * 0.02;
-          const radius = w * 0.11;
-          [faceCenterX - w * 0.16, faceCenterX + w * 0.16].forEach((cx) => {
+          const cheekY = isSample ? h * 0.49 : faceCenterY + h * 0.02;
+          const radius = w * 0.085;
+          [faceCenterX - w * 0.1, faceCenterX + w * 0.1].forEach((cx) => {
             const grad = ctx.createRadialGradient(cx, cheekY, 2, cx, cheekY, radius);
             grad.addColorStop(0, hex);
             grad.addColorStop(1, "transparent");
@@ -456,15 +456,15 @@ export default function FestivalARPage() {
           });
         } else if (activeCategory === "kajal") {
           // Eyes waterline arcs
-          const eyeY = faceCenterY - h * 0.06;
+          const eyeY = isSample ? h * 0.34 : faceCenterY - h * 0.06;
           ctx.strokeStyle = hex;
           ctx.lineWidth = 3.5;
           ctx.lineCap = "round";
           ctx.globalAlpha = opacity * 0.85;
 
-          [faceCenterX - w * 0.12, faceCenterX + w * 0.12].forEach((ex) => {
+          [faceCenterX - w * 0.075, faceCenterX + w * 0.075].forEach((ex) => {
             ctx.beginPath();
-            ctx.arc(ex, eyeY, w * 0.05, 0.2 * Math.PI, 0.8 * Math.PI);
+            ctx.arc(ex, eyeY, w * 0.035, 0.2 * Math.PI, 0.8 * Math.PI);
             ctx.stroke();
           });
         }
@@ -678,7 +678,7 @@ export default function FestivalARPage() {
                 {/* Main Dynamic Canvas */}
                 <canvas
                   ref={canvasRef}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain bg-[#1a1c1b]"
                 />
 
                 {/* Vertical Divider Slider Handle */}

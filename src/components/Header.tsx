@@ -18,7 +18,7 @@ export default function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => vo
   };
 
   const navClass = (path: string) =>
-    `transition-colors py-2.5 text-[12px] tracking-[0.02em] whitespace-nowrap ${
+    `transition-colors py-2 text-[11px] xl:text-[12px] tracking-[0.01em] whitespace-nowrap shrink-0 ${
       isActive(path) ? "text-primary font-bold" : "text-on-surface-variant hover:text-primary font-semibold"
     }`;
 
@@ -139,31 +139,31 @@ export default function Header({ onOpenMobileNav }: { onOpenMobileNav?: () => vo
 
       {/* Secondary Sub-Nav Strip (Desktop & Tablet) */}
       <div className="hidden md:block w-full bg-surface-container-low/80 border-t border-outline-variant/30">
-        <div className="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-5 lg:gap-6 overflow-x-auto scrollbar-none">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 lg:gap-5 overflow-x-auto scrollbar-none">
             <Link
               href="/catalog"
-              className="flex items-center gap-1.5 py-1.5 px-3.5 rounded-full bg-primary-container text-on-primary text-[12px] font-semibold hover:bg-primary transition-colors my-1.5 shrink-0"
+              className="flex items-center gap-1 py-1.5 px-3 rounded-full bg-primary-container text-on-primary text-[11px] font-semibold hover:bg-primary transition-colors my-1.5 shrink-0"
             >
-              <span className="material-symbols-outlined text-[16px]">menu</span>
-              <span>All Categories</span>
+              <span className="material-symbols-outlined text-[15px]">menu</span>
+              <span>Categories</span>
             </Link>
 
-            <nav className="flex items-center gap-4 lg:gap-5">
+            <nav className="flex items-center gap-3 lg:gap-4 xl:gap-5">
               <Link href="/" className={navClass("/")}>Home</Link>
-              <Link href="/catalog?category=creams" className={navClass("/catalog?category=creams")}>Creams &amp; Skincare</Link>
-              <Link href="/catalog?category=haircare" className={navClass("/catalog?category=haircare")}>Shampoos &amp; Haircare</Link>
-              <Link href="/catalog?category=lipsticks" className={navClass("/catalog?category=lipsticks")}>Lipsticks &amp; Lip Shades</Link>
+              <Link href="/catalog?category=creams" className={navClass("/catalog?category=creams")}>Creams</Link>
+              <Link href="/catalog?category=haircare" className={navClass("/catalog?category=haircare")}>Haircare</Link>
+              <Link href="/catalog?category=lipsticks" className={navClass("/catalog?category=lipsticks")}>Lipsticks</Link>
               <Link href="/product" className={navClass("/product")}>Shade Tester</Link>
               <Link href="/festival-ar" className={`${navClass("/festival-ar")} flex items-center gap-1`}>
-                <span className="material-symbols-outlined text-[15px] text-secondary">view_in_ar</span>
-                <span>Live AR Try-On</span>
+                <span className="material-symbols-outlined text-[14px] text-secondary">view_in_ar</span>
+                <span>AR Try-On</span>
               </Link>
-              <Link href="/admin" className={navClass("/admin")}>Shopkeeper Counter</Link>
+              <Link href="/admin" className={navClass("/admin")}>Counter Desk</Link>
             </nav>
           </div>
 
-          <div className="hidden lg:flex items-center gap-1 text-secondary text-[11px] font-semibold shrink-0">
+          <div className="hidden xl:flex items-center gap-1 text-secondary text-[11px] font-semibold shrink-0">
             <span className="material-symbols-outlined text-[15px]">pin_drop</span>
             <span>Station Road Market</span>
           </div>
