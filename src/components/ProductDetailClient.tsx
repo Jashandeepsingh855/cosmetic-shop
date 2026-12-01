@@ -23,19 +23,48 @@ const SHADES: ShadeOption[] = [
   { code: "#130 Self-Starter", label: "#130 Self-Starter (Terracotta)", sublabel: "Terracotta", hex: "#b55d49", availability: "2 left on Shelf A-2" },
 ];
 
-const FLAGSHIP_GALLERY = [
-  { label: "Sealed Tube", img: "/images/riddhi-cdaf80f197.jpg" },
-  { label: "Arrow Wand", img: "/images/riddhi-ed6d2e78bd.jpg" },
-  { label: "Indian Swatch", img: "/images/riddhi-8bd3c059e4.jpg" },
-  { label: "Original Box", img: "/images/riddhi-9798f71f47.jpg" },
-];
+function buildProductGallery(
+  product: Product | null | undefined,
+  isLipProduct: boolean,
+  hasShadeSwatches: boolean
+) {
+  if (!product || hasShadeSwatches) {
+    return [
+      { label: "Sealed Tube", img: product?.image || "/images/riddhi-cdaf80f197.jpg" },
+      { label: "Arrow Wand", img: "/images/riddhi-ed6d2e78bd.jpg" },
+      { label: "Indian Swatch", img: "/images/riddhi-8bd3c059e4.jpg" },
+      { label: "Original Box", img: "/images/riddhi-9798f71f47.jpg" },
+    ];
+  }
+  if (isLipProduct) {
+    return [
+      { label: "Sealed Pack", img: product.image || "/images/riddhi-8bf2813e76.jpg" },
+      { label: "Shade Bar", img: "/images/riddhi-f13e5a8593.jpg" },
+      { label: "Skin Swatch", img: "/images/riddhi-8bd3c059e4.jpg" },
+      { label: "Counter Shelf", img: "/images/riddhi-f7f1548118.jpg" },
+    ];
+  }
+  return [
+    { label: "Sealed Pack", img: product.image || "/images/riddhi-bb67907513.jpg" },
+    { label: "Counter Shelf", img: "/images/riddhi-f7f1548118.jpg" },
+    { label: "Care Pairing", img: "/images/riddhi-f808590fb6.jpg" },
+    { label: "Original Box", img: "/images/riddhi-9bacf8635e.jpg" },
+  ];
+}
 
-export default function ProductDetailClient({ product }: { product?: Product | null }) {
+export default function ProductDetailClient({
+  product,
+  similarProducts = [],
+}: {
+  product?: Product | null;
+  similarProducts?: Product[];
+}) {
   const { addToCart } = useCart();
   const [selectedShade, setSelectedShade] = useState(0);
   const [selectedGallery, setSelectedGallery] = useState(0);
   const [isPickupModalOpen, setIsPickupModalOpen] = useState(false);
   const [addedToBag, setAddedToBag] = useState(false);
+  const [similarAddedId, setSimilarAddedId] = useState<number | null>(null);
 
   const isFlagship = !product;
   const title = product?.name ?? "SuperStay Matte Ink Liquid Lipstick";
@@ -58,9 +87,7 @@ export default function ProductDetailClient({ product }: { product?: Product | n
 
   const isLipProduct = isFlagship || /lip|kajal|tint|gloss/i.test(`${category} ${title}`);
   const hasShadeSwatches = isFlagship || /maybelline|superstay/i.test(title);
-  const gallery = isFlagship
-    ? FLAGSHIP_GALLERY
-    : [{ label: title, img: product.image || "/images/riddhi-cdaf80f197.jpg" }];
+  const gallery = buildProductGallery(product, isLipProduct, hasShadeSwatches);
 
   const activeImage = gallery[selectedGallery]?.img ?? gallery[0].img;
   const activeShade = SHADES[selectedShade];
@@ -319,6 +346,160 @@ export default function ProductDetailClient({ product }: { product?: Product | n
             </p>
           </div>
         </section>
+
+        {/* Similar Suggestions Section (Matching Catalog Card Theme) */}
+        {similarProducts.length > 0 && (
+          <section className="mt-10 pt-7 border-t border-outline-variant/20">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+              <div>
+                <span className="text-[11px] font-semibold uppercase tracking-widest text-secondary">
+                  Customers Also Pick Up
+                </span>
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-primary tracking-tight mt-0.5">
+                  Similar Suggestions in {category}
+                </h2>
+              </div>
+              <Link
+                href={`/catalog?category=${encodeURIComponent(category)}`}
+                className="text-xs font-semibold text-primary hover:text-secondary transition-colors inline-flex items-center gap-1"
+              >
+                <span>View All {category}</span>
+                <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {similarProducts.map((item) => {
+                const itemDiscount =
+                  item.originalPrice && item.originalPrice > item.price
+                    ? Math.round(((item.originalPrice - item.price) / item.originalPrice) * 100)
+                    : null;
+                const itemSave =
+                  item.originalPrice && item.originalPrice > item.price
+                    ? item.originalPrice - item.price
+                    : null;
+                const isAdded = similarAddedId === item.id;
+
+                return (
+                  <div
+                    key={item.id}
+                    className="group flex flex-col justify-between bg-surface-container-lowest p-3.5 rounded-xl shadow-[0px_4px_20px_-2px_rgba(15,56,44,0.04)] hover:shadow-[0px_12px_28px_-4px_rgba(15,56,44,0.08)] border border-outline-variant/20 transition-all duration-300"
+                  >
+                    <div className="flex flex-col">
+                      <Link
+                        href={`/product/${item.id}`}
+                        className="relative w-full aspect-[4/3] bg-surface-container-low rounded-lg overflow-hidden mb-3"
+                      >
+                        {itemDiscount && (
+                          <span className="absolute top-2 left-2 z-10 bg-tertiary-container text-on-primary text-[10px] px-2 py-0.5 rounded-full font-semibold">
+                            -{itemDiscount}%
+                          </span>
+                        )}
+                        <span className="absolute top-2 right-2 z-10 bg-surface-container-lowest/90 text-secondary text-[10px] font-semibold px-2 py-0.5 rounded-full">
+                          {item.dosha || "Shelf A-2"}
+                        </span>
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      </Link>
+
+                      <div className="flex items-center justify-between gap-2 mb-1 text-[10px] font-semibold">
+                        <span className="text-secondary flex items-center gap-0.5 truncate">
+                          <span className="material-symbols-outlined text-[13px]">verified</span>
+                          {item.concern || "Distributor Sealed"}
+                        </span>
+                        <span className="text-on-surface-variant flex items-center gap-0.5 shrink-0">
+                          <span className="material-symbols-outlined text-[13px] text-secondary fill-current">star</span>
+                          {item.rating || "4.8"}
+                        </span>
+                      </div>
+
+                      <Link href={`/product/${item.id}`}>
+                        <h3 className="text-[14px] font-semibold text-on-surface line-clamp-2 leading-snug group-hover:text-primary transition-colors">
+                          {item.name}
+                        </h3>
+                      </Link>
+                      <p className="text-[11px] text-on-surface-variant mt-0.5 line-clamp-1">
+                        {item.volume || item.subcategory}
+                      </p>
+                    </div>
+
+                    <div className="mt-3 pt-2 border-t border-outline-variant/20 space-y-2">
+                      <div className="flex items-center justify-between gap-1.5">
+                        <div className="flex items-baseline gap-1.5">
+                          <span className="text-[16px] font-bold text-primary">
+                            ₹{item.price.toLocaleString("en-IN")}
+                          </span>
+                          {item.originalPrice && item.originalPrice > item.price && (
+                            <span className="text-[11px] text-outline line-through">
+                              ₹{item.originalPrice.toLocaleString("en-IN")}
+                            </span>
+                          )}
+                          {itemSave && (
+                            <span className="text-[10px] text-secondary font-semibold">Save ₹{itemSave}</span>
+                          )}
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            addToCart({
+                              id: String(item.id),
+                              name: item.name,
+                              size: item.volume || "Standard Sealed Pack",
+                              price: item.price,
+                              originalPrice: item.originalPrice || undefined,
+                              image: item.image,
+                              quantity: 1,
+                            });
+                            setSimilarAddedId(item.id);
+                            setTimeout(() => setSimilarAddedId(null), 1600);
+                          }}
+                          title="Add to Pickup Bag"
+                          aria-label={`Add ${item.name} to Pickup Bag`}
+                          className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors shrink-0 ${
+                            isAdded
+                              ? "bg-secondary text-on-secondary"
+                              : "bg-surface-container-low hover:bg-surface-container-high text-primary"
+                          }`}
+                        >
+                          <span className="material-symbols-outlined text-[15px]">
+                            {isAdded ? "check" : "add_shopping_cart"}
+                          </span>
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-1.5">
+                        <a
+                          href={`https://blinkit.com/s/?q=${encodeURIComponent(item.name)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-center gap-1 py-1.5 px-2 rounded-full bg-secondary-fixed hover:bg-secondary-container text-on-secondary-fixed border border-secondary/25 text-[11px] font-bold transition-colors"
+                        >
+                          <span className="material-symbols-outlined text-[14px] text-secondary">bolt</span>
+                          <span>Blinkit</span>
+                        </a>
+                        <a
+                          href={`https://wa.me/919876543210?text=${encodeURIComponent(
+                            `Hello Riddhi Siddhi, I want to order ${item.name} (₹${item.price}) via WhatsApp.`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-center gap-1 py-1.5 px-2 rounded-full bg-primary-container hover:bg-primary text-on-primary text-[11px] font-semibold transition-colors"
+                        >
+                          <span className="material-symbols-outlined text-[14px] text-secondary-fixed">chat</span>
+                          <span>WhatsApp</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
       </div>
 
       <PickupBookingModal isOpen={isPickupModalOpen} onClose={() => setIsPickupModalOpen(false)} />

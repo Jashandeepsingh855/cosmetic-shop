@@ -25,6 +25,18 @@ export const getCachedProduct = unstable_cache(
   }
 );
 
+export async function getSimilarProducts(
+  currentId: number | null,
+  category: string,
+  limit = 4
+): Promise<Product[]> {
+  const all = await getCachedProducts();
+  const others = all.filter((p) => p.id !== currentId);
+  const sameCategory = others.filter((p) => p.category === category);
+  const fallback = others.filter((p) => p.category !== category);
+  return [...sameCategory, ...fallback].slice(0, limit);
+}
+
 export async function invalidateProductsCache() {
   try {
     revalidateTag("products");
