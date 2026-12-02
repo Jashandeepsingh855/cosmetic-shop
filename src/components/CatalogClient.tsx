@@ -7,12 +7,12 @@ import { useCart } from "./CartContext";
 import type { Product } from "@/db/schema";
 
 const CATEGORY_TABS = [
-  { key: "all", label: "All Items", badge: "140+" },
-  { key: "Creams", label: "Creams & Moisturizers" },
-  { key: "Haircare", label: "Shampoos & Haircare" },
-  { key: "Lipsticks", label: "Lipsticks & Lip Shades" },
-  { key: "Kajal", label: "Kajal & Eye Makeup" },
-  { key: "Hair Colors", label: "Hair Colors" },
+  { key: "all", label: "All Items", shortLabel: "All", badge: "140+" },
+  { key: "Creams", label: "Creams & Moisturizers", shortLabel: "Creams" },
+  { key: "Haircare", label: "Shampoos & Haircare", shortLabel: "Haircare" },
+  { key: "Lipsticks", label: "Lipsticks & Lip Shades", shortLabel: "Lipsticks" },
+  { key: "Kajal", label: "Kajal & Eye Makeup", shortLabel: "Kajal" },
+  { key: "Hair Colors", label: "Hair Colors", shortLabel: "Hair Color" },
 ];
 
 const BRANDS = ["Lakmé", "Maybelline", "L'Oréal", "Ponds", "Nivea", "Tresemmé", "Sugar", "Garnier"];
@@ -33,6 +33,10 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
   const [selectedPriceRange, setSelectedPriceRange] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [reservedId, setReservedId] = useState<number | null>(null);
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
+
+  const activeFilterCount = (selectedBrand ? 1 : 0) + (selectedPriceRange ? 1 : 0);
+  const hasAnyFilter = Boolean(searchQuery.trim() || selectedCategory !== "all" || activeFilterCount > 0);
 
   useEffect(() => {
     const q = searchParams.get("q");
@@ -93,37 +97,52 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
   };
 
   return (
-    <div className="space-y-4 sm:space-y-6">
-      {/* Search Bar & Filter Pills */}
-      <div className="flex flex-col gap-3 sm:gap-4">
-        <div className="w-full flex items-center gap-2 bg-surface-container-lowest p-1.5 rounded-full shadow-[0px_4px_20px_-2px_rgba(15,56,44,0.04)] border border-outline-variant/30">
-          <div className="relative flex-1 min-w-0 flex items-center">
-            <span className="material-symbols-outlined absolute left-3 sm:left-4 text-outline text-[18px] sm:text-[20px]">search</span>
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search product, shade, shelf..."
-              className="w-full bg-transparent pl-9 sm:pl-12 pr-2 sm:pr-4 py-2 text-[13px] sm:text-[14px] text-on-surface placeholder:text-outline focus:outline-none truncate"
-            />
-          </div>
-          <div className="flex items-center gap-2 pr-0.5 shrink-0">
-            <span className="text-[11px] font-semibold text-on-surface-variant hidden lg:inline">
-              Showing {filteredProducts.length} of {initialProducts.length} featured items
+    <div className="space-y-3 sm:space-y-6">
+      {/* Search Bar & Filter Controls */}
+      <div className="flex flex-col gap-2.5 sm:gap-4">
+        <div className="flex items-center gap-2">
+          <div className="flex-1 min-w-0 flex items-center gap-1.5 bg-surface-container-lowest p-1 sm:p-1.5 rounded-full shadow-[0px_4px_20px_-2px_rgba(15,56,44,0.04)] border border-outline-variant/30">
+            <div className="relative flex-1 min-w-0 flex items-center">
+              <span className="material-symbols-outlined absolute left-3 sm:left-4 text-outline text-[18px] sm:text-[20px]">search</span>
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search products, shades..."
+                className="w-full bg-transparent pl-9 sm:pl-12 pr-2 py-1.5 sm:py-2 text-[13px] sm:text-[14px] text-on-surface placeholder:text-outline focus:outline-none truncate"
+              />
+            </div>
+            {hasAnyFilter && (
+              <button
+                type="button"
+                onClick={resetAll}
+                className="px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-surface-container text-on-surface-variant text-[11px] sm:text-[12px] font-semibold hover:bg-surface-container-high transition-colors whitespace-nowrap shrink-0"
+              >
+                Clear
+              </button>
+            )}
+            <span className="hidden lg:inline pr-3 text-[11px] font-semibold text-on-surface-variant shrink-0">
+              Showing {filteredProducts.length} of {initialProducts.length} items
             </span>
-            <button
-              type="button"
-              onClick={resetAll}
-              className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-surface-container text-on-surface-variant text-[11px] sm:text-[12px] font-semibold hover:bg-surface-container-high transition-colors whitespace-nowrap"
-            >
-              Clear
-              <span className="hidden sm:inline"> All</span>
-            </button>
           </div>
+
+          {/* Mobile Filters Drawer Toggle (Keeps Brand & Price Cleanly Tucked Unless Tapped) */}
+          <button
+            type="button"
+            onClick={() => setShowMobileFilters((prev) => !prev)}
+            className={`md:hidden inline-flex items-center gap-1 px-3 py-2 rounded-full border text-[11.5px] font-semibold shrink-0 transition-colors ${
+              showMobileFilters || activeFilterCount > 0
+                ? "bg-primary-container text-on-primary border-primary-container"
+                : "bg-surface-container-lowest text-on-surface border-outline-variant/35"
+            }`}
+          >
+            <span className="material-symbols-outlined text-[16px]">tune</span>
+            <span>Filter{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}</span>
+          </button>
         </div>
 
         {/* Category Filter Rail */}
-        <div className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 overflow-x-auto pb-1 scrollbar-none flex items-center gap-1.5 sm:gap-2">
+        <div className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 overflow-x-auto pb-0.5 scrollbar-none flex items-center gap-1.5 sm:gap-2">
           {CATEGORY_TABS.map((tab) => {
             const active = selectedCategory === tab.key;
             return (
@@ -137,7 +156,8 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
                     : "bg-surface-container-low text-on-surface hover:bg-surface-container-high"
                 }`}
               >
-                <span>{tab.label}</span>
+                <span className="sm:hidden">{tab.shortLabel}</span>
+                <span className="hidden sm:inline">{tab.label}</span>
                 {tab.badge && (
                   <span className="bg-primary/40 text-[10px] px-1.5 py-0.5 rounded-full text-on-primary">
                     {tab.badge}
@@ -148,9 +168,13 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
           })}
         </div>
 
-        {/* Brand & Price Secondary Filters (Single-Row Scrollable Strips on Mobile, Wrapped on Desktop) */}
-        <div className="w-full flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3">
-          <div className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 flex items-center gap-1.5 overflow-x-auto sm:flex-wrap sm:overflow-visible scrollbar-none pb-0.5 sm:pb-0">
+        {/* Brand & Price Secondary Filters (Collapsible on Mobile, Inline on Desktop) */}
+        <div
+          className={`${
+            showMobileFilters ? "flex" : "hidden md:flex"
+          } w-full flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3 bg-surface-container-low/70 md:bg-transparent p-3 md:p-0 rounded-2xl md:rounded-none border border-outline-variant/25 md:border-0`}
+        >
+          <div className="flex items-center flex-wrap gap-1.5">
             <span className="text-[10.5px] sm:text-[11px] font-semibold text-outline uppercase tracking-wider mr-0.5 shrink-0">
               Brand:
             </span>
@@ -173,7 +197,7 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
             })}
           </div>
 
-          <div className="-mx-3.5 px-3.5 sm:mx-0 sm:px-0 flex items-center gap-1.5 overflow-x-auto sm:flex-wrap sm:overflow-visible scrollbar-none pb-0.5 sm:pb-0">
+          <div className="flex items-center flex-wrap gap-1.5">
             <span className="text-[10.5px] sm:text-[11px] font-semibold text-outline uppercase tracking-wider mr-0.5 shrink-0">
               Price:
             </span>
@@ -199,10 +223,10 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
       </div>
 
       {/* Product Count & Guarantees */}
-      <div className="flex items-center justify-between py-0.5">
-        <div className="flex items-center gap-2">
-          <h2 className="text-[17px] sm:text-[19px] font-semibold text-primary">All Daily Essentials</h2>
-          <span className="text-[11.5px] sm:text-[12px] font-semibold text-outline">({filteredProducts.length} items)</span>
+      <div className="flex items-center justify-between pt-0.5">
+        <div className="flex items-baseline gap-1.5">
+          <h2 className="text-[16px] sm:text-[19px] font-semibold text-primary">All Daily Essentials</h2>
+          <span className="text-[11px] sm:text-[12px] font-semibold text-outline">({filteredProducts.length})</span>
         </div>
         <div className="hidden md:flex items-center gap-4 text-[11px] font-semibold text-on-surface-variant">
           <span className="flex items-center gap-1">
@@ -262,8 +286,8 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
                         -{discountPct}%
                       </span>
                     )}
-                    <span className="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 z-10 bg-surface-container-lowest/90 backdrop-blur-xs text-secondary text-[9px] sm:text-[10px] font-semibold px-1.5 sm:px-2 py-0.5 rounded-full flex items-center gap-0.5">
-                      <span className="material-symbols-outlined text-[11px] sm:text-[13px] hidden sm:inline">inventory_2</span>
+                    <span className="hidden sm:flex absolute top-2.5 right-2.5 z-10 bg-surface-container-lowest/90 backdrop-blur-xs text-secondary text-[10px] font-semibold px-2 py-0.5 rounded-full items-center gap-0.5">
+                      <span className="material-symbols-outlined text-[13px]">inventory_2</span>
                       <span>{p.dosha || "Shelf A-2"}</span>
                     </span>
                     <img
@@ -275,9 +299,12 @@ export default function CatalogClient({ initialProducts }: { initialProducts: Pr
 
                   {/* Distributor & Rating Meta */}
                   <div className="flex items-center justify-between gap-1.5 mb-1">
-                    <div className="flex items-center gap-0.5 sm:gap-1 text-secondary text-[9.5px] sm:text-[11px] font-semibold min-w-0">
-                      <span className="material-symbols-outlined text-[12px] sm:text-[14px] shrink-0">verified</span>
-                      <span className="truncate">{p.concern || "Sealed"}</span>
+                    <span className="sm:hidden text-[9.5px] font-semibold uppercase tracking-wider text-secondary truncate">
+                      {p.subcategory || p.category}
+                    </span>
+                    <div className="hidden sm:flex items-center gap-1 text-secondary text-[11px] font-semibold min-w-0">
+                      <span className="material-symbols-outlined text-[14px] shrink-0">verified</span>
+                      <span className="truncate">{p.concern || "Distributor Sealed"}</span>
                     </div>
                     <div className="flex items-center gap-0.5 text-[10px] sm:text-[11px] font-semibold text-on-surface-variant shrink-0">
                       <span className="material-symbols-outlined text-[12px] sm:text-[14px] text-secondary" style={{ fontVariationSettings: "'FILL' 1" }}>
